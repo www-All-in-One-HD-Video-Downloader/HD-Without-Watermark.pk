@@ -5,23 +5,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>AllSnap Pro — 5-in-1 HDR Video Downloader (No Watermark)</title>
 
-  <!-- SEO & Social Media Meta Tags -->
-  <meta name="description" content="AllSnap Pro is a free 5-in-1 HD Video Downloader for TikTok, Facebook, Instagram, Snapchat, and YouTube. Watch and download videos in HD quality without watermark and with original audio." />
-  <meta name="keywords" content="TikTok video downloader, Facebook reels downloader, Instagram reels downloader, Snapchat spotlight downloader, YouTube video downloader, no watermark HD video download, AllSnap Pro" />
+  <!-- SEO, PWA & Meta Suggestions -->
+  <meta name="description" content="AllSnap Pro is a free 5-in-1 HD Video Downloader for TikTok, Meta (Facebook & Instagram), Snapchat, and YouTube. Watch, install as a PWA app, and download videos in HD without watermark." />
+  <meta name="keywords" content="TikTok video downloader, Meta video downloader, Facebook reels downloader, Instagram reels downloader, Snapchat spotlight downloader, YouTube video downloader, no watermark HD video download, PWA video downloader app, AllSnap Pro" />
   <meta name="author" content="AllSnap Pro" />
-  <meta name="robots" content="index, follow" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
   <meta name="theme-color" content="#05060b" />
-
-  <!-- PWA Meta Tags -->
+  <meta name="application-name" content="AllSnap Pro" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="AllSnap Pro" />
-  <link id="pwaManifestLink" rel="manifest" />
-  <link id="pwaIconLink" rel="icon" type="image/svg+xml" />
-  <link id="appleIconLink" rel="apple-touch-icon" />
+  <meta name="msapplication-TileColor" content="#05060b" />
 
-  <!-- Open Graph Meta Tags -->
+  <!-- Open Graph / Meta Tags -->
+  <meta property="og:locale" content="en_US" />
   <meta property="og:title" content="AllSnap Pro — 5-in-1 HD Video Downloader (No Watermark)" />
   <meta property="og:description" content="Download TikTok, Facebook, Instagram, Snapchat & YouTube videos in HD quality without watermark and with full original audio." />
   <meta property="og:type" content="website" />
@@ -30,7 +28,10 @@
   <!-- Twitter Card Meta Tags -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="AllSnap Pro — 5-in-1 HD Video Downloader" />
-  <meta name="twitter:description" content="Fast, free & HDR 5-in-1 video downloader without watermark." />
+  <meta name="twitter:description" content="Fast, free & HDR 5-in-1 video downloader without watermark. Installable PWA App with auto-updates." />
+
+  <!-- Dynamic PWA Manifest Placeholder -->
+  <link rel="manifest" id="pwaManifestLink" />
 
   <!-- Font Awesome Icons CDN -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
@@ -204,7 +205,7 @@
     .nav-right {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 14px;
     }
 
     .nav-link {
@@ -231,193 +232,6 @@
       box-shadow: inset 0 1px 0 var(--specular);
     }
 
-    /* 3-Line Hamburger Menu Button (Always Visible Right Side) */
-    .menu-toggle-btn {
-      width: 42px;
-      height: 42px;
-      border-radius: 12px;
-      background: var(--surface-light);
-      border: 1px solid var(--border);
-      color: var(--text);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 5px;
-      cursor: pointer;
-      transition: all 0.22s ease;
-      box-shadow: inset 0 1px 0 var(--specular);
-      position: relative;
-    }
-
-    .menu-toggle-btn:hover {
-      border-color: var(--accent-1);
-      box-shadow: 0 0 18px rgba(0, 245, 235, 0.25);
-    }
-
-    .menu-toggle-btn .bar-line {
-      width: 20px;
-      height: 2.2px;
-      border-radius: 99px;
-      background: linear-gradient(90deg, var(--accent-1), #fff);
-      transition: 0.25s;
-    }
-
-    .menu-toggle-btn .bar-line:nth-child(2) {
-      width: 15px;
-      align-self: flex-end;
-      margin-right: 10px;
-      background: var(--accent-3);
-    }
-
-    /* Slide-Out Right Menu Drawer */
-    .drawer-backdrop {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(3, 4, 9, 0.72);
-      backdrop-filter: blur(6px);
-      z-index: 120;
-    }
-
-    .drawer-backdrop.open { display: block; }
-
-    .side-drawer {
-      position: fixed;
-      top: 0;
-      right: -360px;
-      width: 330px;
-      max-width: 90vw;
-      height: 100vh;
-      background: rgba(12, 14, 25, 0.97);
-      backdrop-filter: blur(26px) saturate(190%);
-      -webkit-backdrop-filter: blur(26px) saturate(190%);
-      border-left: 1px solid var(--border);
-      z-index: 130;
-      padding: 22px 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-      transition: right 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-      box-shadow: -18px 0 60px rgba(0, 0, 0, 0.7);
-      overflow-y: auto;
-    }
-
-    .side-drawer.open { right: 0; }
-
-    .drawer-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding-bottom: 14px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .drawer-title {
-      font-size: 1.08rem;
-      font-weight: 800;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      color: var(--accent-1);
-    }
-
-    .drawer-close {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      background: var(--surface-light);
-      border: 1px solid var(--border);
-      color: var(--text);
-      cursor: pointer;
-      display: grid;
-      place-items: center;
-      transition: 0.2s;
-    }
-
-    .drawer-close:hover { border-color: var(--accent-3); color: var(--accent-3); }
-
-    .drawer-user-card {
-      background: linear-gradient(135deg, rgba(0, 245, 235, 0.09), rgba(109, 106, 255, 0.12));
-      border: 1px solid rgba(0, 245, 235, 0.25);
-      border-radius: 14px;
-      padding: 14px;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .drawer-avatar {
-      width: 42px;
-      height: 42px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, var(--accent-2), var(--accent-3));
-      display: grid;
-      place-items: center;
-      font-size: 1.1rem;
-      flex-shrink: 0;
-    }
-
-    .drawer-user-info { flex: 1; min-width: 0; }
-    .drawer-user-name { font-size: 0.94rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .drawer-user-sub { font-size: 0.78rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-
-    .drawer-menu-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .drawer-item {
-      width: 100%;
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 13px 14px;
-      color: var(--text);
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 13px;
-      text-align: left;
-      transition: all 0.2s ease;
-    }
-
-    .drawer-item:hover {
-      background: rgba(0, 245, 235, 0.09);
-      border-color: var(--accent-1);
-      transform: translateX(-3px);
-    }
-
-    .drawer-item-icon {
-      width: 38px;
-      height: 38px;
-      border-radius: 10px;
-      background: var(--surface-light);
-      display: grid;
-      place-items: center;
-      font-size: 1rem;
-      color: var(--accent-1);
-      flex-shrink: 0;
-    }
-
-    .drawer-item:nth-child(2) .drawer-item-icon { color: var(--accent-4); }
-    .drawer-item:nth-child(3) .drawer-item-icon { color: var(--accent-3); }
-    .drawer-item:nth-child(4) .drawer-item-icon { color: var(--success); }
-
-    .drawer-item-text { flex: 1; }
-    .drawer-item-title { font-size: 0.93rem; font-weight: 700; display: block; }
-    .drawer-item-desc { font-size: 0.76rem; color: var(--muted); display: block; margin-top: 2px; }
-
-    .drawer-footer {
-      margin-top: auto;
-      padding-top: 14px;
-      border-top: 1px solid var(--border);
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
     /* Main Container */
     main {
       flex: 1;
@@ -438,382 +252,6 @@
     @keyframes fadeSlideUp {
       from { opacity: 0; transform: translateY(18px); }
       to { opacity: 1; transform: translateY(0); }
-    }
-
-    /* LOCK BANNER ON HOME */
-    .lock-notice-bar {
-      display: none;
-      align-items: center;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin: 0 auto 18px;
-      max-width: 720px;
-      padding: 10px 16px;
-      border-radius: 14px;
-      background: rgba(255, 37, 110, 0.1);
-      border: 1px solid rgba(255, 37, 110, 0.35);
-      color: #ffd1dc;
-      font-size: 0.85rem;
-      font-weight: 600;
-    }
-
-    .lock-notice-bar.visible { display: flex; }
-
-    .lock-notice-btn {
-      background: linear-gradient(135deg, var(--accent-1), #00b4d8);
-      color: #000;
-      border: none;
-      padding: 5px 12px;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 800;
-      cursor: pointer;
-      transition: transform 0.15s;
-    }
-
-    .lock-notice-btn:hover { transform: scale(1.04); }
-
-    /* SHARED SUB-PAGE CARD STYLES (AUTH, PROMO, INVITE, PWA) */
-    .subpage-wrap {
-      max-width: 620px;
-      margin: 0 auto;
-    }
-
-    .subpage-card {
-      background: var(--surface);
-      backdrop-filter: blur(22px) saturate(185%);
-      -webkit-backdrop-filter: blur(22px) saturate(185%);
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 30px 26px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), inset 0 1px 0 var(--specular);
-    }
-
-    .subpage-header {
-      text-align: center;
-      margin-bottom: 24px;
-    }
-
-    .subpage-badge-icon {
-      width: 56px;
-      height: 56px;
-      margin: 0 auto 14px;
-      border-radius: 16px;
-      background: linear-gradient(135deg, var(--accent-1), var(--accent-2), var(--accent-3));
-      display: grid;
-      place-items: center;
-      font-size: 1.45rem;
-      color: #fff;
-      box-shadow: 0 0 28px rgba(109, 106, 255, 0.45);
-    }
-
-    .subpage-header h2 {
-      font-size: 1.65rem;
-      font-weight: 800;
-      margin-bottom: 6px;
-    }
-
-    .subpage-header p {
-      color: var(--muted);
-      font-size: 0.92rem;
-      line-height: 1.55;
-    }
-
-    .auth-tabs {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      background: rgba(5, 6, 11, 0.8);
-      padding: 6px;
-      border-radius: 14px;
-      border: 1px solid var(--border);
-      margin-bottom: 22px;
-    }
-
-    .auth-tab-btn {
-      background: transparent;
-      border: none;
-      color: var(--muted);
-      padding: 11px;
-      border-radius: 10px;
-      font-size: 0.94rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: 0.2s;
-    }
-
-    .auth-tab-btn.active {
-      background: linear-gradient(135deg, var(--accent-2), var(--accent-3));
-      color: #fff;
-      box-shadow: 0 6px 20px rgba(255, 37, 110, 0.3);
-    }
-
-    .form-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 15px;
-    }
-
-    .field-group {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      text-align: left;
-    }
-
-    .field-group label {
-      font-size: 0.84rem;
-      font-weight: 600;
-      color: #d1d5db;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .req-tag {
-      font-size: 0.72rem;
-      color: var(--accent-3);
-      font-weight: 700;
-    }
-
-    .field-input-box {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      background: rgba(5, 6, 11, 0.85);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 0 14px;
-      transition: border-color 0.2s, box-shadow 0.2s;
-    }
-
-    .field-input-box:focus-within {
-      border-color: var(--accent-1);
-      box-shadow: 0 0 0 3px rgba(0, 245, 235, 0.12);
-    }
-
-    .field-input-box i {
-      color: var(--accent-1);
-      font-size: 0.95rem;
-    }
-
-    .field-input-box input {
-      width: 100%;
-      background: transparent;
-      border: none;
-      outline: none;
-      color: var(--text);
-      font-size: 0.96rem;
-      padding: 13px 0;
-    }
-
-    .field-input-box input::placeholder { color: #6b7280; }
-
-    .eye-toggle {
-      background: transparent;
-      border: none;
-      color: var(--muted);
-      cursor: pointer;
-      padding: 4px;
-    }
-
-    .eye-toggle:hover { color: #fff; }
-
-    .form-feedback {
-      font-size: 0.88rem;
-      font-weight: 600;
-      min-height: 20px;
-      text-align: center;
-    }
-
-    .form-feedback.err { color: #ff6b81; }
-    .form-feedback.ok { color: var(--success); }
-
-    .primary-action-btn {
-      width: 100%;
-      padding: 14px 20px;
-      border: none;
-      border-radius: 12px;
-      background: linear-gradient(135deg, var(--accent-1), #00b4d8);
-      color: #000;
-      font-size: 1rem;
-      font-weight: 800;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 9px;
-      transition: transform 0.15s, box-shadow 0.2s;
-      box-shadow: 0 8px 26px rgba(0, 245, 235, 0.25);
-    }
-
-    .primary-action-btn:hover { transform: translateY(-2px); }
-
-    .secondary-action-btn {
-      width: 100%;
-      padding: 13px 18px;
-      border: none;
-      border-radius: 12px;
-      background: linear-gradient(135deg, var(--accent-2), var(--accent-3));
-      color: #fff;
-      font-size: 0.96rem;
-      font-weight: 700;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 9px;
-      transition: transform 0.15s;
-      box-shadow: 0 8px 24px rgba(255, 37, 110, 0.28);
-    }
-
-    .secondary-action-btn:hover { transform: translateY(-2px); }
-
-    /* Invite Code Big Display */
-    .invite-code-box {
-      background: rgba(5, 6, 11, 0.88);
-      border: 1px dashed var(--accent-1);
-      border-radius: 16px;
-      padding: 20px;
-      text-align: center;
-      margin-bottom: 18px;
-    }
-
-    .invite-code-label {
-      font-size: 0.78rem;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      color: var(--muted);
-      margin-bottom: 8px;
-    }
-
-    .invite-code-digits {
-      font-size: 2.3rem;
-      font-weight: 900;
-      letter-spacing: 8px;
-      background: linear-gradient(90deg, var(--accent-1), #fff, var(--accent-4));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      margin-bottom: 12px;
-    }
-
-    .invite-link-row {
-      display: flex;
-      gap: 8px;
-      background: rgba(5, 6, 11, 0.88);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 8px 10px;
-      align-items: center;
-      margin-bottom: 14px;
-    }
-
-    .invite-link-row input {
-      flex: 1;
-      background: transparent;
-      border: none;
-      outline: none;
-      color: #e5e7eb;
-      font-size: 0.86rem;
-    }
-
-    .mini-btn {
-      background: var(--surface-light);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 8px 14px;
-      border-radius: 9px;
-      font-size: 0.83rem;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      white-space: nowrap;
-      transition: 0.2s;
-    }
-
-    .mini-btn:hover { border-color: var(--accent-1); color: var(--accent-1); }
-
-    .stats-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin-top: 16px;
-    }
-
-    .stat-box {
-      background: rgba(5, 6, 11, 0.75);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px;
-      text-align: center;
-    }
-
-    .stat-val { font-size: 1.4rem; font-weight: 800; color: var(--accent-1); }
-    .stat-lbl { font-size: 0.78rem; color: var(--muted); margin-top: 3px; }
-
-    /* Promo & PWA Perks */
-    .perk-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin-top: 18px;
-    }
-
-    .perk-item {
-      background: rgba(5, 6, 11, 0.78);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      font-size: 0.88rem;
-    }
-
-    .perk-badge {
-      font-size: 0.74rem;
-      padding: 4px 9px;
-      border-radius: 999px;
-      background: rgba(16, 245, 160, 0.14);
-      border: 1px solid rgba(16, 245, 160, 0.35);
-      color: var(--success);
-      font-weight: 700;
-    }
-
-    .pwa-box {
-      background: rgba(5, 6, 11, 0.78);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 20px;
-      margin-bottom: 0;
-    }
-
-    .pwa-box h4 {
-      font-size: 1.05rem;
-      margin-bottom: 8px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      color: var(--accent-1);
-    }
-
-    .pwa-box p {
-      font-size: 0.88rem;
-      color: var(--muted);
-      line-height: 1.55;
-      margin-bottom: 16px;
-    }
-
-    .pwa-steps {
-      font-size: 0.84rem;
-      color: #cbd5e1;
-      line-height: 1.75;
-      padding-left: 18px;
-      margin-top: 16px;
     }
 
     /* HOME PAGE */
@@ -856,7 +294,7 @@
     .hero p {
       color: var(--muted);
       font-size: 1.05rem;
-      margin-bottom: 22px;
+      margin-bottom: 26px;
       line-height: 1.65;
     }
 
@@ -1035,7 +473,7 @@
 
     .submit-btn:active { transform: scale(0.98); }
 
-    /* Smart Suggestions Panel */
+    /* Smart & Meta Suggestions Panel */
     .suggestions-box {
       display: none;
       margin-top: 10px;
@@ -1114,13 +552,31 @@
       text-overflow: ellipsis;
     }
 
+    .sug-meta-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .sug-meta-tag {
+      font-size: 0.68rem;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(0, 245, 235, 0.12);
+      border: 1px solid rgba(0, 245, 235, 0.28);
+      color: var(--accent-1);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
     .sug-hint {
       font-size: 0.74rem;
       color: var(--muted);
       white-space: nowrap;
     }
 
-    /* Quick Suggestion Bar */
+    /* Quick Meta Suggestion Bar */
     .quick-suggestions {
       margin-top: 14px;
       display: flex;
@@ -1320,7 +776,7 @@
     .history-title { font-size: 0.86rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #e5e7eb; }
     .history-author { font-size: 0.76rem; color: var(--muted); margin-top: 2px; }
 
-    /* ABOUT, FAQ & COPYRIGHT SECTION (BOTTOM) */
+    /* ABOUT, FAQ, COPYRIGHT & DIRECT PWA DOWNLOAD SECTION (BOTTOM) */
     .about-section {
       margin-top: 56px;
       background: var(--surface);
@@ -1427,9 +883,9 @@
       line-height: 1.6;
     }
 
-    .faq-item.open .faq-a { max-height: 200px; padding-bottom: 14px; }
+    .faq-item.open .faq-a { max-height: 260px; padding-bottom: 14px; }
 
-    /* Copyright & DMCA Box */
+    /* Copyright Box */
     .copyright-box {
       background: linear-gradient(135deg, rgba(109, 106, 255, 0.1), rgba(255, 37, 110, 0.08));
       border: 1px solid rgba(109, 106, 255, 0.28);
@@ -1441,9 +897,118 @@
       align-items: flex-start;
       gap: 12px;
       line-height: 1.6;
+      margin-bottom: 18px;
     }
 
     .copyright-box i { color: var(--accent-4); font-size: 1.15rem; margin-top: 3px; }
+
+    /* Direct Download App (PWA Auto-Sync) Box */
+    .pwa-download-box {
+      background: linear-gradient(135deg, rgba(0, 245, 235, 0.12), rgba(109, 106, 255, 0.14));
+      border: 1px solid rgba(0, 245, 235, 0.35);
+      border-radius: 16px;
+      padding: 20px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 18px;
+      box-shadow: 0 12px 32px rgba(0, 245, 235, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    }
+
+    .pwa-info {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      flex: 1;
+      min-width: 240px;
+    }
+
+    .pwa-app-icon {
+      width: 50px;
+      height: 50px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--accent-1), var(--accent-2), var(--accent-3));
+      display: grid;
+      place-items: center;
+      font-size: 1.35rem;
+      color: #fff;
+      flex-shrink: 0;
+      box-shadow: 0 0 24px rgba(0, 245, 235, 0.35);
+    }
+
+    .pwa-title-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 5px;
+    }
+
+    .pwa-title-row h4 {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .pwa-sync-badge {
+      font-size: 0.72rem;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(16, 245, 160, 0.14);
+      border: 1px solid rgba(16, 245, 160, 0.38);
+      color: var(--success);
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .pwa-info p {
+      color: #d1d5db;
+      font-size: 0.85rem;
+      line-height: 1.55;
+    }
+
+    .pwa-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 6px;
+    }
+
+    .pwa-install-btn {
+      background: linear-gradient(135deg, var(--accent-1), #00b4d8);
+      color: #000;
+      border: none;
+      padding: 13px 22px;
+      border-radius: 12px;
+      font-size: 0.94rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      box-shadow: 0 8px 24px rgba(0, 245, 235, 0.32);
+      transition: transform 0.15s, box-shadow 0.2s;
+      white-space: nowrap;
+    }
+
+    .pwa-install-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 30px rgba(0, 245, 235, 0.5);
+    }
+
+    .pwa-install-btn:disabled {
+      opacity: 0.75;
+      cursor: default;
+      transform: none;
+    }
+
+    .pwa-status-text {
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
 
     /* LOADING OVERLAY */
     #loading-screen {
@@ -1789,7 +1354,9 @@
       .submit-btn { padding: 15px; }
       .result-grid { grid-template-columns: 1fr; padding: 18px; }
       .about-section { padding: 24px 18px; }
-      .subpage-card { padding: 24px 18px; }
+      .pwa-actions { width: 100%; align-items: stretch; }
+      .pwa-install-btn { justify-content: center; }
+      .sug-meta-group { display: none; }
       .toast-container { right: 14px; left: 14px; bottom: 14px; }
     }
   </style>
@@ -1818,89 +1385,9 @@
         <div class="badge">
           <i class="fa-solid fa-shield-halved"></i> 5-in-1 • No Watermark
         </div>
-        <!-- 3-Line Menu Button (Right Side) -->
-        <button type="button" class="menu-toggle-btn" id="menuToggleBtn" aria-label="Open Menu" title="Menu">
-          <span class="bar-line"></span>
-          <span class="bar-line"></span>
-          <span class="bar-line"></span>
-        </button>
       </div>
     </div>
   </header>
-
-  <!-- Right-Side Slide-Out Menu Drawer -->
-  <div class="drawer-backdrop" id="drawerBackdrop"></div>
-  <aside class="side-drawer" id="sideDrawer" aria-hidden="true">
-    <div class="drawer-head">
-      <div class="drawer-title">
-        <i class="fa-solid fa-layer-group"></i> AllSnap Menu
-      </div>
-      <button type="button" class="drawer-close" id="drawerCloseBtn" aria-label="Close Menu">
-        <i class="fa-solid fa-xmark"></i>
-      </button>
-    </div>
-
-    <div class="drawer-user-card" id="drawerUserCard">
-      <div class="drawer-avatar">
-        <i class="fa-solid fa-user"></i>
-      </div>
-      <div class="drawer-user-info">
-        <div class="drawer-user-name" id="drawerUserName">Guest User</div>
-        <div class="drawer-user-sub" id="drawerUserSub">Register required to download</div>
-      </div>
-    </div>
-
-    <div class="drawer-menu-list">
-      <!-- Tool 1: Register / Login Account -->
-      <button type="button" class="drawer-item" data-nav="auth">
-        <div class="drawer-item-icon"><i class="fa-solid fa-user-plus"></i></div>
-        <div class="drawer-item-text">
-          <span class="drawer-item-title">Register / Login Account</span>
-          <span class="drawer-item-desc">Create account with invite code or sign in</span>
-        </div>
-        <i class="fa-solid fa-chevron-right" style="color: var(--muted); font-size: 0.8rem;"></i>
-      </button>
-
-      <!-- Tool 2: Promo Code -->
-      <button type="button" class="drawer-item" data-nav="promo">
-        <div class="drawer-item-icon"><i class="fa-solid fa-ticket"></i></div>
-        <div class="drawer-item-text">
-          <span class="drawer-item-title">Promo Code</span>
-          <span class="drawer-item-desc">Redeem promo codes & unlock VIP perks</span>
-        </div>
-        <i class="fa-solid fa-chevron-right" style="color: var(--muted); font-size: 0.8rem;"></i>
-      </button>
-
-      <!-- Tool 3: Invite Friend Link -->
-      <button type="button" class="drawer-item" data-nav="invite">
-        <div class="drawer-item-icon"><i class="fa-solid fa-user-group"></i></div>
-        <div class="drawer-item-text">
-          <span class="drawer-item-title">Invite Friend Link</span>
-          <span class="drawer-item-desc">Share invite link & 6-digit invite code</span>
-        </div>
-        <i class="fa-solid fa-chevron-right" style="color: var(--muted); font-size: 0.8rem;"></i>
-      </button>
-
-      <!-- Tool 4: Direct Download (Install PWA App Now) -->
-      <button type="button" class="drawer-item" data-nav="pwa">
-        <div class="drawer-item-icon"><i class="fa-solid fa-mobile-screen-button"></i></div>
-        <div class="drawer-item-text">
-          <span class="drawer-item-title">Direct Download (PWA)</span>
-          <span class="drawer-item-desc">Install PWA App Now on your device</span>
-        </div>
-        <i class="fa-solid fa-chevron-right" style="color: var(--muted); font-size: 0.8rem;"></i>
-      </button>
-    </div>
-
-    <div class="drawer-footer">
-      <button type="button" class="mini-btn" id="drawerHomeBtn" style="width: 100%; justify-content: center; padding: 11px;">
-        <i class="fa-solid fa-house"></i> Back to Video Downloader
-      </button>
-      <button type="button" class="mini-btn" id="drawerLogoutBtn" style="display: none; width: 100%; justify-content: center; padding: 11px; color: #ff6b81; border-color: rgba(255, 37, 110, 0.35);">
-        <i class="fa-solid fa-right-from-bracket"></i> Logout Account
-      </button>
-    </div>
-  </aside>
 
   <!-- Main Content -->
   <main>
@@ -1918,13 +1405,6 @@
         <p>
           Paste any public link from TikTok, Facebook, Instagram, Snapchat, or YouTube to watch and download in HD quality with original audio in just a second.
         </p>
-
-        <!-- Account Required Notice Banner (Shown when not logged in) -->
-        <div class="lock-notice-bar" id="homeLockNotice">
-          <i class="fa-solid fa-lock"></i>
-          <span>Register an account first to unlock downloads on AllSnap Pro.</span>
-          <button type="button" class="lock-notice-btn" id="homeRegisterNowBtn">Register Now</button>
-        </div>
 
         <!-- Platform Pills -->
         <div class="platform-pills" id="platformPills">
@@ -1945,7 +1425,7 @@
           </button>
         </div>
 
-        <!-- Search & Smart Suggestions Zone -->
+        <!-- Search & Smart Meta Suggestions Zone -->
         <div class="search-zone">
           <form id="downloadForm" class="input-card">
             <div class="input-wrapper">
@@ -1969,21 +1449,21 @@
             </button>
           </form>
 
-          <!-- Live Smart Suggestions Dropdown -->
+          <!-- Live Smart & Meta Suggestions Dropdown -->
           <div class="suggestions-box" id="suggestionsBox">
             <div class="sug-header">
-              <span><i class="fa-solid fa-lightbulb"></i> Smart Link Suggestions</span>
+              <span><i class="fa-solid fa-wand-magic-sparkles"></i> Smart &amp; Meta Link Suggestions</span>
               <button type="button" class="sug-close" id="closeSugBtn"><i class="fa-solid fa-xmark"></i></button>
             </div>
             <div class="sug-list" id="sugList"></div>
           </div>
 
-          <!-- Quick Format Suggestion Chips -->
+          <!-- Quick Meta Format Suggestion Chips -->
           <div class="quick-suggestions">
-            <span><i class="fa-solid fa-lightbulb" style="color: var(--accent-4);"></i> Suggestions:</span>
+            <span><i class="fa-solid fa-lightbulb" style="color: var(--accent-4);"></i> Meta &amp; Format Suggestions:</span>
             <button type="button" class="quick-sug-chip" data-example="https://www.tiktok.com/@tiktok/video/">TikTok HD</button>
-            <button type="button" class="quick-sug-chip" data-example="https://www.facebook.com/reel/">FB Reels</button>
-            <button type="button" class="quick-sug-chip" data-example="https://www.instagram.com/reel/">IG Reels</button>
+            <button type="button" class="quick-sug-chip" data-example="https://www.facebook.com/reel/">Meta FB Reels</button>
+            <button type="button" class="quick-sug-chip" data-example="https://www.instagram.com/reel/">Meta IG Reels</button>
             <button type="button" class="quick-sug-chip" data-example="https://www.snapchat.com/spotlight/">Snap Spotlight</button>
             <button type="button" class="quick-sug-chip" data-example="https://youtube.com/shorts/">YT Shorts</button>
           </div>
@@ -2032,7 +1512,7 @@
         <div id="historyGrid" class="history-grid"></div>
       </section>
 
-      <!-- ABOUT WEBSITE, FAQ & COPYRIGHT SECTION (BOTTOM) -->
+      <!-- ABOUT WEBSITE, FAQ, COPYRIGHT & DIRECT PWA APP SECTION (BOTTOM) -->
       <section id="about-website" class="about-section">
         <div class="about-header">
           <div class="about-header-icon">
@@ -2048,11 +1528,11 @@
         <div class="about-grid">
           <div class="about-card">
             <h4><i class="fa-solid fa-list-check"></i> How to Use?</h4>
-            <p>1. Register or login to your AllSnap Pro account. 2. Copy and paste any public video link above and click Download. 3. Preview and save HD MP4, Cover JPG, or MP3.</p>
+            <p>1. Copy any public video link from your favorite app. 2. Paste it above and click Download. 3. Preview on the next page and save HD MP4, Cover JPG, or MP3.</p>
           </div>
           <div class="about-card">
-            <h4><i class="fa-solid fa-user-shield"></i> Member Access &amp; Privacy</h4>
-            <p>Registration with an invite code keeps downloads protected. Your Recent Downloads list automatically resets after 48 hours for complete privacy.</p>
+            <h4><i class="fa-solid fa-lock-open"></i> 100% Free &amp; No Login</h4>
+            <p>No account, signup, or software installation required. Your Recent Downloads list automatically resets after 48 hours for complete privacy.</p>
           </div>
           <div class="about-card">
             <h4><i class="fa-solid fa-mobile-screen"></i> Supported Formats</h4>
@@ -2060,14 +1540,14 @@
           </div>
         </div>
 
-        <!-- FAQ Accordion -->
+        <!-- FAQ Accordion (10 Questions) -->
         <div class="faq-title">
           <i class="fa-solid fa-circle-question"></i> Frequently Asked Questions
         </div>
         <div class="faq-list">
           <div class="faq-item">
             <button type="button" class="faq-q">
-              <span>Are videos downloaded in HD without watermarks?</span>
+              <span>1. Are videos downloaded in HD without watermarks?</span>
               <i class="fa-solid fa-chevron-down"></i>
             </button>
             <div class="faq-a">
@@ -2076,7 +1556,7 @@
           </div>
           <div class="faq-item">
             <button type="button" class="faq-q">
-              <span>When do Recent Downloads reset automatically?</span>
+              <span>2. When do Recent Downloads reset automatically?</span>
               <i class="fa-solid fa-chevron-down"></i>
             </button>
             <div class="faq-a">
@@ -2085,20 +1565,109 @@
           </div>
           <div class="faq-item">
             <button type="button" class="faq-q">
-              <span>Why cannot private videos be downloaded?</span>
+              <span>3. Why cannot private videos be downloaded?</span>
               <i class="fa-solid fa-chevron-down"></i>
             </button>
             <div class="faq-a">
               Only publicly accessible videos, Reels, and Spotlight links can be fetched due to platform privacy protections. Private or friends-only posts cannot be accessed.
             </div>
           </div>
+          <div class="faq-item">
+            <button type="button" class="faq-q">
+              <span>4. How does the Direct App Download (PWA) update automatically?</span>
+              <i class="fa-solid fa-chevron-down"></i>
+            </button>
+            <div class="faq-a">
+              AllSnap Pro uses a Network-First Progressive Web App (PWA) Service Worker. Whenever any new feature or fix is uploaded to the website, your installed app automatically fetches and updates itself on your next open—no manual APK re-download needed.
+            </div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-q">
+              <span>5. Which platforms and video formats are supported?</span>
+              <i class="fa-solid fa-chevron-down"></i>
+            </button>
+            <div class="faq-a">
+              You can download TikTok videos, Meta Facebook Watch &amp; Reels, Meta Instagram Reels &amp; Photos, Snapchat Spotlight &amp; Stories, and YouTube Videos &amp; Shorts in HD MP4, JPG thumbnails, and MP3/M4A audio.
+            </div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-q">
+              <span>6. Can I extract and download audio only (MP3 / M4A)?</span>
+              <i class="fa-solid fa-chevron-down"></i>
+            </button>
+            <div class="faq-a">
+              Yes! After pasting a TikTok, Facebook, or YouTube link, the preview page provides a dedicated "Download Audio Only" button to save the soundtrack in MP3 or M4A format.
+            </div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-q">
+              <span>7. Is AllSnap Pro completely free and safe to use?</span>
+              <i class="fa-solid fa-chevron-down"></i>
+            </button>
+            <div class="faq-a">
+              Yes, AllSnap Pro is 100% free with unlimited downloads. We do not store your personal data, track your account, or require any third-party browser extensions.
+            </div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-q">
+              <span>8. Why does a download sometimes open in a new tab instead of saving directly?</span>
+              <i class="fa-solid fa-chevron-down"></i>
+            </button>
+            <div class="faq-a">
+              Some video CDNs restrict direct browser streaming due to CORS policies. When that happens, AllSnap Pro automatically opens the direct media stream in a new tab so you can tap Save Video or press Ctrl+S.
+            </div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-q">
+              <span>9. Does AllSnap Pro work on Android, iPhone (iOS), and Desktop PC?</span>
+              <i class="fa-solid fa-chevron-down"></i>
+            </button>
+            <div class="faq-a">
+              Yes! It works smoothly on Android (Chrome/Edge), iPhone &amp; iPad (Safari), Windows, macOS, and Linux, and can be installed directly onto your home screen or desktop via PWA.
+            </div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-q">
+              <span>10. Do I need to log in or enter my social media password?</span>
+              <i class="fa-solid fa-chevron-down"></i>
+            </button>
+            <div class="faq-a">
+              Never. AllSnap Pro works completely without accounts, logins, or passwords—just paste any public video link and download immediately.
+            </div>
+          </div>
         </div>
 
-        <!-- Copyright & DMCA Notice -->
+        <!-- Copyright Notice -->
         <div class="copyright-box">
-          <i class="fa-solid fa-scale-balanced"></i>
+          <i class="fa-solid fa-copyright"></i>
           <div>
-            <strong>Copyright &amp; DMCA Notice:</strong> AllSnap Pro is strictly a technical utility that fetches publicly accessible media links and does not host or store any files on any server. All copyrights belong exclusively to their respective creators and platforms (TikTok, Meta/Facebook/Instagram, Snap Inc., YouTube). Please download responsibly for personal and fair-use purposes only.
+            <strong>Copyright &copy; 2026 AllSnap Pro:</strong> All rights reserved. AllSnap Pro is a web utility that fetches publicly accessible media links and does not host or store any files on any server. All trademarks and media copyrights belong exclusively to their respective creators and platforms (TikTok, Meta/Facebook/Instagram, Snap Inc., YouTube). Please download responsibly for personal use only.
+          </div>
+        </div>
+
+        <!-- Direct Download App (PWA Auto-Sync) -->
+        <div class="pwa-download-box" id="pwaDownloadBox">
+          <div class="pwa-info">
+            <div class="pwa-app-icon">
+              <i class="fa-solid fa-mobile-screen-button"></i>
+            </div>
+            <div>
+              <div class="pwa-title-row">
+                <h4>Direct Download — AllSnap Pro App (PWA)</h4>
+                <span class="pwa-sync-badge">
+                  <i class="fa-solid fa-rotate"></i> Auto-Updates with Website
+                </span>
+              </div>
+              <p>
+                Install AllSnap Pro directly on your Android, iOS, or PC with zero storage bloat. Whenever the website is updated, your installed app automatically syncs and updates to the latest version!
+              </p>
+            </div>
+          </div>
+          <div class="pwa-actions">
+            <button type="button" class="pwa-install-btn" id="pwaInstallBtn">
+              <i class="fa-solid fa-download"></i> <span>Direct Download App</span>
+            </button>
+            <span class="pwa-status-text" id="pwaStatusText">Checking PWA install readiness...</span>
           </div>
         </div>
       </section>
@@ -2159,278 +1728,6 @@
         </div>
       </div>
     </section>
-
-    <!-- PAGE 3: TOOL 1 — REGISTER & LOGIN ACCOUNT -->
-    <section id="auth-page" class="page">
-      <div class="result-topbar">
-        <button type="button" class="back-btn" data-back-home>
-          <i class="fa-solid fa-arrow-left"></i> Back to Home
-        </button>
-      </div>
-
-      <div class="subpage-wrap">
-        <div class="subpage-card">
-          <div class="subpage-header">
-            <div class="subpage-badge-icon"><i class="fa-solid fa-user-shield"></i></div>
-            <h2 id="authPageHeading">Account Access</h2>
-            <p id="authPageSub">Register with a 6-digit invite code or login with your email &amp; password to unlock downloads.</p>
-          </div>
-
-          <!-- Logged-In Dashboard View -->
-          <div id="authProfileView" style="display: none;">
-            <div class="invite-code-box">
-              <div class="invite-code-label">Logged In Account</div>
-              <h3 id="profileNameDisplay" style="font-size: 1.35rem; margin-bottom: 4px;">User</h3>
-              <p id="profileEmailDisplay" style="color: var(--muted); font-size: 0.9rem; margin-bottom: 12px;">user@example.com</p>
-              <div class="perk-badge" style="display: inline-block;">
-                <i class="fa-solid fa-circle-check"></i> Verified Member • Invite Code: <span id="profileMyCode">000000</span>
-              </div>
-            </div>
-
-            <div class="form-stack">
-              <button type="button" class="primary-action-btn" data-back-home>
-                <i class="fa-solid fa-download"></i> Go to Video Downloader
-              </button>
-              <button type="button" class="secondary-action-btn" data-nav="invite">
-                <i class="fa-solid fa-user-group"></i> View My Invite Friend Link
-              </button>
-              <button type="button" class="mini-btn" id="profileLogoutBtn" style="width: 100%; justify-content: center; padding: 12px; color: #ff6b81; border-color: rgba(255, 37, 110, 0.35);">
-                <i class="fa-solid fa-right-from-bracket"></i> Logout Account
-              </button>
-            </div>
-          </div>
-
-          <!-- Register / Login Forms View -->
-          <div id="authFormsView">
-            <div class="auth-tabs">
-              <button type="button" class="auth-tab-btn active" id="tabRegisterBtn">
-                <i class="fa-solid fa-user-plus"></i> Register
-              </button>
-              <button type="button" class="auth-tab-btn" id="tabLoginBtn">
-                <i class="fa-solid fa-right-to-bracket"></i> Login
-              </button>
-            </div>
-
-            <!-- REGISTER FORM (1. Name, 2. Email, 3. Password, 4. Confirm Password, 5. Invite Code) -->
-            <form id="registerForm" class="form-stack" novalidate>
-              <div class="field-group">
-                <label for="regName">1. Full Name <span class="req-tag">*Required</span></label>
-                <div class="field-input-box">
-                  <i class="fa-solid fa-user"></i>
-                  <input type="text" id="regName" placeholder="Enter your full name" required />
-                </div>
-              </div>
-
-              <div class="field-group">
-                <label for="regEmail">2. Email Address <span class="req-tag">*Required</span></label>
-                <div class="field-input-box">
-                  <i class="fa-solid fa-envelope"></i>
-                  <input type="email" id="regEmail" placeholder="Enter your email address" required />
-                </div>
-              </div>
-
-              <div class="field-group">
-                <label for="regPassword">3. Password <span class="req-tag">*Min 6 chars</span></label>
-                <div class="field-input-box">
-                  <i class="fa-solid fa-lock"></i>
-                  <input type="password" id="regPassword" placeholder="Create password" required />
-                  <button type="button" class="eye-toggle" data-toggle-pass="regPassword"><i class="fa-solid fa-eye"></i></button>
-                </div>
-              </div>
-
-              <div class="field-group">
-                <label for="regConfirmPassword">4. Confirm Password <span class="req-tag">*Required</span></label>
-                <div class="field-input-box">
-                  <i class="fa-solid fa-shield-halved"></i>
-                  <input type="password" id="regConfirmPassword" placeholder="Re-enter password" required />
-                  <button type="button" class="eye-toggle" data-toggle-pass="regConfirmPassword"><i class="fa-solid fa-eye"></i></button>
-                </div>
-              </div>
-
-              <div class="field-group">
-                <label for="regInviteCode">5. Invite Code (6 Digits) <span class="req-tag">*Mandatory</span></label>
-                <div class="field-input-box">
-                  <i class="fa-solid fa-key"></i>
-                  <input type="text" id="regInviteCode" maxlength="6" inputmode="numeric" placeholder="Enter 6-digit invite code (e.g. 123456)" required />
-                </div>
-              </div>
-
-              <div class="form-feedback" id="regFeedback"></div>
-
-              <button type="submit" class="primary-action-btn">
-                <i class="fa-solid fa-user-check"></i> Register Account
-              </button>
-            </form>
-
-            <!-- LOGIN FORM (Email & Password) -->
-            <form id="loginForm" class="form-stack" style="display: none;" novalidate>
-              <div class="field-group">
-                <label for="loginEmail">Email Address</label>
-                <div class="field-input-box">
-                  <i class="fa-solid fa-envelope"></i>
-                  <input type="email" id="loginEmail" placeholder="Enter your registered email" required />
-                </div>
-              </div>
-
-              <div class="field-group">
-                <label for="loginPassword">Password</label>
-                <div class="field-input-box">
-                  <i class="fa-solid fa-lock"></i>
-                  <input type="password" id="loginPassword" placeholder="Enter your password" required />
-                  <button type="button" class="eye-toggle" data-toggle-pass="loginPassword"><i class="fa-solid fa-eye"></i></button>
-                </div>
-              </div>
-
-              <div class="form-feedback" id="loginFeedback"></div>
-
-              <button type="submit" class="secondary-action-btn">
-                <i class="fa-solid fa-right-to-bracket"></i> Login Account
-              </button>
-            </form>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- PAGE 4: TOOL 2 — PROMO CODE PAGE -->
-    <section id="promo-page" class="page">
-      <div class="result-topbar">
-        <button type="button" class="back-btn" data-back-home>
-          <i class="fa-solid fa-arrow-left"></i> Back to Home
-        </button>
-      </div>
-
-      <div class="subpage-wrap">
-        <div class="subpage-card">
-          <div class="subpage-header">
-            <div class="subpage-badge-icon" style="background: linear-gradient(135deg, var(--accent-4), var(--accent-3));">
-              <i class="fa-solid fa-ticket"></i>
-            </div>
-            <h2>Promo Code Center</h2>
-            <p>Enter a valid promo code below to unlock bonus HDR &amp; VIP downloader perks.</p>
-          </div>
-
-          <form id="promoForm" class="form-stack">
-            <div class="field-group">
-              <label for="promoCodeInput">Enter Promo Code</label>
-              <div class="field-input-box">
-                <i class="fa-solid fa-tag"></i>
-                <input type="text" id="promoCodeInput" placeholder="e.g. ALLSNAP2026 or HDRPRO" autocomplete="off" style="text-transform: uppercase;" />
-              </div>
-            </div>
-
-            <div class="form-feedback" id="promoFeedback"></div>
-
-            <button type="submit" class="primary-action-btn">
-              <i class="fa-solid fa-gift"></i> Apply Promo Code
-            </button>
-          </form>
-
-          <div class="quick-suggestions" style="margin-top: 18px;">
-            <span>Try Codes:</span>
-            <button type="button" class="quick-sug-chip promo-chip" data-code="ALLSNAP2026">ALLSNAP2026</button>
-            <button type="button" class="quick-sug-chip promo-chip" data-code="HDRPRO">HDRPRO</button>
-            <button type="button" class="quick-sug-chip promo-chip" data-code="VIPFREE">VIPFREE</button>
-          </div>
-
-          <div style="margin-top: 24px;">
-            <h4 style="font-size: 0.96rem; margin-bottom: 10px; color: var(--accent-1);">
-              <i class="fa-solid fa-sparkles"></i> Unlocked Promo Perks
-            </h4>
-            <div class="perk-list" id="promoPerksList"></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- PAGE 5: TOOL 3 — INVITE FRIEND LINK PAGE (6-DIGIT CODE) -->
-    <section id="invite-page" class="page">
-      <div class="result-topbar">
-        <button type="button" class="back-btn" data-back-home>
-          <i class="fa-solid fa-arrow-left"></i> Back to Home
-        </button>
-      </div>
-
-      <div class="subpage-wrap">
-        <div class="subpage-card">
-          <div class="subpage-header">
-            <div class="subpage-badge-icon" style="background: linear-gradient(135deg, var(--accent-3), var(--accent-2));">
-              <i class="fa-solid fa-user-group"></i>
-            </div>
-            <h2>Invite Friends</h2>
-            <p>Share your 6-digit invite code or personal invite link. New users must enter a 6-digit invite code to register.</p>
-          </div>
-
-          <div class="invite-code-box">
-            <div class="invite-code-label">Your 6-Digit Invite Code</div>
-            <div class="invite-code-digits" id="myInviteCodeDisplay">482910</div>
-            <button type="button" class="mini-btn" id="copyInviteCodeBtn">
-              <i class="fa-solid fa-copy"></i> Copy 6-Digit Code
-            </button>
-          </div>
-
-          <div class="field-group" style="margin-bottom: 8px;">
-            <label>Your Invite Friend Link</label>
-          </div>
-          <div class="invite-link-row">
-            <input type="text" id="myInviteLinkInput" readonly />
-            <button type="button" class="mini-btn" id="copyInviteLinkBtn">
-              <i class="fa-solid fa-link"></i> Copy Link
-            </button>
-          </div>
-
-          <button type="button" class="secondary-action-btn" id="shareInviteBtn">
-            <i class="fa-solid fa-share-nodes"></i> Share Invite Link With Friends
-          </button>
-
-          <div class="stats-row">
-            <div class="stat-box">
-              <div class="stat-val" id="inviteJoinedCount">0</div>
-              <div class="stat-lbl">Friends Joined</div>
-            </div>
-            <div class="stat-box">
-              <div class="stat-val" style="color: var(--success);">6 Digits</div>
-              <div class="stat-lbl">Verified Code Format</div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- PAGE 6: TOOL 4 — DIRECT DOWNLOAD (ONLY INSTALL PWA APP NOW) -->
-    <section id="pwa-page" class="page">
-      <div class="result-topbar">
-        <button type="button" class="back-btn" data-back-home>
-          <i class="fa-solid fa-arrow-left"></i> Back to Home
-        </button>
-      </div>
-
-      <div class="subpage-wrap">
-        <div class="subpage-card">
-          <div class="subpage-header">
-            <div class="subpage-badge-icon" style="background: linear-gradient(135deg, var(--success), var(--accent-1)); color: #000;">
-              <i class="fa-solid fa-mobile-screen-button"></i>
-            </div>
-            <h2>Direct Download (PWA)</h2>
-            <p>Install AllSnap Pro directly on your phone or PC as a fast Progressive Web App (PWA).</p>
-          </div>
-
-          <!-- ONLY Install PWA App Now Section -->
-          <div class="pwa-box">
-            <h4><i class="fa-solid fa-rocket"></i> Install AllSnap Pro (PWA App)</h4>
-            <p id="pwaStatusText">Checking PWA install readiness...</p>
-            <button type="button" class="primary-action-btn" id="installPwaBtn">
-              <i class="fa-solid fa-download"></i> Install PWA App Now
-            </button>
-            <ol class="pwa-steps" id="pwaGuideSteps">
-              <li><strong>Android / Chrome:</strong> Tap browser menu (⋮) &rarr; <em>Install App</em> or <em>Add to Home screen</em>.</li>
-              <li><strong>iPhone / Safari:</strong> Tap Share (<i class="fa-solid fa-arrow-up-from-bracket"></i>) &rarr; <em>Add to Home Screen</em>.</li>
-              <li><strong>PC / Chrome / Edge:</strong> Click the Install icon in the address bar.</li>
-            </ol>
-          </div>
-        </div>
-      </div>
-    </section>
   </main>
 
   <!-- Toast Container -->
@@ -2460,54 +1757,10 @@
 
   <script>
     // ==========================================
-    // PWA DYNAMIC MANIFEST, ICON & INSTALL SETUP
-    // ==========================================
-    let deferredPwaPrompt = null;
-
-    (function initPWA() {
-      const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#00f5eb"/><stop offset="50%" stop-color="#6d6aff"/><stop offset="100%" stop-color="#ff256e"/></linearGradient></defs><rect width="512" height="512" rx="120" fill="#05060b"/><rect x="24" y="24" width="464" height="464" rx="104" fill="url(#g)" opacity="0.22"/><path d="M256 112v188m0 0l-74-74m74 74l74-74M136 364h240" stroke="url(#g)" stroke-width="38" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>`;
-      const iconDataUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgIcon);
-
-      const pwaIconLink = document.getElementById('pwaIconLink');
-      const appleIconLink = document.getElementById('appleIconLink');
-      const manifestLink = document.getElementById('pwaManifestLink');
-
-      if (pwaIconLink) pwaIconLink.href = iconDataUrl;
-      if (appleIconLink) appleIconLink.href = iconDataUrl;
-
-      const manifestObj = {
-        name: 'AllSnap Pro — 5-in-1 HDR Downloader',
-        short_name: 'AllSnap Pro',
-        description: 'Free 5-in-1 HD Video Downloader for TikTok, Facebook, Instagram, Snapchat & YouTube without watermark.',
-        start_url: location.href.split('#')[0],
-        display: 'standalone',
-        background_color: '#05060b',
-        theme_color: '#05060b',
-        icons: [
-          { src: iconDataUrl, sizes: '192x192', type: 'image/svg+xml', purpose: 'any maskable' },
-          { src: iconDataUrl, sizes: '512x512', type: 'image/svg+xml', purpose: 'any maskable' }
-        ]
-      };
-
-      if (manifestLink) {
-        manifestLink.href = 'data:application/manifest+json;charset=utf-8,' + encodeURIComponent(JSON.stringify(manifestObj));
-      }
-
-      if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
-        navigator.serviceWorker.register('./sw.js').catch(() => {});
-      }
-    })();
-
-    // ==========================================
     // DOM REFERENCES
     // ==========================================
     const homePage = document.getElementById('home-page');
     const resultPage = document.getElementById('result-page');
-    const authPage = document.getElementById('auth-page');
-    const promoPage = document.getElementById('promo-page');
-    const invitePage = document.getElementById('invite-page');
-    const pwaPage = document.getElementById('pwa-page');
-
     const loadingScreen = document.getElementById('loading-screen');
     const loadingText = document.getElementById('loadingText');
     const loadingSub = document.getElementById('loadingSub');
@@ -2529,20 +1782,9 @@
     const suggestionsBox = document.getElementById('suggestionsBox');
     const sugList = document.getElementById('sugList');
     const closeSugBtn = document.getElementById('closeSugBtn');
-    const quickSugChips = document.querySelectorAll('.quick-sug-chip:not(.promo-chip)');
-
-    const homeLockNotice = document.getElementById('homeLockNotice');
-    const homeRegisterNowBtn = document.getElementById('homeRegisterNowBtn');
-
-    // Menu Drawer Elements
-    const menuToggleBtn = document.getElementById('menuToggleBtn');
-    const sideDrawer = document.getElementById('sideDrawer');
-    const drawerBackdrop = document.getElementById('drawerBackdrop');
-    const drawerCloseBtn = document.getElementById('drawerCloseBtn');
-    const drawerHomeBtn = document.getElementById('drawerHomeBtn');
-    const drawerLogoutBtn = document.getElementById('drawerLogoutBtn');
-    const drawerUserName = document.getElementById('drawerUserName');
-    const drawerUserSub = document.getElementById('drawerUserSub');
+    const quickSugChips = document.querySelectorAll('.quick-sug-chip');
+    const pwaInstallBtn = document.getElementById('pwaInstallBtn');
+    const pwaStatusText = document.getElementById('pwaStatusText');
 
     // Result Elements
     const mediaBox = document.getElementById('mediaBox');
@@ -2595,557 +1837,171 @@
     scrollTopBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
 
     // ==========================================
-    // DRAWER MENU & MULTI-PAGE NAVIGATION
+    // PWA DIRECT DOWNLOAD & AUTO-UPDATE ENGINE
     // ==========================================
-    function openDrawer() {
-      sideDrawer.classList.add('open');
-      drawerBackdrop.classList.add('open');
-      sideDrawer.setAttribute('aria-hidden', 'false');
+    let deferredInstallPrompt = null;
+
+    function createPwaIconDataUrl(size) {
+      const canvas = document.createElement('canvas');
+      canvas.width = size;
+      canvas.height = size;
+      const ctx = canvas.getContext('2d');
+
+      const grad = ctx.createLinearGradient(0, 0, size, size);
+      grad.addColorStop(0, '#00f5eb');
+      grad.addColorStop(0.5, '#6d6aff');
+      grad.addColorStop(1, '#ff256e');
+
+      ctx.fillStyle = '#05060b';
+      ctx.fillRect(0, 0, size, size);
+
+      const pad = size * 0.1;
+      const r = size * 0.22;
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.roundRect(pad, pad, size - pad * 2, size - pad * 2, r);
+      ctx.fill();
+
+      // Draw crisp down-arrow symbol
+      ctx.strokeStyle = '#ffffff';
+      ctx.lineWidth = size * 0.09;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.beginPath();
+      ctx.moveTo(size * 0.5, size * 0.28);
+      ctx.lineTo(size * 0.5, size * 0.64);
+      ctx.moveTo(size * 0.34, size * 0.5);
+      ctx.lineTo(size * 0.5, size * 0.66);
+      ctx.lineTo(size * 0.66, size * 0.5);
+      ctx.moveTo(size * 0.32, size * 0.74);
+      ctx.lineTo(size * 0.68, size * 0.74);
+      ctx.stroke();
+
+      return canvas.toDataURL('image/png');
     }
 
-    function closeDrawer() {
-      sideDrawer.classList.remove('open');
-      drawerBackdrop.classList.remove('open');
-      sideDrawer.setAttribute('aria-hidden', 'true');
-    }
-
-    menuToggleBtn.addEventListener('click', openDrawer);
-    drawerCloseBtn.addEventListener('click', closeDrawer);
-    drawerBackdrop.addEventListener('click', closeDrawer);
-
-    const pageMap = {
-      home: homePage,
-      result: resultPage,
-      auth: authPage,
-      promo: promoPage,
-      invite: invitePage,
-      pwa: pwaPage
-    };
-
-    const hashMap = {
-      home: '#home',
-      result: '#video',
-      auth: '#account',
-      promo: '#promo',
-      invite: '#invite',
-      pwa: '#download-app'
-    };
-
-    function openPage(pageName) {
-      closeDrawer();
-      if (pageName !== 'result') {
-        videoPreview.pause();
-        audioSync.pause();
-        videoPreview.src = '';
-        audioSync.src = '';
-        ytIframeFallback.src = '';
-        imagePreview.src = '';
-      }
-
-      Object.entries(pageMap).forEach(([key, el]) => {
-        el.classList.toggle('active', key === pageName);
-      });
-
-      const targetHash = hashMap[pageName] || '#home';
-      if (location.hash !== targetHash) {
-        history.pushState({ page: pageName }, '', targetHash);
-      }
-
-      if (pageName === 'invite') refreshInvitePage();
-      if (pageName === 'promo') renderPromoPerks();
-      if (pageName === 'auth') renderAuthState();
-      if (pageName === 'pwa') updatePwaStatus();
-
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    document.querySelectorAll('[data-nav]').forEach((btn) => {
-      btn.addEventListener('click', () => openPage(btn.dataset.nav));
-    });
-
-    document.querySelectorAll('[data-back-home]').forEach((btn) => {
-      btn.addEventListener('click', () => openPage('home'));
-    });
-
-    drawerHomeBtn.addEventListener('click', () => openPage('home'));
-    backBtn.addEventListener('click', () => openPage('home'));
-    logoBtn.addEventListener('click', (e) => {
-      e.preventDefault();
-      openPage('home');
-    });
-
-    homeRegisterNowBtn.addEventListener('click', () => {
-      openPage('auth');
-      switchAuthTab('register');
-    });
-
-    aboutNavLink.addEventListener('click', (e) => {
-      if (!homePage.classList.contains('active')) {
-        e.preventDefault();
-        openPage('home');
-        setTimeout(() => {
-          document.getElementById('about-website').scrollIntoView({ behavior: 'smooth' });
-        }, 120);
-      }
-    });
-
-    window.addEventListener('popstate', () => {
-      const h = location.hash;
-      if (h === '#video' && hasLoadedMedia) openPage('result');
-      else if (h === '#account') openPage('auth');
-      else if (h === '#promo') openPage('promo');
-      else if (h === '#invite') openPage('invite');
-      else if (h === '#download-app') openPage('pwa');
-      else openPage('home');
-    });
-
-    // ==========================================
-    // TOOL 1 & 3: USER ACCOUNT + 6-DIGIT INVITE CODE SYSTEM
-    // ==========================================
-    const USERS_KEY = 'allsnap_pro_users_v1';
-    const SESSION_KEY = 'allsnap_pro_session_v1';
-    const GUEST_INVITE_KEY = 'allsnap_pro_guest_invite_v1';
-
-    function generateSixDigitCode() {
-      return String(Math.floor(100000 + Math.random() * 900000));
-    }
-
-    function getUsers() {
-      try { return JSON.parse(localStorage.getItem(USERS_KEY) || '[]'); } catch { return []; }
-    }
-
-    function saveUsers(list) {
-      try { localStorage.setItem(USERS_KEY, JSON.stringify(list)); } catch {}
-    }
-
-    function getCurrentUser() {
+    function initDynamicPwaManifest() {
       try {
-        const email = localStorage.getItem(SESSION_KEY);
-        if (!email) return null;
-        return getUsers().find((u) => u.email.toLowerCase() === email.toLowerCase()) || null;
-      } catch {
-        return null;
-      }
-    }
-
-    // Strict Registration Check: Blocks all downloads until registered/logged in
-    function requireRegisteredUser() {
-      const user = getCurrentUser();
-      if (user) return true;
-
-      showToast('Please register an account first to download!', 'fa-solid fa-lock');
-      openPage('auth');
-      switchAuthTab('register');
-      regFeedback.className = 'form-feedback err';
-      regFeedback.textContent = 'Account registration is required before downloading any video.';
-      return false;
-    }
-
-    function getOrCreateGuestCode() {
-      try {
-        let code = localStorage.getItem(GUEST_INVITE_KEY);
-        if (!code || !/^\d{6}$/.test(code)) {
-          code = generateSixDigitCode();
-          localStorage.setItem(GUEST_INVITE_KEY, code);
-        }
-        return code;
-      } catch {
-        return '482910';
-      }
-    }
-
-    // Auth UI Elements
-    const tabRegisterBtn = document.getElementById('tabRegisterBtn');
-    const tabLoginBtn = document.getElementById('tabLoginBtn');
-    const registerForm = document.getElementById('registerForm');
-    const loginForm = document.getElementById('loginForm');
-    const regFeedback = document.getElementById('regFeedback');
-    const loginFeedback = document.getElementById('loginFeedback');
-    const authFormsView = document.getElementById('authFormsView');
-    const authProfileView = document.getElementById('authProfileView');
-    const authPageHeading = document.getElementById('authPageHeading');
-    const authPageSub = document.getElementById('authPageSub');
-    const profileNameDisplay = document.getElementById('profileNameDisplay');
-    const profileEmailDisplay = document.getElementById('profileEmailDisplay');
-    const profileMyCode = document.getElementById('profileMyCode');
-    const profileLogoutBtn = document.getElementById('profileLogoutBtn');
-
-    function switchAuthTab(tab) {
-      const isReg = tab === 'register';
-      tabRegisterBtn.classList.toggle('active', isReg);
-      tabLoginBtn.classList.toggle('active', !isReg);
-      registerForm.style.display = isReg ? 'flex' : 'none';
-      loginForm.style.display = isReg ? 'none' : 'flex';
-      regFeedback.textContent = '';
-      loginFeedback.textContent = '';
-    }
-
-    tabRegisterBtn.addEventListener('click', () => switchAuthTab('register'));
-    tabLoginBtn.addEventListener('click', () => switchAuthTab('login'));
-
-    document.querySelectorAll('[data-toggle-pass]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const inp = document.getElementById(btn.dataset.togglePass);
-        if (!inp) return;
-        const isPass = inp.type === 'password';
-        inp.type = isPass ? 'text' : 'password';
-        btn.innerHTML = isPass ? '<i class="fa-solid fa-eye-slash"></i>' : '<i class="fa-solid fa-eye"></i>';
-      });
-    });
-
-    // Restrict invite code input strictly to digits (6 numbers)
-    const regInviteCodeInput = document.getElementById('regInviteCode');
-    regInviteCodeInput.addEventListener('input', () => {
-      regInviteCodeInput.value = regInviteCodeInput.value.replace(/\D/g, '').slice(0, 6);
-    });
-
-    function renderAuthState() {
-      const user = getCurrentUser();
-      if (user) {
-        drawerUserName.textContent = user.name;
-        drawerUserSub.textContent = user.email;
-        drawerLogoutBtn.style.display = 'inline-flex';
-        homeLockNotice.classList.remove('visible');
-
-        authFormsView.style.display = 'none';
-        authProfileView.style.display = 'block';
-        authPageHeading.textContent = 'My Account';
-        authPageSub.textContent = 'You are signed in to AllSnap Pro. All downloads are unlocked!';
-        profileNameDisplay.textContent = user.name;
-        profileEmailDisplay.textContent = user.email;
-        profileMyCode.textContent = user.myInviteCode;
-      } else {
-        drawerUserName.textContent = 'Guest User';
-        drawerUserSub.textContent = 'Register required to download';
-        drawerLogoutBtn.style.display = 'none';
-        homeLockNotice.classList.add('visible');
-
-        authFormsView.style.display = 'block';
-        authProfileView.style.display = 'none';
-        authPageHeading.textContent = 'Account Access';
-        authPageSub.textContent = 'Register with a 6-digit invite code or login with your email & password to unlock downloads.';
-      }
-    }
-
-    function logoutUser() {
-      try { localStorage.removeItem(SESSION_KEY); } catch {}
-      renderAuthState();
-      showToast('Logged out! Register or login to download.', 'fa-solid fa-right-from-bracket');
-    }
-
-    profileLogoutBtn.addEventListener('click', logoutUser);
-    drawerLogoutBtn.addEventListener('click', () => {
-      logoutUser();
-      closeDrawer();
-    });
-
-    // Register Account Submit (Strict 6-digit Invite Code Validation)
-    registerForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-      regFeedback.className = 'form-feedback err';
-
-      const name = document.getElementById('regName').value.trim();
-      const email = document.getElementById('regEmail').value.trim().toLowerCase();
-      const password = document.getElementById('regPassword').value;
-      const confirmPassword = document.getElementById('regConfirmPassword').value;
-      const inviteCode = regInviteCodeInput.value.trim();
-
-      if (!name || name.length < 2) {
-        regFeedback.textContent = 'Please enter your full name.';
-        return;
-      }
-      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-        regFeedback.textContent = 'Please enter a valid email address.';
-        return;
-      }
-      if (!password || password.length < 6) {
-        regFeedback.textContent = 'Password must be at least 6 characters.';
-        return;
-      }
-      if (password !== confirmPassword) {
-        regFeedback.textContent = 'Password and Confirm Password do not match.';
-        return;
-      }
-      if (!inviteCode) {
-        regFeedback.textContent = 'Invite Code is required! You cannot register without an invite code.';
-        return;
-      }
-      if (!/^\d{6}$/.test(inviteCode)) {
-        regFeedback.textContent = 'Invite Code must be a valid 6-digit number.';
-        return;
-      }
-
-      const users = getUsers();
-      if (users.some((u) => u.email.toLowerCase() === email)) {
-        regFeedback.textContent = 'This email is already registered. Please Login.';
-        return;
-      }
-
-      let newCode = generateSixDigitCode();
-      while (newCode === inviteCode || users.some((u) => u.myInviteCode === newCode)) {
-        newCode = generateSixDigitCode();
-      }
-
-      const referrer = users.find((u) => u.myInviteCode === inviteCode);
-      if (referrer) {
-        referrer.invitedCount = (referrer.invitedCount || 0) + 1;
-      }
-
-      const newUser = {
-        name,
-        email,
-        password,
-        invitedBy: inviteCode,
-        myInviteCode: newCode,
-        invitedCount: 0,
-        createdAt: Date.now()
-      };
-
-      users.push(newUser);
-      saveUsers(users);
-      try { localStorage.setItem(SESSION_KEY, email); } catch {}
-
-      regFeedback.className = 'form-feedback ok';
-      regFeedback.textContent = 'Account registered successfully! Downloads unlocked.';
-      registerForm.reset();
-      showToast(`Welcome ${name}! Downloads are now unlocked.`, 'fa-solid fa-circle-check');
-      setTimeout(() => renderAuthState(), 500);
-    });
-
-    // Login Account Submit
-    loginForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-      loginFeedback.className = 'form-feedback err';
-
-      const email = document.getElementById('loginEmail').value.trim().toLowerCase();
-      const password = document.getElementById('loginPassword').value;
-
-      if (!email || !password) {
-        loginFeedback.textContent = 'Please enter both email and password.';
-        return;
-      }
-
-      const users = getUsers();
-      const found = users.find((u) => u.email.toLowerCase() === email && u.password === password);
-      if (!found) {
-        loginFeedback.textContent = 'Invalid email or password.';
-        return;
-      }
-
-      try { localStorage.setItem(SESSION_KEY, found.email); } catch {}
-      loginFeedback.className = 'form-feedback ok';
-      loginFeedback.textContent = 'Login successful! Downloads unlocked.';
-      loginForm.reset();
-      showToast(`Welcome back, ${found.name}!`, 'fa-solid fa-circle-check');
-      setTimeout(() => renderAuthState(), 400);
-    });
-
-    // Invite Friend Page Logic
-    const myInviteCodeDisplay = document.getElementById('myInviteCodeDisplay');
-    const myInviteLinkInput = document.getElementById('myInviteLinkInput');
-    const copyInviteCodeBtn = document.getElementById('copyInviteCodeBtn');
-    const copyInviteLinkBtn = document.getElementById('copyInviteLinkBtn');
-    const shareInviteBtn = document.getElementById('shareInviteBtn');
-    const inviteJoinedCount = document.getElementById('inviteJoinedCount');
-
-    function getActiveInviteInfo() {
-      const user = getCurrentUser();
-      const code = user ? user.myInviteCode : getOrCreateGuestCode();
-      const baseUrl = location.href.split('#')[0].split('?')[0];
-      const link = `${baseUrl}?ref=${code}#account`;
-      return { code, link, count: user ? (user.invitedCount || 0) : 0 };
-    }
-
-    function refreshInvitePage() {
-      const info = getActiveInviteInfo();
-      myInviteCodeDisplay.textContent = info.code;
-      myInviteLinkInput.value = info.link;
-      inviteJoinedCount.textContent = info.count;
-    }
-
-    copyInviteCodeBtn.addEventListener('click', async () => {
-      const info = getActiveInviteInfo();
-      try {
-        await navigator.clipboard.writeText(info.code);
-        showToast(`6-digit code ${info.code} copied!`, 'fa-solid fa-copy');
-      } catch {
-        showToast('Copy failed. Please copy manually.', 'fa-solid fa-triangle-exclamation');
-      }
-    });
-
-    copyInviteLinkBtn.addEventListener('click', async () => {
-      const info = getActiveInviteInfo();
-      try {
-        await navigator.clipboard.writeText(info.link);
-        showToast('Invite Friend Link copied!', 'fa-solid fa-link');
-      } catch {
-        myInviteLinkInput.select();
-        showToast('Link selected — press Ctrl+C to copy.', 'fa-solid fa-copy');
-      }
-    });
-
-    shareInviteBtn.addEventListener('click', async () => {
-      const info = getActiveInviteInfo();
-      const text = `Join AllSnap Pro 5-in-1 Video Downloader using my 6-digit invite code: ${info.code}`;
-      if (navigator.share) {
-        try {
-          await navigator.share({ title: 'AllSnap Pro Invite', text, url: info.link });
-          return;
-        } catch {}
-      }
-      copyInviteLinkBtn.click();
-    });
-
-    // Auto-fill Invite Code if opened via ?ref=XXXXXX
-    (function checkUrlReferral() {
-      try {
-        const params = new URLSearchParams(location.search);
-        const ref = (params.get('ref') || '').replace(/\D/g, '').slice(0, 6);
-        if (/^\d{6}$/.test(ref)) {
-          regInviteCodeInput.value = ref;
-          if (location.hash === '#account') {
-            openPage('auth');
-            switchAuthTab('register');
-          }
-        }
+        const icon192 = createPwaIconDataUrl(192);
+        const icon512 = createPwaIconDataUrl(512);
+        const startHref = location.protocol.startsWith('http') ? location.pathname || './' : './';
+        const manifest = {
+          name: 'AllSnap Pro — 5-in-1 Video Downloader',
+          short_name: 'AllSnap Pro',
+          description: 'Free 5-in-1 HD Video Downloader without watermark with auto-updating PWA support.',
+          start_url: startHref,
+          scope: './',
+          display: 'standalone',
+          background_color: '#05060b',
+          theme_color: '#05060b',
+          orientation: 'portrait-primary',
+          icons: [
+            { src: icon192, sizes: '192x192', type: 'image/png', purpose: 'any maskable' },
+            { src: icon512, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }
+          ]
+        };
+        const blob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
+        document.getElementById('pwaManifestLink').href = URL.createObjectURL(blob);
       } catch {}
-    })();
-
-    renderAuthState();
-
-    // ==========================================
-    // TOOL 2: PROMO CODE PAGE LOGIC
-    // ==========================================
-    const PROMO_STORAGE_KEY = 'allsnap_pro_redeemed_promos_v1';
-    const AVAILABLE_PROMOS = {
-      ALLSNAP2026: 'HDR Ultra Priority Stream Unlocked',
-      HDRPRO: 'Pro Visual Badge & Fast Queue Enabled',
-      VIPFREE: 'VIP All-in-One Unlimited Access Active',
-      PRO5IN1: '5-in-1 VIP Downloader Boost Active'
-    };
-
-    const promoForm = document.getElementById('promoForm');
-    const promoCodeInput = document.getElementById('promoCodeInput');
-    const promoFeedback = document.getElementById('promoFeedback');
-    const promoPerksList = document.getElementById('promoPerksList');
-
-    function getRedeemedPromos() {
-      try { return JSON.parse(localStorage.getItem(PROMO_STORAGE_KEY) || '[]'); } catch { return []; }
     }
 
-    function renderPromoPerks() {
-      const list = getRedeemedPromos();
-      promoPerksList.innerHTML = '';
-      if (list.length === 0) {
-        promoPerksList.innerHTML = '<div class="perk-item" style="color: var(--muted); justify-content: center;">No promo codes redeemed yet.</div>';
-        return;
-      }
-      list.forEach((p) => {
-        const div = document.createElement('div');
-        div.className = 'perk-item';
-        div.innerHTML = `
-          <div>
-            <strong style="color: var(--accent-4);">${p.code}</strong>
-            <div style="font-size: 0.78rem; color: var(--muted); margin-top: 2px;">${p.perk}</div>
-          </div>
-          <span class="perk-badge"><i class="fa-solid fa-check"></i> Active</span>
-        `;
-        promoPerksList.appendChild(div);
-      });
-    }
-
-    document.querySelectorAll('.promo-chip').forEach((chip) => {
-      chip.addEventListener('click', () => {
-        promoCodeInput.value = chip.dataset.code;
-        promoCodeInput.focus();
-      });
-    });
-
-    promoForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const code = promoCodeInput.value.trim().toUpperCase();
-      promoFeedback.className = 'form-feedback err';
-
-      if (!code) {
-        promoFeedback.textContent = 'Please enter a promo code.';
-        return;
-      }
-      const perk = AVAILABLE_PROMOS[code];
-      if (!perk) {
-        promoFeedback.textContent = 'Invalid or expired promo code. Try ALLSNAP2026, HDRPRO, or VIPFREE.';
-        return;
-      }
-
-      const list = getRedeemedPromos();
-      if (list.some((x) => x.code === code)) {
-        promoFeedback.textContent = 'You have already redeemed this promo code!';
-        return;
-      }
-
-      list.unshift({ code, perk, redeemedAt: Date.now() });
-      try { localStorage.setItem(PROMO_STORAGE_KEY, JSON.stringify(list)); } catch {}
-      promoFeedback.className = 'form-feedback ok';
-      promoFeedback.textContent = `Success! ${perk}`;
-      promoCodeInput.value = '';
-      renderPromoPerks();
-      showToast(`Promo ${code} activated!`, 'fa-solid fa-ticket');
-    });
-
-    // ==========================================
-    // TOOL 4: INSTALL PWA APP NOW LOGIC
-    // ==========================================
-    const installPwaBtn = document.getElementById('installPwaBtn');
-    const pwaStatusText = document.getElementById('pwaStatusText');
-
-    function updatePwaStatus() {
+    async function registerAutoUpdatingSW() {
       const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
       if (isStandalone) {
-        pwaStatusText.innerHTML = '<span style="color: var(--success); font-weight: 700;"><i class="fa-solid fa-circle-check"></i> AllSnap Pro PWA is already installed and running!</span>';
-        installPwaBtn.innerHTML = '<i class="fa-solid fa-check"></i> App Already Installed';
-      } else if (deferredPwaPrompt) {
-        pwaStatusText.innerHTML = '<span style="color: var(--accent-1); font-weight: 700;"><i class="fa-solid fa-bolt"></i> Ready for 1-click PWA installation on your device!</span>';
-        installPwaBtn.innerHTML = '<i class="fa-solid fa-download"></i> Install PWA App Now';
-      } else {
-        pwaStatusText.textContent = 'Tap Install PWA App Now below or use your browser menu ("Add to Home Screen" / "Install App") to install AllSnap Pro.';
+        pwaInstallBtn.disabled = true;
+        pwaInstallBtn.innerHTML = '<i class="fa-solid fa-circle-check"></i> <span>App Installed (Auto-Sync On)</span>';
+        pwaStatusText.textContent = 'Running in App Mode • Auto-updates enabled';
+      }
+
+      if (!('serviceWorker' in navigator) || !location.protocol.startsWith('http')) {
+        if (!isStandalone) {
+          pwaStatusText.textContent = 'Host on HTTPS / localhost with sw.js for 1-click PWA install';
+        }
+        return;
+      }
+
+      try {
+        const reg = await navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' });
+        reg.update().catch(() => {});
+
+        // Automatically sync when website changes
+        reg.addEventListener('updatefound', () => {
+          const newWorker = reg.installing;
+          if (!newWorker) return;
+          newWorker.addEventListener('statechange', () => {
+            if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
+              newWorker.postMessage({ type: 'SKIP_WAITING' });
+            }
+          });
+        });
+
+        let refreshing = false;
+        navigator.serviceWorker.addEventListener('controllerchange', () => {
+          if (refreshing) return;
+          refreshing = true;
+          showToast('Website updated — App synced automatically!', 'fa-solid fa-rotate');
+          setTimeout(() => window.location.reload(), 900);
+        });
+
+        if (!isStandalone && !deferredInstallPrompt) {
+          pwaStatusText.textContent = 'PWA Ready • Auto-sync active';
+        }
+      } catch {
+        if (!isStandalone) {
+          pwaStatusText.textContent = 'Place sw.js next to index.html on your server for auto-sync';
+        }
       }
     }
 
     window.addEventListener('beforeinstallprompt', (e) => {
       e.preventDefault();
-      deferredPwaPrompt = e;
-      updatePwaStatus();
+      deferredInstallPrompt = e;
+      pwaInstallBtn.disabled = false;
+      pwaInstallBtn.innerHTML = '<i class="fa-solid fa-download"></i> <span>Direct Download App</span>';
+      pwaStatusText.textContent = 'Ready to install • Auto-updates enabled';
     });
 
     window.addEventListener('appinstalled', () => {
-      deferredPwaPrompt = null;
-      updatePwaStatus();
-      showToast('AllSnap Pro PWA installed!', 'fa-solid fa-mobile-screen-button');
+      deferredInstallPrompt = null;
+      pwaInstallBtn.disabled = true;
+      pwaInstallBtn.innerHTML = '<i class="fa-solid fa-circle-check"></i> <span>App Installed!</span>';
+      pwaStatusText.textContent = 'Installed • Automatically updates with website';
+      showToast('AllSnap Pro App installed!', 'fa-solid fa-circle-check');
     });
 
-    installPwaBtn.addEventListener('click', async () => {
-      if (deferredPwaPrompt) {
-        deferredPwaPrompt.prompt();
-        const choice = await deferredPwaPrompt.userChoice;
-        if (choice.outcome === 'accepted') {
-          showToast('Installing AllSnap Pro PWA...', 'fa-solid fa-rocket');
+    pwaInstallBtn.addEventListener('click', async () => {
+      if (deferredInstallPrompt) {
+        deferredInstallPrompt.prompt();
+        const { outcome } = await deferredInstallPrompt.userChoice;
+        if (outcome === 'accepted') {
+          showToast('Installing AllSnap Pro App...', 'fa-solid fa-download');
         }
-        deferredPwaPrompt = null;
-        updatePwaStatus();
+        deferredInstallPrompt = null;
+        return;
+      }
+
+      const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+      if (isIOS) {
+        showToast('iOS: Tap Share icon (↑) then "Add to Home Screen"', 'fa-solid fa-mobile-screen-button');
+      } else if (!location.protocol.startsWith('http')) {
+        showToast('Open via HTTPS/localhost with sw.js to install PWA App', 'fa-solid fa-circle-info');
       } else {
-        showToast('Use browser menu -> Install App / Add to Home Screen!', 'fa-solid fa-circle-info');
-        document.getElementById('pwaGuideSteps').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        showToast('Open browser menu (⋮) → "Install app" / "Add to Home screen"', 'fa-solid fa-circle-info');
       }
     });
 
+    initDynamicPwaManifest();
+    registerAutoUpdatingSW();
+
     // ==========================================
-    // SMART SUGGESTIONS ENGINE
+    // SMART & META SUGGESTIONS ENGINE
     // ==========================================
     const suggestionTemplates = [
-      { key: 'tiktok', icon: 'fa-brands fa-tiktok', color: '#25f4ee', label: 'https://www.tiktok.com/@username/video/...', hint: 'TikTok HD Video', fill: 'https://www.tiktok.com/' },
-      { key: 'facebook', icon: 'fa-brands fa-facebook-f', color: '#60a5fa', label: 'https://www.facebook.com/reel/... (or fb.watch/...)', hint: 'Facebook Watch / Reel', fill: 'https://www.facebook.com/reel/' },
-      { key: 'instagram', icon: 'fa-brands fa-instagram', color: '#ff6ba1', label: 'https://www.instagram.com/reel/...', hint: 'Instagram Reel / Post', fill: 'https://www.instagram.com/reel/' },
-      { key: 'snapchat', icon: 'fa-brands fa-snapchat', color: '#fffc00', label: 'https://www.snapchat.com/spotlight/...', hint: 'Snapchat Spotlight', fill: 'https://www.snapchat.com/spotlight/' },
-      { key: 'youtube', icon: 'fa-brands fa-youtube', color: '#ff574f', label: 'https://youtube.com/shorts/... (or youtu.be/...)', hint: 'YouTube Video / Shorts', fill: 'https://youtube.com/shorts/' }
+      { key: 'tiktok', icon: 'fa-brands fa-tiktok', color: '#25f4ee', label: 'https://www.tiktok.com/@username/video/...', meta: 'HD MP4 • No WM', hint: 'TikTok HD', fill: 'https://www.tiktok.com/' },
+      { key: 'facebook meta', icon: 'fa-brands fa-facebook-f', color: '#60a5fa', label: 'https://www.facebook.com/reel/... (or fb.watch/...)', meta: 'Meta • Audio HD', hint: 'Facebook Watch / Reel', fill: 'https://www.facebook.com/reel/' },
+      { key: 'instagram meta', icon: 'fa-brands fa-instagram', color: '#ff6ba1', label: 'https://www.instagram.com/reel/...', meta: 'Meta • Reels HD', hint: 'Instagram Reel / Post', fill: 'https://www.instagram.com/reel/' },
+      { key: 'snapchat', icon: 'fa-brands fa-snapchat', color: '#fffc00', label: 'https://www.snapchat.com/spotlight/...', meta: 'HD Spotlight', hint: 'Snapchat Spotlight', fill: 'https://www.snapchat.com/spotlight/' },
+      { key: 'youtube', icon: 'fa-brands fa-youtube', color: '#ff574f', label: 'https://youtube.com/shorts/... (or youtu.be/...)', meta: 'MP4 + MP3', hint: 'YouTube Video / Shorts', fill: 'https://youtube.com/shorts/' }
     ];
 
     function renderSuggestions() {
@@ -3158,7 +2014,8 @@
           icon: 'fa-solid fa-wand-magic-sparkles',
           color: 'var(--accent-1)',
           text: `https://${val}`,
-          hint: 'Auto-fix (Add https://)',
+          meta: 'Auto-Fix',
+          hint: 'Add https://',
           action: () => {
             videoUrlInput.value = `https://${val}`;
             updateInputState();
@@ -3169,7 +2026,7 @@
 
       const matched = suggestionTemplates.filter((s) => {
         if (!lower) return true;
-        return s.key.includes(lower) || s.hint.toLowerCase().includes(lower) || lower.includes(s.key);
+        return s.key.includes(lower) || s.hint.toLowerCase().includes(lower) || s.meta.toLowerCase().includes(lower) || lower.includes(s.key.split(' ')[0]);
       });
 
       const listToUse = matched.length > 0 ? matched : suggestionTemplates;
@@ -3178,6 +2035,7 @@
           icon: s.icon,
           color: s.color,
           text: s.label,
+          meta: s.meta,
           hint: s.hint,
           action: () => {
             videoUrlInput.value = s.fill;
@@ -3198,7 +2056,10 @@
             <i class="${r.icon}" style="color: ${r.color}; width: 18px; text-align: center;"></i>
             <span>${r.text}</span>
           </div>
-          <span class="sug-hint">${r.hint}</span>
+          <div class="sug-meta-group">
+            <span class="sug-meta-tag">${r.meta}</span>
+            <span class="sug-hint">${r.hint}</span>
+          </div>
         `;
         btn.addEventListener('click', r.action);
         sugList.appendChild(btn);
@@ -3291,7 +2152,6 @@
           </div>
         `;
         card.addEventListener('click', () => {
-          if (!requireRegisteredUser()) return;
           videoUrlInput.value = item.sourceUrl;
           updateInputState();
           downloadForm.dispatchEvent(new Event('submit'));
@@ -3376,6 +2236,56 @@
       }
     });
 
+    // ==========================================
+    // PAGE NAVIGATION
+    // ==========================================
+    function openPage(pageName) {
+      if (pageName === 'result') {
+        homePage.classList.remove('active');
+        resultPage.classList.add('active');
+        if (location.hash !== '#video') history.pushState({ page: 'result' }, '', '#video');
+      } else {
+        videoPreview.pause();
+        audioSync.pause();
+        videoPreview.src = '';
+        audioSync.src = '';
+        ytIframeFallback.src = '';
+        imagePreview.src = '';
+        resultPage.classList.remove('active');
+        homePage.classList.add('active');
+        if (location.hash === '#video') history.pushState({ page: 'home' }, '', '#home');
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    backBtn.addEventListener('click', () => openPage('home'));
+    logoBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      openPage('home');
+    });
+    aboutNavLink.addEventListener('click', (e) => {
+      if (resultPage.classList.contains('active')) {
+        e.preventDefault();
+        openPage('home');
+        setTimeout(() => {
+          document.getElementById('about-website').scrollIntoView({ behavior: 'smooth' });
+        }, 120);
+      }
+    });
+
+    window.addEventListener('popstate', () => {
+      if (location.hash === '#video' && hasLoadedMedia) {
+        homePage.classList.remove('active');
+        resultPage.classList.add('active');
+      } else {
+        videoPreview.pause();
+        audioSync.pause();
+        ytIframeFallback.src = '';
+        resultPage.classList.remove('active');
+        homePage.classList.add('active');
+      }
+    });
+
     // Sync hidden audio for separated Facebook DASH streams
     videoPreview.addEventListener('play', () => {
       if (needsAudioSync && audioSync.src) {
@@ -3411,7 +2321,6 @@
     }
 
     copyDirectBtn.addEventListener('click', async () => {
-      if (!requireRegisteredUser()) return;
       const target = activeShareData.directUrl || activeShareData.url;
       if (!target) return;
       try {
@@ -4127,9 +3036,7 @@
     // STREAMING DOWNLOAD WITH REAL-TIME % & MB
     // ==========================================
     async function triggerDownload(url, filename, btn) {
-      if (!requireRegisteredUser()) return;
       if (!url) return;
-
       const bar = btn.querySelector('.dl-progress-bar');
       const content = btn.querySelector('.dl-btn-content');
       const originalHTML = content.innerHTML;
@@ -4201,9 +3108,6 @@
       e.preventDefault();
       errorMsg.innerHTML = '';
       suggestionsBox.classList.remove('open');
-
-      // Block video fetching & downloading if user is not registered / logged in
-      if (!requireRegisteredUser()) return;
 
       let rawUrl = videoUrlInput.value.trim();
       if (rawUrl && !rawUrl.startsWith('http://') && !rawUrl.startsWith('https://')) {
