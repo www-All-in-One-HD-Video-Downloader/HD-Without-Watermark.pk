@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AllSnap Pro — 5-in-1 HDR Video Downloader (No Watermark)</title>
+  <title>AllSnap Pro v4.0 — 5-in-1 Max HDR Video Downloader (No Watermark)</title>
 
   <!-- SEO, PWA & Meta Suggestions -->
-  <meta name="description" content="AllSnap Pro is a free 5-in-1 HD Video Downloader for TikTok, Meta (Facebook & Instagram), Snapchat, and YouTube. Watch, install as a PWA app, and download videos in HD without watermark." />
-  <meta name="keywords" content="TikTok video downloader, Meta video downloader, Facebook reels downloader, Instagram reels downloader, Snapchat spotlight downloader, YouTube video downloader, no watermark HD video download, PWA video downloader app, AllSnap Pro" />
+  <meta name="description" content="AllSnap Pro v4.0 is a free 5-in-1 HD Video Downloader for TikTok, Meta (Facebook & Instagram), Snapchat, and YouTube with Batch ZIP Download, Offline Vault, QR Phone Transfer, A-B Loop, and PWA App." />
+  <meta name="keywords" content="TikTok video downloader, Meta video downloader, Facebook reels downloader, Instagram reels downloader, Snapchat spotlight downloader, YouTube video downloader, batch zip video downloader, no watermark HD video download, PWA video downloader app, AllSnap Pro" />
   <meta name="author" content="AllSnap Pro" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
   <meta name="theme-color" content="#05060b" />
@@ -20,27 +20,32 @@
 
   <!-- Open Graph / Meta Tags -->
   <meta property="og:locale" content="en_US" />
-  <meta property="og:title" content="AllSnap Pro — 5-in-1 HD Video Downloader (No Watermark)" />
-  <meta property="og:description" content="Download TikTok, Facebook, Instagram, Snapchat & YouTube videos in HD quality without watermark and with full original audio." />
+  <meta property="og:title" content="AllSnap Pro v4.0 — 5-in-1 Max HD Video Downloader (No Watermark)" />
+  <meta property="og:description" content="Download TikTok, Meta (Facebook & Instagram), Snapchat & YouTube videos in HD without watermark, with Batch ZIP Mode, Offline Media Vault & QR Transfer." />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="AllSnap Pro" />
 
   <!-- Twitter Card Meta Tags -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="AllSnap Pro — 5-in-1 HD Video Downloader" />
-  <meta name="twitter:description" content="Fast, free & HDR 5-in-1 video downloader without watermark. Installable PWA App with auto-updates." />
+  <meta name="twitter:title" content="AllSnap Pro v4.0 — 5-in-1 Max HD Video Downloader" />
+  <meta name="twitter:description" content="Fast, free & HDR 5-in-1 video downloader without watermark. Batch ZIP, Offline Vault & PWA App." />
 
   <!-- Dynamic PWA Manifest Placeholder -->
   <link rel="manifest" id="pwaManifestLink" />
 
   <!-- Font Awesome Icons CDN -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
+  <!-- QRCodeJS CDN for Phone Transfer -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <!-- JSZip CDN for Batch ZIP Download -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+
   <style>
     :root {
       --bg: #05060b;
-      --surface: rgba(16, 18, 30, 0.72);
+      --surface: rgba(16, 18, 30, 0.74);
       --surface-solid: #10121e;
-      --surface-light: rgba(28, 32, 52, 0.85);
+      --surface-light: rgba(28, 32, 52, 0.86);
       --border: rgba(255, 255, 255, 0.11);
       --specular: rgba(255, 255, 255, 0.18);
       --accent-1: #00f5eb;
@@ -52,7 +57,6 @@
       --muted: #9ca3af;
     }
 
-    /* True HDR Wide-Gamut P3 Colors on Supported Displays */
     @supports (color: color(display-p3 1 1 1)) {
       :root {
         --accent-1: color(display-p3 0 0.98 0.93);
@@ -61,6 +65,22 @@
         --accent-4: color(display-p3 1 0.75 0);
         --success: color(display-p3 0.08 0.96 0.62);
       }
+    }
+
+    body[data-theme="emerald"] {
+      --accent-1: #10f5a0;
+      --accent-2: #00b4d8;
+      --accent-3: #38bdf8;
+    }
+    body[data-theme="sunset"] {
+      --accent-1: #ffb800;
+      --accent-2: #ff5e3a;
+      --accent-3: #ff256e;
+    }
+    body[data-theme="crimson"] {
+      --accent-1: #ff4d6d;
+      --accent-2: #9d4edd;
+      --accent-3: #ff0055;
     }
 
     * {
@@ -80,6 +100,7 @@
       flex-direction: column;
       overflow-x: hidden;
       position: relative;
+      transition: background-color 0.3s ease;
     }
 
     /* HDR Animated Aurora Background Layer */
@@ -90,33 +111,29 @@
       pointer-events: none;
       overflow: hidden;
       background:
-        radial-gradient(ellipse 70% 50% at 15% 10%, rgba(0, 245, 235, 0.14), transparent 60%),
-        radial-gradient(ellipse 65% 55% at 55% 0%, rgba(109, 106, 255, 0.17), transparent 62%),
-        radial-gradient(ellipse 70% 55% at 88% 88%, rgba(255, 37, 110, 0.15), transparent 60%);
+        radial-gradient(ellipse 70% 50% at 15% 10%, rgba(0, 245, 235, 0.13), transparent 60%),
+        radial-gradient(ellipse 65% 55% at 55% 0%, rgba(109, 106, 255, 0.16), transparent 62%),
+        radial-gradient(ellipse 70% 55% at 88% 88%, rgba(255, 37, 110, 0.14), transparent 60%);
     }
 
     .hdr-orb {
       position: absolute;
       border-radius: 50%;
       filter: blur(85px);
-      opacity: 0.48;
+      opacity: 0.45;
       animation: hdrFloat 14s ease-in-out infinite alternate;
     }
 
     .hdr-orb.one {
-      width: 420px;
-      height: 420px;
+      width: 420px; height: 420px;
       background: var(--accent-1);
-      top: -120px;
-      left: -100px;
+      top: -120px; left: -100px;
     }
 
     .hdr-orb.two {
-      width: 460px;
-      height: 460px;
+      width: 460px; height: 460px;
       background: var(--accent-3);
-      bottom: -140px;
-      right: -120px;
+      bottom: -140px; right: -120px;
       animation-delay: -6s;
     }
 
@@ -137,21 +154,62 @@
       to { transform: translate(45px, 30px) scale(1.12); }
     }
 
+    /* Offline & Clipboard Watcher Banners */
+    .offline-banner {
+      display: none;
+      background: rgba(255, 37, 110, 0.92);
+      color: #fff;
+      text-align: center;
+      padding: 8px 16px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      z-index: 120;
+    }
+    .offline-banner.visible { display: block; }
+
+    .clipboard-banner {
+      display: none;
+      position: fixed;
+      top: 76px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 110;
+      background: rgba(16, 18, 30, 0.96);
+      backdrop-filter: blur(20px);
+      border: 1px solid var(--accent-1);
+      border-radius: 14px;
+      padding: 10px 14px;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.65);
+      align-items: center;
+      gap: 12px;
+      max-width: 92vw;
+      animation: fadeSlideUp 0.25s ease forwards;
+    }
+    .clipboard-banner.visible { display: flex; }
+    .clipboard-banner-text {
+      font-size: 0.84rem;
+      color: #e5e7eb;
+      max-width: 310px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
     /* Glassmorphic Header */
     header {
       width: 100%;
-      padding: 15px 24px;
+      padding: 14px 24px;
       border-bottom: 1px solid var(--border);
       backdrop-filter: blur(22px) saturate(190%);
       -webkit-backdrop-filter: blur(22px) saturate(190%);
-      background: rgba(5, 6, 11, 0.72);
+      background: rgba(5, 6, 11, 0.74);
       position: sticky;
       top: 0;
       z-index: 50;
     }
 
     .nav-container {
-      max-width: 1120px;
+      max-width: 1140px;
       margin: 0 auto;
       display: flex;
       justify-content: space-between;
@@ -162,8 +220,8 @@
     .logo {
       display: flex;
       align-items: center;
-      gap: 11px;
-      font-size: 1.5rem;
+      gap: 10px;
+      font-size: 1.45rem;
       font-weight: 800;
       cursor: pointer;
       letter-spacing: -0.5px;
@@ -190,12 +248,12 @@
     }
 
     .hdr-tag {
-      font-size: 0.64rem;
+      font-size: 0.63rem;
       text-transform: uppercase;
       padding: 2px 7px;
       border-radius: 6px;
       background: linear-gradient(135deg, rgba(0, 245, 235, 0.2), rgba(255, 37, 110, 0.2));
-      border: 1px solid rgba(0, 245, 235, 0.45);
+      border: 1px solid var(--accent-1);
       color: var(--accent-1);
       font-weight: 800;
       letter-spacing: 0.7px;
@@ -205,48 +263,92 @@
     .nav-right {
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 10px;
     }
 
     .nav-link {
       color: var(--muted);
       text-decoration: none;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 600;
       transition: color 0.2s;
     }
-
     .nav-link:hover { color: var(--text); }
 
-    .badge {
-      font-size: 0.78rem;
-      padding: 6px 13px;
-      border-radius: 999px;
-      background: var(--surface-light);
-      border: 1px solid var(--border);
-      color: var(--accent-1);
-      font-weight: 600;
+    .theme-picker {
       display: flex;
       align-items: center;
       gap: 6px;
-      box-shadow: inset 0 1px 0 var(--specular);
+      background: var(--surface-light);
+      padding: 5px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+
+    .theme-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: transform 0.15s, border-color 0.2s;
+    }
+    .theme-dot:hover { transform: scale(1.18); }
+    .theme-dot.active { border-color: #fff; transform: scale(1.15); }
+    .theme-dot[data-t="cyber"] { background: linear-gradient(135deg, #00f5eb, #6d6aff); }
+    .theme-dot[data-t="emerald"] { background: linear-gradient(135deg, #10f5a0, #00b4d8); }
+    .theme-dot[data-t="sunset"] { background: linear-gradient(135deg, #ffb800, #ff256e); }
+    .theme-dot[data-t="crimson"] { background: linear-gradient(135deg, #ff4d6d, #9d4edd); }
+
+    .settings-icon-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--surface-light);
+      border: 1px solid var(--border);
+      color: var(--text);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: 0.2s;
+      font-size: 0.9rem;
+    }
+    .settings-icon-btn:hover { border-color: var(--accent-1); color: var(--accent-1); transform: rotate(30deg); }
+
+    .net-pill {
+      font-size: 0.76rem;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: var(--surface-light);
+      border: 1px solid var(--border);
+      color: var(--success);
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .net-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--success);
+      box-shadow: 0 0 8px var(--success);
     }
 
     /* Main Container */
     main {
       flex: 1;
       width: 100%;
-      max-width: 1100px;
+      max-width: 1120px;
       margin: 0 auto;
-      padding: 40px 20px 64px;
+      padding: 36px 20px 64px;
     }
 
-    /* Pages */
     .page {
       display: none;
       animation: fadeSlideUp 0.42s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
-
     .page.active { display: block; }
 
     @keyframes fadeSlideUp {
@@ -254,10 +356,10 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* HOME PAGE */
+    /* HERO */
     .hero {
       text-align: center;
-      max-width: 820px;
+      max-width: 860px;
       margin: 0 auto;
     }
 
@@ -277,10 +379,10 @@
     }
 
     .hero h1 {
-      font-size: clamp(2.15rem, 5vw, 3.5rem);
+      font-size: clamp(2.1rem, 5vw, 3.45rem);
       font-weight: 800;
       line-height: 1.14;
-      margin-bottom: 16px;
+      margin-bottom: 15px;
       text-shadow: 0 4px 30px rgba(0, 0, 0, 0.6);
     }
 
@@ -293,8 +395,8 @@
 
     .hero p {
       color: var(--muted);
-      font-size: 1.05rem;
-      margin-bottom: 26px;
+      font-size: 1.03rem;
+      margin-bottom: 24px;
       line-height: 1.65;
     }
 
@@ -304,7 +406,7 @@
       flex-wrap: wrap;
       justify-content: center;
       gap: 10px;
-      margin-bottom: 24px;
+      margin-bottom: 20px;
     }
 
     .p-pill {
@@ -323,52 +425,110 @@
       transition: all 0.22s ease;
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
     }
-
-    .p-pill:hover {
-      color: #fff;
-      transform: translateY(-2px);
-    }
+    .p-pill:hover { color: #fff; transform: translateY(-2px); }
 
     .p-pill.active[data-platform="tiktok"] {
-      color: #25f4ee;
-      border-color: #25f4ee;
-      background: rgba(37, 244, 238, 0.14);
+      color: #25f4ee; border-color: #25f4ee; background: rgba(37, 244, 238, 0.14);
       box-shadow: 0 0 24px rgba(37, 244, 238, 0.3);
     }
-
     .p-pill.active[data-platform="facebook"] {
-      color: #60a5fa;
-      border-color: #1877f2;
-      background: rgba(24, 119, 242, 0.18);
+      color: #60a5fa; border-color: #1877f2; background: rgba(24, 119, 242, 0.18);
       box-shadow: 0 0 24px rgba(24, 119, 242, 0.34);
     }
-
     .p-pill.active[data-platform="instagram"] {
-      color: #ff6ba1;
-      border-color: #e1306c;
-      background: rgba(225, 48, 108, 0.16);
+      color: #ff6ba1; border-color: #e1306c; background: rgba(225, 48, 108, 0.16);
       box-shadow: 0 0 24px rgba(225, 48, 108, 0.32);
     }
-
     .p-pill.active[data-platform="snapchat"] {
-      color: #fffc00;
-      border-color: #fffc00;
-      background: rgba(255, 252, 0, 0.12);
+      color: #fffc00; border-color: #fffc00; background: rgba(255, 252, 0, 0.12);
       box-shadow: 0 0 24px rgba(255, 252, 0, 0.26);
     }
-
     .p-pill.active[data-platform="youtube"] {
-      color: #ff574f;
-      border-color: #ff0033;
-      background: rgba(255, 0, 51, 0.16);
+      color: #ff574f; border-color: #ff0033; background: rgba(255, 0, 51, 0.16);
       box-shadow: 0 0 24px rgba(255, 0, 51, 0.3);
     }
 
-    /* HDR Input Box + Suggestions Dropdown */
-    .search-zone {
-      position: relative;
-      z-index: 20;
+    /* Mode Switcher Bar */
+    .mode-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 10px;
+      padding: 0 4px;
     }
+
+    .mode-tabs {
+      display: inline-flex;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px;
+      gap: 4px;
+    }
+
+    .mode-tab {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: 0.2s;
+    }
+
+    .mode-tab.active {
+      background: linear-gradient(135deg, var(--accent-2), var(--accent-3));
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(109, 106, 255, 0.35);
+    }
+
+    .auto-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.8rem;
+      color: #d1d5db;
+      font-weight: 600;
+      cursor: pointer;
+      user-select: none;
+    }
+    .auto-toggle input { display: none; }
+    .toggle-track {
+      width: 36px; height: 20px;
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: 999px;
+      position: relative;
+      transition: 0.2s;
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+    .toggle-track::after {
+      content: '';
+      position: absolute;
+      width: 14px; height: 14px;
+      border-radius: 50%;
+      background: #fff;
+      top: 2px; left: 2px;
+      transition: 0.2s;
+    }
+    .auto-toggle input:checked + .toggle-track {
+      background: var(--accent-1);
+      border-color: var(--accent-1);
+    }
+    .auto-toggle input:checked + .toggle-track::after {
+      transform: translateX(16px);
+      background: #000;
+    }
+
+    /* Search & Batch Zone */
+    .search-zone { position: relative; z-index: 20; }
 
     .input-card {
       background: var(--surface);
@@ -399,10 +559,7 @@
       border: 1px solid rgba(255, 255, 255, 0.05);
     }
 
-    .input-link-icon {
-      color: var(--accent-1);
-      font-size: 0.98rem;
-    }
+    .input-link-icon { color: var(--accent-1); font-size: 0.98rem; }
 
     .input-wrapper input {
       width: 100%;
@@ -413,7 +570,6 @@
       font-size: 1rem;
       padding: 15px 2px;
     }
-
     .input-wrapper input::placeholder { color: #6b7280; }
 
     .clear-btn {
@@ -424,9 +580,7 @@
       cursor: pointer;
       font-size: 0.95rem;
       padding: 4px 6px;
-      transition: color 0.15s;
     }
-
     .clear-btn:hover { color: #fff; }
     .clear-btn.visible { display: inline-flex; }
 
@@ -445,7 +599,6 @@
       align-items: center;
       gap: 6px;
     }
-
     .paste-btn:hover { background: #292e49; }
 
     .submit-btn {
@@ -465,15 +618,98 @@
       justify-content: center;
       gap: 8px;
     }
-
-    .submit-btn:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 12px 34px rgba(255, 37, 110, 0.55);
-    }
-
+    .submit-btn:hover { transform: translateY(-1px); box-shadow: 0 12px 34px rgba(255, 37, 110, 0.55); }
     .submit-btn:active { transform: scale(0.98); }
 
-    /* Smart & Meta Suggestions Panel */
+    /* Batch Queue Card */
+    .batch-panel {
+      display: none;
+      background: var(--surface);
+      backdrop-filter: blur(24px) saturate(190%);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      text-align: left;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6), inset 0 1px 0 var(--specular);
+    }
+    .batch-panel.active { display: block; }
+
+    .batch-textarea {
+      width: 100%;
+      min-height: 110px;
+      background: rgba(5, 6, 11, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      padding: 12px 14px;
+      color: var(--text);
+      font-size: 0.92rem;
+      resize: vertical;
+      outline: none;
+      line-height: 1.5;
+    }
+    .batch-textarea:focus { border-color: var(--accent-1); }
+
+    .batch-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .batch-hint { font-size: 0.8rem; color: var(--muted); }
+    .batch-btn-group { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    .batch-list {
+      margin-top: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 320px;
+      overflow-y: auto;
+    }
+
+    .batch-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: rgba(5, 6, 11, 0.8);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+    }
+
+    .batch-item-info { min-width: 0; flex: 1; }
+    .batch-item-url { font-size: 0.84rem; color: #e5e7eb; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 600; }
+    .batch-item-status { font-size: 0.76rem; color: var(--muted); margin-top: 2px; display: flex; align-items: center; gap: 6px; }
+    .batch-item-status.ready { color: var(--success); }
+    .batch-item-status.err { color: #ff6b81; }
+    .batch-item-status.fetching { color: var(--accent-1); }
+
+    .batch-item-btns { display: flex; gap: 6px; flex-shrink: 0; flex-wrap: wrap; }
+    .mini-btn {
+      background: var(--surface-light);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 6px 11px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .mini-btn:hover:not(:disabled) { border-color: var(--accent-1); color: var(--accent-1); }
+    .mini-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .mini-btn.primary { background: linear-gradient(135deg, var(--accent-1), #00b4d8); color: #000; border: none; }
+    .mini-btn.zip { background: linear-gradient(135deg, var(--accent-2), var(--accent-3)); color: #fff; border: none; }
+    .mini-btn.active-state { border-color: var(--accent-4); color: var(--accent-4); background: rgba(255, 184, 0, 0.14); }
+
+    /* Smart Suggestions Dropdown */
     .suggestions-box {
       display: none;
       margin-top: 10px;
@@ -485,11 +721,7 @@
       text-align: left;
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
     }
-
-    .suggestions-box.open {
-      display: block;
-      animation: fadeSlideUp 0.22s ease forwards;
-    }
+    .suggestions-box.open { display: block; animation: fadeSlideUp 0.22s ease forwards; }
 
     .sug-header {
       font-size: 0.78rem;
@@ -503,19 +735,8 @@
       justify-content: space-between;
     }
 
-    .sug-close {
-      background: transparent;
-      border: none;
-      color: var(--muted);
-      cursor: pointer;
-      font-size: 0.85rem;
-    }
-
-    .sug-list {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
+    .sug-close { background: transparent; border: none; color: var(--muted); cursor: pointer; font-size: 0.85rem; }
+    .sug-list { display: flex; flex-direction: column; gap: 6px; }
 
     .sug-item {
       width: 100%;
@@ -533,32 +754,10 @@
       transition: 0.15s;
       text-align: left;
     }
-
-    .sug-item:hover {
-      background: rgba(0, 245, 235, 0.1);
-      border-color: rgba(0, 245, 235, 0.35);
-    }
-
-    .sug-left {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
-    }
-
-    .sug-left span {
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .sug-meta-group {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-shrink: 0;
-    }
-
+    .sug-item:hover { background: rgba(0, 245, 235, 0.1); border-color: rgba(0, 245, 235, 0.35); }
+    .sug-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .sug-left span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .sug-meta-group { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
     .sug-meta-tag {
       font-size: 0.68rem;
       padding: 2px 7px;
@@ -569,14 +768,8 @@
       font-weight: 700;
       white-space: nowrap;
     }
+    .sug-hint { font-size: 0.74rem; color: var(--muted); white-space: nowrap; }
 
-    .sug-hint {
-      font-size: 0.74rem;
-      color: var(--muted);
-      white-space: nowrap;
-    }
-
-    /* Quick Meta Suggestion Bar */
     .quick-suggestions {
       margin-top: 14px;
       display: flex;
@@ -598,11 +791,7 @@
       cursor: pointer;
       transition: 0.2s;
     }
-
-    .quick-sug-chip:hover {
-      border-color: var(--accent-1);
-      color: var(--accent-1);
-    }
+    .quick-sug-chip:hover { border-color: var(--accent-1); color: var(--accent-1); }
 
     .error-msg {
       margin-top: 12px;
@@ -612,12 +801,47 @@
       font-weight: 500;
     }
 
+    /* Live Stats Strip */
+    .stats-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+      gap: 12px;
+      margin-top: 26px;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-align: left;
+      box-shadow: inset 0 1px 0 var(--specular);
+    }
+
+    .stat-icon {
+      width: 38px; height: 38px;
+      border-radius: 10px;
+      background: var(--surface-light);
+      display: grid;
+      place-items: center;
+      color: var(--accent-1);
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    .stat-val { font-size: 1.15rem; font-weight: 800; color: #fff; }
+    .stat-lbl { font-size: 0.75rem; color: var(--muted); }
+
     /* Features Grid */
     .features {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 18px;
-      margin-top: 36px;
+      margin-top: 26px;
     }
 
     .feature-box {
@@ -630,7 +854,6 @@
       transition: transform 0.22s, border-color 0.22s, box-shadow 0.22s;
       box-shadow: inset 0 1px 0 var(--specular);
     }
-
     .feature-box:hover {
       transform: translateY(-5px);
       border-color: rgba(0, 245, 235, 0.38);
@@ -638,8 +861,7 @@
     }
 
     .feature-icon {
-      width: 46px;
-      height: 46px;
+      width: 46px; height: 46px;
       border-radius: 13px;
       background: var(--surface-light);
       display: grid;
@@ -649,24 +871,15 @@
       color: var(--accent-1);
       box-shadow: 0 0 20px rgba(0, 245, 235, 0.18);
     }
-
-    .feature-box:nth-child(2) .feature-icon {
-      color: var(--accent-3);
-      box-shadow: 0 0 20px rgba(255, 37, 110, 0.18);
-    }
-
-    .feature-box:nth-child(3) .feature-icon {
-      color: var(--accent-4);
-      box-shadow: 0 0 20px rgba(255, 184, 0, 0.18);
-    }
-
+    .feature-box:nth-child(2) .feature-icon { color: var(--accent-3); box-shadow: 0 0 20px rgba(255, 37, 110, 0.18); }
+    .feature-box:nth-child(3) .feature-icon { color: var(--accent-4); box-shadow: 0 0 20px rgba(255, 184, 0, 0.18); }
     .feature-box h3 { font-size: 1.05rem; margin-bottom: 6px; }
     .feature-box p { font-size: 0.88rem; color: var(--muted); line-height: 1.5; }
 
-    /* RECENT DOWNLOADS HISTORY (48H AUTO RESET) */
-    .history-section {
+    /* RECENT DOWNLOADS & OFFLINE MEDIA VAULT */
+    .history-section, .vault-section {
       display: none;
-      margin-top: 48px;
+      margin-top: 34px;
       background: var(--surface);
       backdrop-filter: blur(22px) saturate(180%);
       border: 1px solid var(--border);
@@ -674,15 +887,14 @@
       padding: 24px;
       box-shadow: inset 0 1px 0 var(--specular);
     }
-
-    .history-section.visible { display: block; }
+    .history-section.visible, .vault-section.visible { display: block; }
 
     .history-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      margin-bottom: 18px;
+      margin-bottom: 14px;
       gap: 10px;
     }
 
@@ -693,13 +905,7 @@
       gap: 10px;
     }
 
-    .history-header h3 {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      font-size: 1.15rem;
-    }
-
+    .history-header h3 { display: flex; align-items: center; gap: 9px; font-size: 1.15rem; }
     .history-header h3 i { color: var(--accent-1); }
 
     .ttl-badge {
@@ -715,6 +921,59 @@
       gap: 5px;
     }
 
+    .vault-badge {
+      font-size: 0.76rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(16, 245, 160, 0.12);
+      border: 1px solid rgba(16, 245, 160, 0.35);
+      color: var(--success);
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .history-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .history-filters { display: flex; flex-wrap: wrap; gap: 6px; }
+
+    .h-filter {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .h-filter.active, .h-filter:hover {
+      border-color: var(--accent-1);
+      color: var(--accent-1);
+      background: rgba(0, 245, 235, 0.09);
+    }
+
+    .history-search {
+      background: rgba(5, 6, 11, 0.78);
+      border: 1px solid var(--border);
+      color: #fff;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      outline: none;
+      min-width: 190px;
+    }
+    .history-search:focus { border-color: var(--accent-1); }
+
     .clear-history-btn {
       background: rgba(255, 37, 110, 0.12);
       color: #ff6b81;
@@ -729,12 +988,11 @@
       gap: 6px;
       transition: 0.2s;
     }
-
     .clear-history-btn:hover { background: rgba(255, 37, 110, 0.25); }
 
     .history-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
       gap: 14px;
     }
 
@@ -749,16 +1007,13 @@
       cursor: pointer;
       transition: transform 0.15s, border-color 0.2s;
       text-align: left;
+      position: relative;
     }
-
-    .history-item:hover {
-      transform: translateY(-2px);
-      border-color: var(--accent-1);
-    }
+    .history-item:hover { transform: translateY(-2px); border-color: var(--accent-1); }
+    .history-item.pinned { border-color: rgba(255, 184, 0, 0.45); }
 
     .history-thumb {
-      width: 54px;
-      height: 54px;
+      width: 54px; height: 54px;
       border-radius: 10px;
       object-fit: cover;
       background: var(--surface-light);
@@ -769,16 +1024,41 @@
       font-size: 1.2rem;
       overflow: hidden;
     }
-
     .history-thumb img { width: 100%; height: 100%; object-fit: cover; }
     .history-meta { flex: 1; min-width: 0; }
     .history-plat { font-size: 0.74rem; color: var(--accent-1); font-weight: 700; text-transform: uppercase; margin-bottom: 3px; }
     .history-title { font-size: 0.86rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #e5e7eb; }
     .history-author { font-size: 0.76rem; color: var(--muted); margin-top: 2px; }
 
-    /* ABOUT, FAQ, COPYRIGHT & DIRECT PWA DOWNLOAD SECTION (BOTTOM) */
+    .pin-btn {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      cursor: pointer;
+      padding: 6px;
+      font-size: 0.9rem;
+      border-radius: 8px;
+      transition: 0.15s;
+    }
+    .pin-btn:hover { color: var(--accent-4); background: rgba(255, 255, 255, 0.05); }
+    .pin-btn.active { color: var(--accent-4); }
+
+    /* Vault Card Actions */
+    .vault-item {
+      background: rgba(5, 6, 11, 0.82);
+      border: 1px solid rgba(16, 245, 160, 0.24);
+      border-radius: 14px;
+      padding: 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .vault-item-top { display: flex; align-items: center; gap: 11px; }
+    .vault-item-actions { display: flex; gap: 7px; flex-wrap: wrap; }
+
+    /* ABOUT, FAQ, COPYRIGHT & PWA BOX */
     .about-section {
-      margin-top: 56px;
+      margin-top: 52px;
       background: var(--surface);
       backdrop-filter: blur(22px) saturate(180%);
       border: 1px solid var(--border);
@@ -787,24 +1067,12 @@
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45), inset 0 1px 0 var(--specular);
     }
 
-    .about-header {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 16px;
-    }
-
+    .about-header { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
     .about-header-icon {
-      width: 42px;
-      height: 42px;
-      border-radius: 12px;
+      width: 42px; height: 42px; border-radius: 12px;
       background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
-      color: #000;
-      display: grid;
-      place-items: center;
-      font-size: 1.15rem;
+      color: #000; display: grid; place-items: center; font-size: 1.15rem;
     }
-
     .about-header h2 { font-size: 1.45rem; font-weight: 800; }
     .about-desc { color: #d1d5db; font-size: 0.96rem; line-height: 1.7; margin-bottom: 26px; }
 
@@ -821,30 +1089,12 @@
       border-radius: 14px;
       padding: 18px;
     }
-
-    .about-card h4 {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.98rem;
-      margin-bottom: 8px;
-      color: var(--accent-1);
-    }
-
+    .about-card h4 { display: flex; align-items: center; gap: 8px; font-size: 0.98rem; margin-bottom: 8px; color: var(--accent-1); }
     .about-card p { color: var(--muted); font-size: 0.86rem; line-height: 1.55; }
 
     /* FAQ Accordion */
-    .faq-title {
-      font-size: 1.15rem;
-      font-weight: 700;
-      margin-bottom: 14px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
+    .faq-title { font-size: 1.15rem; font-weight: 700; margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
     .faq-title i { color: var(--accent-3); }
-
     .faq-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 24px; }
 
     .faq-item {
@@ -855,34 +1105,17 @@
     }
 
     .faq-q {
-      width: 100%;
-      background: transparent;
-      border: none;
-      color: var(--text);
-      padding: 14px 16px;
-      font-size: 0.93rem;
-      font-weight: 600;
-      text-align: left;
-      cursor: pointer;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
+      width: 100%; background: transparent; border: none; color: var(--text);
+      padding: 14px 16px; font-size: 0.93rem; font-weight: 600; text-align: left;
+      cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 10px;
     }
-
     .faq-q i { color: var(--muted); transition: transform 0.25s; }
     .faq-item.open .faq-q i { transform: rotate(180deg); color: var(--accent-1); }
 
     .faq-a {
-      max-height: 0;
-      overflow: hidden;
-      transition: max-height 0.28s ease;
-      padding: 0 16px;
-      color: var(--muted);
-      font-size: 0.86rem;
-      line-height: 1.6;
+      max-height: 0; overflow: hidden; transition: max-height 0.28s ease;
+      padding: 0 16px; color: var(--muted); font-size: 0.86rem; line-height: 1.6;
     }
-
     .faq-item.open .faq-a { max-height: 260px; padding-bottom: 14px; }
 
     /* Copyright Box */
@@ -899,10 +1132,9 @@
       line-height: 1.6;
       margin-bottom: 18px;
     }
-
     .copyright-box i { color: var(--accent-4); font-size: 1.15rem; margin-top: 3px; }
 
-    /* Direct Download App (PWA Auto-Sync) Box */
+    /* Direct Download App (PWA) Box */
     .pwa-download-box {
       background: linear-gradient(135deg, rgba(0, 245, 235, 0.12), rgba(109, 106, 255, 0.14));
       border: 1px solid rgba(0, 245, 235, 0.35);
@@ -916,180 +1148,111 @@
       box-shadow: 0 12px 32px rgba(0, 245, 235, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.14);
     }
 
-    .pwa-info {
-      display: flex;
-      align-items: flex-start;
-      gap: 14px;
-      flex: 1;
-      min-width: 240px;
-    }
+    .pwa-info { display: flex; align-items: flex-start; gap: 14px; flex: 1; min-width: 240px; }
 
     .pwa-app-icon {
-      width: 50px;
-      height: 50px;
-      border-radius: 14px;
+      width: 50px; height: 50px; border-radius: 14px;
       background: linear-gradient(135deg, var(--accent-1), var(--accent-2), var(--accent-3));
-      display: grid;
-      place-items: center;
-      font-size: 1.35rem;
-      color: #fff;
-      flex-shrink: 0;
+      display: grid; place-items: center; font-size: 1.35rem; color: #fff; flex-shrink: 0;
       box-shadow: 0 0 24px rgba(0, 245, 235, 0.35);
     }
 
-    .pwa-title-row {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 5px;
-    }
-
-    .pwa-title-row h4 {
-      font-size: 1.05rem;
-      font-weight: 800;
-      color: #fff;
-    }
+    .pwa-title-row { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 5px; }
+    .pwa-title-row h4 { font-size: 1.05rem; font-weight: 800; color: #fff; }
 
     .pwa-sync-badge {
-      font-size: 0.72rem;
-      padding: 3px 9px;
-      border-radius: 999px;
-      background: rgba(16, 245, 160, 0.14);
-      border: 1px solid rgba(16, 245, 160, 0.38);
-      color: var(--success);
-      font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
+      font-size: 0.72rem; padding: 3px 9px; border-radius: 999px;
+      background: rgba(16, 245, 160, 0.14); border: 1px solid rgba(16, 245, 160, 0.38);
+      color: var(--success); font-weight: 700; display: inline-flex; align-items: center; gap: 5px;
     }
 
-    .pwa-info p {
-      color: #d1d5db;
-      font-size: 0.85rem;
-      line-height: 1.55;
-    }
-
-    .pwa-actions {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      gap: 6px;
-    }
+    .pwa-info p { color: #d1d5db; font-size: 0.85rem; line-height: 1.55; }
+    .pwa-actions { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
+    .pwa-btn-row { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
 
     .pwa-install-btn {
       background: linear-gradient(135deg, var(--accent-1), #00b4d8);
-      color: #000;
-      border: none;
-      padding: 13px 22px;
-      border-radius: 12px;
-      font-size: 0.94rem;
-      font-weight: 800;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
+      color: #000; border: none; padding: 13px 22px; border-radius: 12px;
+      font-size: 0.94rem; font-weight: 800; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 9px;
       box-shadow: 0 8px 24px rgba(0, 245, 235, 0.32);
-      transition: transform 0.15s, box-shadow 0.2s;
-      white-space: nowrap;
+      transition: transform 0.15s, box-shadow 0.2s; white-space: nowrap;
     }
+    .pwa-install-btn:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(0, 245, 235, 0.5); }
+    .pwa-install-btn:disabled { opacity: 0.85; cursor: default; transform: none; }
 
-    .pwa-install-btn:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 12px 30px rgba(0, 245, 235, 0.5);
+    .pwa-check-btn {
+      background: var(--surface-light); color: var(--text); border: 1px solid var(--border);
+      padding: 13px 14px; border-radius: 12px; font-size: 0.84rem; font-weight: 700;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: 0.2s;
     }
+    .pwa-check-btn:hover { border-color: var(--accent-1); color: var(--accent-1); }
 
-    .pwa-install-btn:disabled {
-      opacity: 0.75;
-      cursor: default;
-      transform: none;
-    }
+    .pwa-status-text { font-size: 0.76rem; color: var(--muted); }
 
-    .pwa-status-text {
-      font-size: 0.76rem;
-      color: var(--muted);
-    }
-
-    /* LOADING OVERLAY */
+    /* STEP-BY-STEP LOADING OVERLAY */
     #loading-screen {
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(5, 6, 11, 0.92);
-      backdrop-filter: blur(12px);
+      background: rgba(5, 6, 11, 0.93);
+      backdrop-filter: blur(14px);
       z-index: 100;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 18px;
+      gap: 16px;
       text-align: center;
       padding: 20px;
     }
-
     #loading-screen.active { display: flex; }
 
     .spinner {
-      width: 60px;
-      height: 60px;
-      border-radius: 50%;
+      width: 62px; height: 62px; border-radius: 50%;
       border: 4px solid var(--surface-light);
       border-top-color: var(--accent-1);
       border-right-color: var(--accent-3);
       animation: spin 0.75s linear infinite;
       box-shadow: 0 0 28px rgba(0, 245, 235, 0.25);
     }
-
     @keyframes spin { to { transform: rotate(360deg); } }
 
-    .loading-text { font-size: 1.15rem; font-weight: 700; }
+    .loading-text { font-size: 1.18rem; font-weight: 700; }
     .loading-sub { font-size: 0.88rem; color: var(--muted); }
 
-    /* RESULT PAGE (NEXT PAGE) */
+    .load-steps { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-top: 6px; }
+    .load-step {
+      font-size: 0.76rem; padding: 5px 12px; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.04); border: 1px solid var(--border);
+      color: var(--muted); display: inline-flex; align-items: center; gap: 6px; transition: 0.2s;
+    }
+    .load-step.active { border-color: var(--accent-1); color: var(--accent-1); background: rgba(0, 245, 235, 0.1); }
+    .load-step.done { border-color: var(--success); color: var(--success); background: rgba(16, 245, 160, 0.1); }
+
+    /* RESULT PAGE */
     .result-topbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 24px;
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 12px; margin-bottom: 24px;
     }
 
     .back-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: var(--surface);
-      backdrop-filter: blur(16px);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 10px 18px;
-      border-radius: 10px;
-      font-size: 0.92rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: 0.2s;
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--surface); backdrop-filter: blur(16px);
+      border: 1px solid var(--border); color: var(--text);
+      padding: 10px 18px; border-radius: 10px; font-size: 0.92rem;
+      font-weight: 600; cursor: pointer; transition: 0.2s;
     }
-
     .back-btn:hover { background: var(--surface-light); border-color: var(--accent-1); }
 
-    .quick-tools { display: flex; gap: 10px; flex-wrap: wrap; }
+    .quick-tools { display: flex; gap: 8px; flex-wrap: wrap; }
 
     .tool-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 9px 14px;
-      border-radius: 10px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: 0.2s;
+      display: inline-flex; align-items: center; gap: 7px;
+      background: var(--surface); border: 1px solid var(--border);
+      color: var(--text); padding: 9px 13px; border-radius: 10px;
+      font-size: 0.83rem; font-weight: 600; cursor: pointer; transition: 0.2s;
     }
-
-    .tool-btn:hover { background: var(--surface-light); border-color: var(--accent-2); }
+    .tool-btn:hover { background: var(--surface-light); border-color: var(--accent-1); color: var(--accent-1); }
 
     .result-grid {
       background: var(--surface);
@@ -1100,9 +1263,11 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 32px;
-      align-items: center;
+      align-items: start;
       box-shadow: 0 25px 60px rgba(0, 0, 0, 0.55), inset 0 1px 0 var(--specular);
     }
+
+    .media-column { display: flex; flex-direction: column; gap: 12px; }
 
     .media-box {
       width: 100%;
@@ -1116,167 +1281,227 @@
       justify-content: center;
       box-shadow: 0 12px 35px rgba(0, 0, 0, 0.5);
     }
+    .media-box.vertical { aspect-ratio: 9 / 16; max-height: 500px; max-width: 290px; margin: 0 auto; }
 
-    .media-box.vertical {
-      aspect-ratio: 9 / 16;
-      max-height: 500px;
-      max-width: 290px;
-      margin: 0 auto;
+    .media-box video, .media-box img, .media-box iframe {
+      width: 100%; height: 100%; border: none; object-fit: contain; transition: transform 0.2s ease;
     }
-
-    .media-box video,
-    .media-box img,
-    .media-box iframe {
-      width: 100%;
-      height: 100%;
-      border: none;
-      object-fit: contain;
-    }
-
+    .media-box video.mirrored { transform: scaleX(-1); }
     .media-box.vertical video { object-fit: cover; }
     .media-box img, .media-box iframe { display: none; }
 
-    .video-info { display: flex; flex-direction: column; gap: 16px; }
+    /* Pro Studio Bar */
+    .studio-bar {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      background: rgba(5, 6, 11, 0.78);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
 
-    .meta-top {
+    .studio-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 8px;
     }
 
-    .detected-platform {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      padding: 6px 13px;
-      border-radius: 999px;
-      background: var(--surface-light);
+    .speed-group { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+    .speed-label { font-size: 0.74rem; color: var(--muted); margin-right: 4px; font-weight: 600; }
+
+    .speed-btn {
+      background: transparent;
       border: 1px solid var(--border);
-      font-size: 0.82rem;
+      color: var(--muted);
+      padding: 4px 8px;
+      border-radius: 7px;
+      font-size: 0.74rem;
       font-weight: 700;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .speed-btn.active, .speed-btn:hover {
+      border-color: var(--accent-1);
       color: var(--accent-1);
+      background: rgba(0, 245, 235, 0.1);
+    }
+
+    .studio-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+
+    .video-info { display: flex; flex-direction: column; gap: 15px; }
+    .meta-top { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+
+    .detected-platform {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 6px 13px; border-radius: 999px;
+      background: var(--surface-light); border: 1px solid var(--border);
+      font-size: 0.82rem; font-weight: 700; color: var(--accent-1);
     }
 
     .duration-pill {
-      display: none;
-      align-items: center;
-      gap: 6px;
-      font-size: 0.82rem;
-      padding: 6px 12px;
-      border-radius: 999px;
-      background: var(--surface-light);
-      border: 1px solid var(--border);
-      color: #cbd5e1;
-      font-weight: 600;
+      display: none; align-items: center; gap: 6px;
+      font-size: 0.82rem; padding: 6px 12px; border-radius: 999px;
+      background: var(--surface-light); border: 1px solid var(--border);
+      color: #cbd5e1; font-weight: 600;
     }
 
     .author-row { display: flex; align-items: center; gap: 12px; }
-
     .author-avatar {
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 2px solid var(--accent-1);
-      background: var(--surface-light);
-      display: none;
+      width: 44px; height: 44px; border-radius: 50%; object-fit: cover;
+      border: 2px solid var(--accent-1); background: var(--surface-light); display: none;
     }
-
     .author-fallback-icon {
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
+      width: 44px; height: 44px; border-radius: 50%;
       background: linear-gradient(135deg, var(--accent-2), var(--accent-3));
-      display: grid;
-      place-items: center;
-      font-size: 1.05rem;
+      display: grid; place-items: center; font-size: 1.05rem;
     }
-
     .author-name { font-weight: 700; font-size: 1.06rem; }
     .author-handle { color: var(--muted); font-size: 0.86rem; }
 
     .clean-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      font-size: 0.86rem;
-      color: var(--success);
-      font-weight: 600;
+      display: inline-flex; align-items: center; gap: 7px;
+      font-size: 0.86rem; color: var(--success); font-weight: 600;
     }
 
     .video-title {
-      font-size: 0.98rem;
-      line-height: 1.55;
-      color: #e5e7eb;
-      background: rgba(5, 6, 11, 0.78);
-      padding: 14px 16px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      max-height: 120px;
-      overflow-y: auto;
+      font-size: 0.98rem; line-height: 1.55; color: #e5e7eb;
+      background: rgba(5, 6, 11, 0.78); padding: 14px 16px;
+      border-radius: 12px; border: 1px solid var(--border);
+      max-height: 120px; overflow-y: auto;
     }
+
+    /* Extracted Hashtags Strip */
+    .hashtags-strip {
+      display: none;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    .hashtags-strip.visible { display: flex; }
+    .hash-chip {
+      font-size: 0.74rem;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(109, 106, 255, 0.14);
+      border: 1px solid rgba(109, 106, 255, 0.35);
+      color: #c7d2fe;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .hash-chip:hover { border-color: var(--accent-1); color: var(--accent-1); }
 
     .download-actions { display: flex; flex-direction: column; gap: 11px; }
 
     .dl-btn {
-      position: relative;
-      overflow: hidden;
-      width: 100%;
-      padding: 14px 20px;
-      border-radius: 12px;
-      border: none;
-      font-size: 0.98rem;
-      font-weight: 700;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      transition: transform 0.15s, opacity 0.2s;
-      text-decoration: none;
+      position: relative; overflow: hidden; width: 100%;
+      padding: 14px 20px; border-radius: 12px; border: none;
+      font-size: 0.98rem; font-weight: 700; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      gap: 10px; transition: transform 0.15s, opacity 0.2s; text-decoration: none;
     }
-
     .dl-btn:hover:not(:disabled) { transform: translateY(-2px); }
     .dl-btn:disabled { cursor: wait; }
 
     .dl-progress-bar {
-      position: absolute;
-      left: 0;
-      top: 0;
-      bottom: 0;
-      width: 0%;
-      background: rgba(255, 255, 255, 0.24);
-      transition: width 0.15s linear;
-      pointer-events: none;
+      position: absolute; left: 0; top: 0; bottom: 0; width: 0%;
+      background: rgba(255, 255, 255, 0.24); transition: width 0.15s linear; pointer-events: none;
     }
+    .dl-btn-content { position: relative; z-index: 2; display: flex; align-items: center; gap: 9px; }
 
-    .dl-btn-content {
-      position: relative;
-      z-index: 2;
-      display: flex;
+    .dl-primary { background: linear-gradient(135deg, var(--accent-1), #00b4d8); color: #000; box-shadow: 0 8px 26px rgba(0, 245, 235, 0.28); }
+    .dl-secondary { background: linear-gradient(135deg, var(--accent-2), var(--accent-3)); color: #fff; box-shadow: 0 8px 26px rgba(255, 37, 110, 0.28); }
+    .dl-vault { background: rgba(16, 245, 160, 0.14); color: var(--success); border: 1px solid rgba(16, 245, 160, 0.38); }
+    .dl-audio { background: var(--surface-light); color: var(--text); border: 1px solid var(--border); }
+
+    /* Modals (QR + Settings) */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 6, 11, 0.84);
+      backdrop-filter: blur(12px);
+      z-index: 150;
       align-items: center;
-      gap: 9px;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal-card {
+      background: var(--surface-solid);
+      border: 1px solid rgba(0, 245, 235, 0.35);
+      border-radius: 20px;
+      padding: 26px;
+      max-width: 400px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.75);
+      animation: fadeSlideUp 0.25s ease forwards;
     }
 
-    .dl-primary {
-      background: linear-gradient(135deg, var(--accent-1), #00b4d8);
-      color: #000;
-      box-shadow: 0 8px 26px rgba(0, 245, 235, 0.28);
-    }
+    .modal-card.left { text-align: left; max-width: 440px; }
+    .modal-card h3 { font-size: 1.15rem; margin-bottom: 6px; display: flex; align-items: center; gap: 8px; }
+    .modal-card p { font-size: 0.84rem; color: var(--muted); margin-bottom: 16px; line-height: 1.5; }
 
-    .dl-secondary {
-      background: linear-gradient(135deg, var(--accent-2), var(--accent-3));
-      color: #fff;
-      box-shadow: 0 8px 26px rgba(255, 37, 110, 0.28);
-    }
-
-    .dl-audio {
-      background: var(--surface-light);
-      color: var(--text);
+    .setting-row {
+      background: rgba(5, 6, 11, 0.7);
       border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
     }
+    .setting-row label.title-lbl {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #e5e7eb;
+      margin-bottom: 6px;
+    }
+    .setting-select {
+      width: 100%;
+      background: var(--surface-light);
+      color: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 0.84rem;
+      outline: none;
+    }
+
+    .setting-flex {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .qr-box {
+      background: #fff;
+      padding: 14px;
+      border-radius: 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+      min-width: 210px;
+      min-height: 210px;
+    }
+
+    .modal-close-btn {
+      width: 100%;
+      padding: 11px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-light);
+      color: #fff;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 6px;
+    }
+    .modal-close-btn:hover { border-color: var(--accent-1); }
 
     /* Toast Notification */
     .toast-container {
@@ -1288,7 +1513,6 @@
       flex-direction: column;
       gap: 10px;
     }
-
     .toast {
       background: var(--surface-solid);
       border: 1px solid var(--accent-1);
@@ -1303,9 +1527,7 @@
       box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6);
       animation: toastIn 0.3s ease forwards;
     }
-
     .toast i { color: var(--accent-1); }
-
     @keyframes toastIn {
       from { opacity: 0; transform: translateY(14px); }
       to { opacity: 1; transform: translateY(0); }
@@ -1313,27 +1535,17 @@
 
     /* Scroll to Top */
     .scroll-top-btn {
-      position: fixed;
-      bottom: 24px;
-      left: 24px;
-      width: 42px;
-      height: 42px;
-      border-radius: 50%;
-      background: var(--surface-light);
-      border: 1px solid var(--border);
-      color: var(--text);
-      display: none;
-      place-items: center;
-      cursor: pointer;
-      z-index: 90;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+      position: fixed; bottom: 24px; left: 24px;
+      width: 42px; height: 42px; border-radius: 50%;
+      background: var(--surface-light); border: 1px solid var(--border);
+      color: var(--text); display: none; place-items: center;
+      cursor: pointer; z-index: 90; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
       transition: 0.2s;
     }
-
     .scroll-top-btn.visible { display: grid; }
     .scroll-top-btn:hover { border-color: var(--accent-1); color: var(--accent-1); }
 
-    /* Footer with Copyright */
+    /* Footer */
     footer {
       text-align: center;
       padding: 26px 20px;
@@ -1344,24 +1556,36 @@
       backdrop-filter: blur(14px);
       line-height: 1.75;
     }
-
     .footer-copy { color: #e5e7eb; font-weight: 600; }
 
-    /* Responsive */
     @media (max-width: 768px) {
-      .nav-link, .badge { display: none; }
+      .nav-link, .net-pill { display: none; }
       .input-card { flex-direction: column; }
       .submit-btn { padding: 15px; }
       .result-grid { grid-template-columns: 1fr; padding: 18px; }
       .about-section { padding: 24px 18px; }
       .pwa-actions { width: 100%; align-items: stretch; }
-      .pwa-install-btn { justify-content: center; }
+      .pwa-btn-row { justify-content: stretch; }
+      .pwa-install-btn { flex: 1; justify-content: center; }
       .sug-meta-group { display: none; }
       .toast-container { right: 14px; left: 14px; bottom: 14px; }
     }
   </style>
 </head>
-<body>
+<body data-theme="cyber">
+
+  <!-- Offline Alert -->
+  <div class="offline-banner" id="offlineBanner">
+    <i class="fa-solid fa-wifi"></i> You are currently offline — you can still play media saved in your Offline Vault!
+  </div>
+
+  <!-- Smart Clipboard Watcher Floating Banner -->
+  <div class="clipboard-banner" id="clipboardBanner">
+    <i class="fa-solid fa-wand-magic-sparkles" style="color: var(--accent-1);"></i>
+    <div class="clipboard-banner-text" id="clipboardBannerText">Video link detected in clipboard</div>
+    <button type="button" class="mini-btn primary" id="clipboardFetchBtn">Fetch</button>
+    <button type="button" class="mini-btn" id="clipboardDismissBtn"><i class="fa-solid fa-xmark"></i></button>
+  </div>
 
   <!-- HDR Ambient Layers -->
   <div class="hdr-backdrop">
@@ -1378,12 +1602,21 @@
           <i class="fa-solid fa-cloud-arrow-down"></i>
         </div>
         <span>AllSnap</span>
-        <span class="hdr-tag">HDR PRO</span>
+        <span class="hdr-tag">v4.0 MAX</span>
       </a>
       <div class="nav-right">
-        <a href="#about-website" class="nav-link" id="aboutNavLink">About Website</a>
-        <div class="badge">
-          <i class="fa-solid fa-shield-halved"></i> 5-in-1 • No Watermark
+        <a href="#about-website" class="nav-link" id="aboutNavLink">About &amp; PWA App</a>
+        <div class="theme-picker" title="Switch HDR Theme">
+          <button type="button" class="theme-dot active" data-t="cyber" aria-label="Cyber HDR"></button>
+          <button type="button" class="theme-dot" data-t="emerald" aria-label="Emerald Neon"></button>
+          <button type="button" class="theme-dot" data-t="sunset" aria-label="Sunset Gold"></button>
+          <button type="button" class="theme-dot" data-t="crimson" aria-label="Crimson Pulse"></button>
+        </div>
+        <button type="button" class="settings-icon-btn" id="openSettingsBtn" title="Power Settings & Backup">
+          <i class="fa-solid fa-gear"></i>
+        </button>
+        <div class="net-pill" id="netPill">
+          <span class="net-dot"></span> <span id="netLabel">Online</span>
         </div>
       </div>
     </div>
@@ -1395,15 +1628,15 @@
     <section id="home-page" class="page active">
       <div class="hero">
         <div class="hero-pill">
-          <i class="fa-solid fa-wand-magic-sparkles"></i>
-          <span>HDR Visuals • Full Original Audio • Zero Watermark</span>
+          <i class="fa-solid fa-crown"></i>
+          <span>v4.0 Max • Batch ZIP • Offline Vault • A-B Loop • Zero Watermark</span>
         </div>
         <h1>
           All-in-One HD Video Downloader <br />
           <span class="highlight">Without Watermark</span>
         </h1>
         <p>
-          Paste any public link from TikTok, Facebook, Instagram, Snapchat, or YouTube to watch and download in HD quality with original audio in just a second.
+          Paste single or multiple public links from TikTok, Meta (Facebook &amp; Instagram), Snapchat, or YouTube to download HD MP4, package Batch ZIPs, or save offline into your App Vault.
         </p>
 
         <!-- Platform Pills -->
@@ -1425,15 +1658,34 @@
           </button>
         </div>
 
-        <!-- Search & Smart Meta Suggestions Zone -->
+        <!-- Mode Controls -->
+        <div class="mode-controls">
+          <div class="mode-tabs">
+            <button type="button" class="mode-tab active" id="singleModeBtn">
+              <i class="fa-solid fa-bolt"></i> Single Link
+            </button>
+            <button type="button" class="mode-tab" id="batchModeBtn">
+              <i class="fa-solid fa-layer-group"></i> Batch Queue &amp; ZIP
+            </button>
+          </div>
+
+          <label class="auto-toggle" title="Automatically start fetching when you click Paste">
+            <input type="checkbox" id="autoFetchToggle" />
+            <span class="toggle-track"></span>
+            <span>Auto-Fetch on Paste</span>
+          </label>
+        </div>
+
+        <!-- Search & Batch Zone -->
         <div class="search-zone">
+          <!-- Single Mode Form -->
           <form id="downloadForm" class="input-card">
             <div class="input-wrapper">
               <i class="fa-solid fa-link input-link-icon"></i>
               <input
                 type="text"
                 id="videoUrl"
-                placeholder="Paste TikTok, Facebook, Instagram, Snapchat or YouTube link..."
+                placeholder="Paste TikTok, Facebook, Instagram, Snapchat or YouTube link... (Press / to focus)"
                 required
                 autocomplete="off"
               />
@@ -1449,6 +1701,25 @@
             </button>
           </form>
 
+          <!-- Batch Queue Panel -->
+          <div class="batch-panel" id="batchPanel">
+            <textarea
+              id="batchTextarea"
+              class="batch-textarea"
+              placeholder="Paste multiple video links (one per line)...&#10;https://www.tiktok.com/...&#10;https://www.instagram.com/reel/...&#10;https://youtu.be/..."
+            ></textarea>
+            <div class="batch-actions">
+              <span class="batch-hint"><i class="fa-solid fa-circle-info"></i> Fetches up to 8 links &amp; bundles ready MP4s into ZIP</span>
+              <div class="batch-btn-group">
+                <button type="button" class="mini-btn" id="clearBatchBtn"><i class="fa-solid fa-trash"></i> Clear</button>
+                <button type="button" class="mini-btn" id="stopBatchBtn" style="display:none;"><i class="fa-solid fa-stop"></i> Stop</button>
+                <button type="button" class="mini-btn zip" id="downloadBatchZipBtn" style="display:none;"><i class="fa-solid fa-file-zipper"></i> Download All (ZIP)</button>
+                <button type="button" class="mini-btn primary" id="runBatchBtn"><i class="fa-solid fa-play"></i> Fetch All Links</button>
+              </div>
+            </div>
+            <div class="batch-list" id="batchList"></div>
+          </div>
+
           <!-- Live Smart & Meta Suggestions Dropdown -->
           <div class="suggestions-box" id="suggestionsBox">
             <div class="sug-header">
@@ -1458,9 +1729,9 @@
             <div class="sug-list" id="sugList"></div>
           </div>
 
-          <!-- Quick Meta Format Suggestion Chips -->
+          <!-- Quick Meta Format Chips -->
           <div class="quick-suggestions">
-            <span><i class="fa-solid fa-lightbulb" style="color: var(--accent-4);"></i> Meta &amp; Format Suggestions:</span>
+            <span><i class="fa-solid fa-lightbulb" style="color: var(--accent-4);"></i> Format Quick-Fill:</span>
             <button type="button" class="quick-sug-chip" data-example="https://www.tiktok.com/@tiktok/video/">TikTok HD</button>
             <button type="button" class="quick-sug-chip" data-example="https://www.facebook.com/reel/">Meta FB Reels</button>
             <button type="button" class="quick-sug-chip" data-example="https://www.instagram.com/reel/">Meta IG Reels</button>
@@ -1471,32 +1742,78 @@
 
         <div id="errorMsg" class="error-msg"></div>
 
+        <!-- Live Stats Dashboard Strip -->
+        <div class="stats-strip">
+          <div class="stat-card">
+            <div class="stat-icon"><i class="fa-solid fa-cloud-arrow-down"></i></div>
+            <div>
+              <div class="stat-val" id="statTotalDownloads">0</div>
+              <div class="stat-lbl">Videos Fetched</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon" style="color: var(--accent-4);"><i class="fa-solid fa-thumbtack"></i></div>
+            <div>
+              <div class="stat-val" id="statPinnedCount">0</div>
+              <div class="stat-lbl">Pinned Favorites</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon" style="color: var(--accent-3);"><i class="fa-solid fa-file-zipper"></i></div>
+            <div>
+              <div class="stat-val" id="statBatchReady">0</div>
+              <div class="stat-lbl">Batch Queue Ready</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon" style="color: var(--success);"><i class="fa-solid fa-vault"></i></div>
+            <div>
+              <div class="stat-val" id="statVaultSize">0 MB</div>
+              <div class="stat-lbl">Offline App Vault</div>
+            </div>
+          </div>
+        </div>
+
         <div class="features">
           <div class="feature-box">
             <div class="feature-icon">
-              <i class="fa-solid fa-wand-magic-sparkles"></i>
+              <i class="fa-solid fa-file-zipper"></i>
             </div>
-            <h3>No Watermark HD</h3>
-            <p>Save clean HD MP4 videos without any TikTok, Reels, or Spotlight logos or watermarks.</p>
+            <h3>Batch Queue + ZIP Bundler</h3>
+            <p>Fetch up to 8 links together and download every ready HD video inside a single ZIP archive.</p>
           </div>
           <div class="feature-box">
             <div class="feature-icon">
-              <i class="fa-solid fa-volume-high"></i>
+              <i class="fa-solid fa-vault"></i>
             </div>
-            <h3>Original Audio + MP3</h3>
-            <p>Every video downloads with full original sound, plus separate MP3/M4A audio extraction.</p>
+            <h3>Offline Media Vault</h3>
+            <p>Save videos inside the app with IndexedDB so you can watch them anytime even without internet.</p>
           </div>
           <div class="feature-box">
             <div class="feature-icon">
-              <i class="fa-solid fa-bolt"></i>
+              <i class="fa-solid fa-sliders"></i>
             </div>
-            <h3>HDR UI &amp; Live Progress</h3>
-            <p>Auto-detects your link, opens the preview page in 1 second, and tracks live download progress.</p>
+            <h3>Pro Video Studio</h3>
+            <p>Enjoy A-B Loop, Mirror Mode, 0.5x–2x Speed, PNG Frame Capture, QR Transfer &amp; Hashtag Extractor.</p>
           </div>
         </div>
       </div>
 
-      <!-- RECENT DOWNLOADS HISTORY (48 HOURS AUTO-RESET) -->
+      <!-- OFFLINE MEDIA VAULT (INDEXEDDB) -->
+      <section id="vaultSection" class="vault-section">
+        <div class="history-header">
+          <div class="history-title-wrap">
+            <h3><i class="fa-solid fa-vault" style="color: var(--success);"></i> Offline Media Vault</h3>
+            <span class="vault-badge" id="vaultCountBadge">0 Saved • 0 MB</span>
+          </div>
+          <button type="button" class="clear-history-btn" id="clearVaultBtn">
+            <i class="fa-solid fa-trash-can"></i> Empty Vault
+          </button>
+        </div>
+        <div id="vaultGrid" class="history-grid"></div>
+      </section>
+
+      <!-- RECENT DOWNLOADS HISTORY (48H AUTO-RESET + PIN + FILTER) -->
       <section id="historySection" class="history-section">
         <div class="history-header">
           <div class="history-title-wrap">
@@ -1506,41 +1823,55 @@
             </span>
           </div>
           <button type="button" class="clear-history-btn" id="clearHistoryBtn">
-            <i class="fa-solid fa-trash-can"></i> Clear
+            <i class="fa-solid fa-trash-can"></i> Clear Unpinned
           </button>
         </div>
+
+        <div class="history-toolbar">
+          <div class="history-filters" id="historyFilters">
+            <button type="button" class="h-filter active" data-filter="all">All</button>
+            <button type="button" class="h-filter" data-filter="tiktok">TikTok</button>
+            <button type="button" class="h-filter" data-filter="facebook">Facebook</button>
+            <button type="button" class="h-filter" data-filter="instagram">Instagram</button>
+            <button type="button" class="h-filter" data-filter="snapchat">Snapchat</button>
+            <button type="button" class="h-filter" data-filter="youtube">YouTube</button>
+            <button type="button" class="h-filter" data-filter="pinned"><i class="fa-solid fa-thumbtack"></i> Pinned</button>
+          </div>
+          <input type="text" class="history-search" id="historySearchInput" placeholder="Search history..." />
+        </div>
+
         <div id="historyGrid" class="history-grid"></div>
       </section>
 
-      <!-- ABOUT WEBSITE, FAQ, COPYRIGHT & DIRECT PWA APP SECTION (BOTTOM) -->
+      <!-- ABOUT WEBSITE, FAQ, COPYRIGHT & DIRECT PWA DOWNLOAD SECTION -->
       <section id="about-website" class="about-section">
         <div class="about-header">
           <div class="about-header-icon">
             <i class="fa-solid fa-circle-info"></i>
           </div>
-          <h2>About AllSnap Pro — All-in-One Downloader</h2>
+          <h2>About AllSnap Pro v4.0 — Max Video Downloader</h2>
         </div>
 
         <p class="about-desc">
-          <strong>AllSnap Pro</strong> is a free, ultra-fast <strong>5-in-1 Social Media Video Downloader</strong> that lets you preview and save public videos, Reels, Stories, and Shorts from <strong>TikTok, Facebook, Instagram, Snapchat, and YouTube</strong> in HD quality without watermarks and with full original audio.
+          <strong>AllSnap Pro</strong> is a free, ultra-fast <strong>5-in-1 Social Media Video Downloader</strong> that lets you preview, batch-fetch into ZIP, save offline in your App Vault, and download public videos, Reels, Stories, and Shorts from <strong>TikTok, Meta (Facebook &amp; Instagram), Snapchat, and YouTube</strong> in HD quality without watermarks.
         </p>
 
         <div class="about-grid">
           <div class="about-card">
-            <h4><i class="fa-solid fa-list-check"></i> How to Use?</h4>
-            <p>1. Copy any public video link from your favorite app. 2. Paste it above and click Download. 3. Preview on the next page and save HD MP4, Cover JPG, or MP3.</p>
+            <h4><i class="fa-solid fa-file-zipper"></i> Batch Queue &amp; ZIP</h4>
+            <p>Paste up to 8 links at once and package every ready HD MP4 video into a single downloadable ZIP file.</p>
           </div>
           <div class="about-card">
-            <h4><i class="fa-solid fa-lock-open"></i> 100% Free &amp; No Login</h4>
-            <p>No account, signup, or software installation required. Your Recent Downloads list automatically resets after 48 hours for complete privacy.</p>
+            <h4><i class="fa-solid fa-vault"></i> Offline App Vault</h4>
+            <p>Store favorite videos directly in IndexedDB inside your browser/app so they play smoothly even offline.</p>
           </div>
           <div class="about-card">
-            <h4><i class="fa-solid fa-mobile-screen"></i> Supported Formats</h4>
-            <p>TikTok HD MP4, Facebook Watch &amp; Reels (With Audio), Instagram Reels &amp; Carousels, Snapchat Spotlight &amp; Stories, and YouTube Videos/Shorts + MP3.</p>
+            <h4><i class="fa-solid fa-sliders"></i> Built-in Max Studio</h4>
+            <p>Use A-B Loop, Mirror Flip, Speed Control (0.5x–2x), Frame Capture PNG, Hashtag Copy &amp; QR Phone Transfer.</p>
           </div>
         </div>
 
-        <!-- FAQ Accordion (10 Questions) -->
+        <!-- FAQ Accordion -->
         <div class="faq-title">
           <i class="fa-solid fa-circle-question"></i> Frequently Asked Questions
         </div>
@@ -1556,83 +1887,38 @@
           </div>
           <div class="faq-item">
             <button type="button" class="faq-q">
-              <span>2. When do Recent Downloads reset automatically?</span>
+              <span>2. How does the Offline Media Vault work?</span>
               <i class="fa-solid fa-chevron-down"></i>
             </button>
             <div class="faq-a">
-              Your Recent Downloads list automatically resets and clears after 48 hours (2 days) to keep your browser clean and private.
+              Click "Save to Offline Vault" on any video preview page to store the file inside your local IndexedDB storage. You can watch or export it later even without an internet connection.
             </div>
           </div>
           <div class="faq-item">
             <button type="button" class="faq-q">
-              <span>3. Why cannot private videos be downloaded?</span>
+              <span>3. When do Recent Downloads reset automatically?</span>
               <i class="fa-solid fa-chevron-down"></i>
             </button>
             <div class="faq-a">
-              Only publicly accessible videos, Reels, and Spotlight links can be fetched due to platform privacy protections. Private or friends-only posts cannot be accessed.
+              Unpinned Recent Downloads clear automatically after 48 hours. Pinned favorites and Offline Vault files stay saved until you delete them.
             </div>
           </div>
           <div class="faq-item">
             <button type="button" class="faq-q">
-              <span>4. How does the Direct App Download (PWA) update automatically?</span>
+              <span>4. How do Batch Queue &amp; ZIP Download work?</span>
               <i class="fa-solid fa-chevron-down"></i>
             </button>
             <div class="faq-a">
-              AllSnap Pro uses a Network-First Progressive Web App (PWA) Service Worker. Whenever any new feature or fix is uploaded to the website, your installed app automatically fetches and updates itself on your next open—no manual APK re-download needed.
+              Switch to Batch Queue, paste up to 8 links (one per line), and click "Fetch All Links". Once ready, click "Download All (ZIP)" to bundle all videos into one ZIP file.
             </div>
           </div>
           <div class="faq-item">
             <button type="button" class="faq-q">
-              <span>5. Which platforms and video formats are supported?</span>
+              <span>5. Can I backup my pinned favorites?</span>
               <i class="fa-solid fa-chevron-down"></i>
             </button>
             <div class="faq-a">
-              You can download TikTok videos, Meta Facebook Watch &amp; Reels, Meta Instagram Reels &amp; Photos, Snapchat Spotlight &amp; Stories, and YouTube Videos &amp; Shorts in HD MP4, JPG thumbnails, and MP3/M4A audio.
-            </div>
-          </div>
-          <div class="faq-item">
-            <button type="button" class="faq-q">
-              <span>6. Can I extract and download audio only (MP3 / M4A)?</span>
-              <i class="fa-solid fa-chevron-down"></i>
-            </button>
-            <div class="faq-a">
-              Yes! After pasting a TikTok, Facebook, or YouTube link, the preview page provides a dedicated "Download Audio Only" button to save the soundtrack in MP3 or M4A format.
-            </div>
-          </div>
-          <div class="faq-item">
-            <button type="button" class="faq-q">
-              <span>7. Is AllSnap Pro completely free and safe to use?</span>
-              <i class="fa-solid fa-chevron-down"></i>
-            </button>
-            <div class="faq-a">
-              Yes, AllSnap Pro is 100% free with unlimited downloads. We do not store your personal data, track your account, or require any third-party browser extensions.
-            </div>
-          </div>
-          <div class="faq-item">
-            <button type="button" class="faq-q">
-              <span>8. Why does a download sometimes open in a new tab instead of saving directly?</span>
-              <i class="fa-solid fa-chevron-down"></i>
-            </button>
-            <div class="faq-a">
-              Some video CDNs restrict direct browser streaming due to CORS policies. When that happens, AllSnap Pro automatically opens the direct media stream in a new tab so you can tap Save Video or press Ctrl+S.
-            </div>
-          </div>
-          <div class="faq-item">
-            <button type="button" class="faq-q">
-              <span>9. Does AllSnap Pro work on Android, iPhone (iOS), and Desktop PC?</span>
-              <i class="fa-solid fa-chevron-down"></i>
-            </button>
-            <div class="faq-a">
-              Yes! It works smoothly on Android (Chrome/Edge), iPhone &amp; iPad (Safari), Windows, macOS, and Linux, and can be installed directly onto your home screen or desktop via PWA.
-            </div>
-          </div>
-          <div class="faq-item">
-            <button type="button" class="faq-q">
-              <span>10. Do I need to log in or enter my social media password?</span>
-              <i class="fa-solid fa-chevron-down"></i>
-            </button>
-            <div class="faq-a">
-              Never. AllSnap Pro works completely without accounts, logins, or passwords—just paste any public video link and download immediately.
+              Yes! Open the Settings icon (gear) in the top header to export your history &amp; pinned favorites as a JSON file, or import them on another device.
             </div>
           </div>
         </div>
@@ -1641,11 +1927,11 @@
         <div class="copyright-box">
           <i class="fa-solid fa-copyright"></i>
           <div>
-            <strong>Copyright &copy; 2026 AllSnap Pro:</strong> All rights reserved. AllSnap Pro is a web utility that fetches publicly accessible media links and does not host or store any files on any server. All trademarks and media copyrights belong exclusively to their respective creators and platforms (TikTok, Meta/Facebook/Instagram, Snap Inc., YouTube). Please download responsibly for personal use only.
+            <strong>Copyright &copy; 2026 AllSnap Pro:</strong> All rights reserved. AllSnap Pro is a web utility that fetches publicly accessible media links and does not host any copyrighted content on external servers. All trademarks belong to their respective owners (TikTok, Meta/Facebook/Instagram, Snap Inc., YouTube).
           </div>
         </div>
 
-        <!-- Direct Download App (PWA Auto-Sync) -->
+        <!-- Direct Download App (PWA) -->
         <div class="pwa-download-box" id="pwaDownloadBox">
           <div class="pwa-info">
             <div class="pwa-app-icon">
@@ -1653,35 +1939,46 @@
             </div>
             <div>
               <div class="pwa-title-row">
-                <h4>Direct Download — AllSnap Pro App (PWA)</h4>
+                <h4>Direct Download — AllSnap Pro App (PWA v4.0)</h4>
                 <span class="pwa-sync-badge">
-                  <i class="fa-solid fa-rotate"></i> Auto-Updates with Website
+                  <i class="fa-solid fa-mobile-screen"></i> Installable App
                 </span>
               </div>
               <p>
-                Install AllSnap Pro directly on your Android, iOS, or PC with zero storage bloat. Whenever the website is updated, your installed app automatically syncs and updates to the latest version!
+                Install AllSnap Pro directly on your Android, iOS, or PC with zero storage bloat. Supports Android Share-Menu integration and Offline Media Vault playback!
               </p>
             </div>
           </div>
           <div class="pwa-actions">
-            <button type="button" class="pwa-install-btn" id="pwaInstallBtn">
-              <i class="fa-solid fa-download"></i> <span>Direct Download App</span>
-            </button>
+            <div class="pwa-btn-row">
+              <button type="button" class="pwa-check-btn" id="pwaCheckUpdateBtn" title="Check for latest version">
+                <i class="fa-solid fa-arrows-rotate"></i> Check Update
+              </button>
+              <button type="button" class="pwa-install-btn" id="pwaInstallBtn">
+                <i class="fa-solid fa-download"></i> <span>Direct Download App</span>
+              </button>
+            </div>
             <span class="pwa-status-text" id="pwaStatusText">Checking PWA install readiness...</span>
           </div>
         </div>
       </section>
     </section>
 
-    <!-- PAGE 2: NEXT PAGE (VIDEO & DOWNLOAD) -->
+    <!-- PAGE 2: NEXT PAGE (MAX VIDEO & DOWNLOAD STUDIO) -->
     <section id="result-page" class="page">
       <div class="result-topbar">
         <button class="back-btn" id="backBtn">
           <i class="fa-solid fa-arrow-left"></i> Download Another Video
         </button>
         <div class="quick-tools">
+          <button type="button" class="tool-btn" id="copyTitleBtn">
+            <i class="fa-solid fa-quote-left"></i> Copy Caption
+          </button>
           <button type="button" class="tool-btn" id="copyDirectBtn">
             <i class="fa-solid fa-copy"></i> Copy Video Link
+          </button>
+          <button type="button" class="tool-btn" id="qrTransferBtn">
+            <i class="fa-solid fa-qrcode"></i> QR Code
           </button>
           <button type="button" class="tool-btn" id="shareBtn">
             <i class="fa-solid fa-share-nodes"></i> Share
@@ -1690,11 +1987,47 @@
       </div>
 
       <div class="result-grid">
-        <div class="media-box" id="mediaBox">
-          <video id="videoPreview" controls playsinline preload="metadata"></video>
-          <img id="imagePreview" src="" alt="Media Preview" />
-          <iframe id="ytIframeFallback" allow="autoplay; encrypted-media" allowfullscreen></iframe>
-          <audio id="audioSync" preload="metadata"></audio>
+        <div class="media-column">
+          <div class="media-box" id="mediaBox">
+            <video id="videoPreview" controls playsinline preload="metadata" crossorigin="anonymous"></video>
+            <img id="imagePreview" src="" alt="Media Preview" />
+            <iframe id="ytIframeFallback" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+            <audio id="audioSync" preload="metadata"></audio>
+          </div>
+
+          <!-- Pro Studio Playback & Loop Controls -->
+          <div class="studio-bar" id="studioBar">
+            <div class="studio-row">
+              <div class="speed-group">
+                <span class="speed-label"><i class="fa-solid fa-gauge-high"></i> Speed:</span>
+                <button type="button" class="speed-btn" data-rate="0.5">0.5x</button>
+                <button type="button" class="speed-btn active" data-rate="1">1x</button>
+                <button type="button" class="speed-btn" data-rate="1.25">1.25x</button>
+                <button type="button" class="speed-btn" data-rate="1.5">1.5x</button>
+                <button type="button" class="speed-btn" data-rate="2">2x</button>
+              </div>
+              <div class="studio-actions">
+                <button type="button" class="mini-btn" id="mirrorVideoBtn" title="Mirror / Flip Video Horizontally">
+                  <i class="fa-solid fa-left-right"></i> Mirror
+                </button>
+                <button type="button" class="mini-btn" id="captureFrameBtn" title="Save current video frame as PNG">
+                  <i class="fa-solid fa-camera"></i> Frame
+                </button>
+                <button type="button" class="mini-btn" id="pipBtn" title="Picture-in-Picture mode">
+                  <i class="fa-solid fa-up-right-from-square"></i> PiP
+                </button>
+              </div>
+            </div>
+            <div class="studio-row">
+              <div class="speed-group">
+                <span class="speed-label"><i class="fa-solid fa-repeat"></i> A-B Loop:</span>
+                <button type="button" class="mini-btn" id="setLoopABtn">Set A</button>
+                <button type="button" class="mini-btn" id="setLoopBBtn">Set B</button>
+                <button type="button" class="mini-btn" id="clearLoopBtn" style="display:none;">Clear Loop</button>
+              </div>
+              <span class="speed-label" id="loopStatusLabel" style="margin:0;">Off</span>
+            </div>
+          </div>
         </div>
 
         <div class="video-info">
@@ -1724,11 +2057,67 @@
 
           <div id="videoTitle" class="video-title">Video title...</div>
 
+          <!-- Extracted Hashtags Strip -->
+          <div class="hashtags-strip" id="hashtagsStrip"></div>
+
           <div class="download-actions" id="downloadActions"></div>
         </div>
       </div>
     </section>
   </main>
+
+  <!-- QR Phone Transfer Modal -->
+  <div class="modal-backdrop" id="qrModal">
+    <div class="modal-card">
+      <h3 style="justify-content:center;"><i class="fa-solid fa-qrcode" style="color:var(--accent-1);"></i> Phone Quick Transfer</h3>
+      <p>Scan this QR code with your phone camera to open the direct HD media link immediately.</p>
+      <div class="qr-box" id="qrContainer"></div>
+      <button type="button" class="modal-close-btn" id="closeQrModalBtn">Close</button>
+    </div>
+  </div>
+
+  <!-- Power Settings & Backup Modal -->
+  <div class="modal-backdrop" id="settingsModal">
+    <div class="modal-card left">
+      <h3><i class="fa-solid fa-sliders" style="color:var(--accent-1);"></i> Power User Settings</h3>
+      <p>Customize file naming, smart clipboard detection, and backup your saved favorites.</p>
+
+      <div class="setting-row">
+        <label class="title-lbl" for="filenameTemplateSelect">Download Filename Pattern</label>
+        <select id="filenameTemplateSelect" class="setting-select">
+          <option value="default">Standard (AllSnap_Platform_Time)</option>
+          <option value="creator">With Creator (AllSnap_Platform_Author)</option>
+          <option value="caption">By Video Caption (Caption_AllSnap)</option>
+        </select>
+      </div>
+
+      <div class="setting-row setting-flex">
+        <div>
+          <div style="font-size:0.84rem; font-weight:700; color:#e5e7eb;">Smart Clipboard Watcher</div>
+          <div style="font-size:0.74rem; color:var(--muted);">Detect copied video links on tab switch</div>
+        </div>
+        <label class="auto-toggle">
+          <input type="checkbox" id="clipboardWatchToggle" checked />
+          <span class="toggle-track"></span>
+        </label>
+      </div>
+
+      <div class="setting-row">
+        <label class="title-lbl">History &amp; Pinned Backup (.JSON)</label>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="mini-btn primary" id="exportBackupBtn">
+            <i class="fa-solid fa-file-export"></i> Export JSON
+          </button>
+          <button type="button" class="mini-btn" id="importBackupBtn">
+            <i class="fa-solid fa-file-import"></i> Import JSON
+          </button>
+          <input type="file" id="importBackupInput" accept="application/json" style="display:none;" />
+        </div>
+      </div>
+
+      <button type="button" class="modal-close-btn" id="closeSettingsModalBtn">Done</button>
+    </div>
+  </div>
 
   <!-- Toast Container -->
   <div class="toast-container" id="toastContainer"></div>
@@ -1738,13 +2127,13 @@
     <i class="fa-solid fa-arrow-up"></i>
   </button>
 
-  <!-- Footer with Copyright -->
+  <!-- Footer -->
   <footer>
     <div class="footer-copy">
-      <i class="fa-solid fa-copyright"></i> 2026 AllSnap Pro. All Rights Reserved.
+      <i class="fa-solid fa-copyright"></i> 2026 AllSnap Pro v4.0. All Rights Reserved.
     </div>
     <div>
-      5-in-1 HDR Video Downloader (TikTok • Facebook • Instagram • Snapchat • YouTube) — Free, Fast &amp; No Watermark.
+      5-in-1 Max HDR Video Downloader (TikTok • Meta Facebook &amp; Instagram • Snapchat • YouTube) — Batch ZIP, Offline Vault &amp; Pro Studio.
     </div>
   </footer>
 
@@ -1753,6 +2142,11 @@
     <div class="spinner"></div>
     <div class="loading-text" id="loadingText">Fetching video...</div>
     <div class="loading-sub" id="loadingSub">Preparing HD No-Watermark stream...</div>
+    <div class="load-steps">
+      <span class="load-step active" id="step1"><i class="fa-solid fa-magnifying-glass"></i> 1. Detecting Link</span>
+      <span class="load-step" id="step2"><i class="fa-solid fa-wand-magic-sparkles"></i> 2. Extracting HD</span>
+      <span class="load-step" id="step3"><i class="fa-solid fa-volume-high"></i> 3. Syncing Audio</span>
+    </div>
   </div>
 
   <script>
@@ -1764,6 +2158,10 @@
     const loadingScreen = document.getElementById('loading-screen');
     const loadingText = document.getElementById('loadingText');
     const loadingSub = document.getElementById('loadingSub');
+    const step1 = document.getElementById('step1');
+    const step2 = document.getElementById('step2');
+    const step3 = document.getElementById('step3');
+
     const downloadForm = document.getElementById('downloadForm');
     const videoUrlInput = document.getElementById('videoUrl');
     const clearInputBtn = document.getElementById('clearInputBtn');
@@ -1776,6 +2174,8 @@
     const historySection = document.getElementById('historySection');
     const historyGrid = document.getElementById('historyGrid');
     const clearHistoryBtn = document.getElementById('clearHistoryBtn');
+    const historySearchInput = document.getElementById('historySearchInput');
+    const historyFilterBtns = document.querySelectorAll('.h-filter');
     const ttlText = document.getElementById('ttlText');
     const scrollTopBtn = document.getElementById('scrollTopBtn');
     const toastContainer = document.getElementById('toastContainer');
@@ -1784,7 +2184,50 @@
     const closeSugBtn = document.getElementById('closeSugBtn');
     const quickSugChips = document.querySelectorAll('.quick-sug-chip');
     const pwaInstallBtn = document.getElementById('pwaInstallBtn');
+    const pwaCheckUpdateBtn = document.getElementById('pwaCheckUpdateBtn');
     const pwaStatusText = document.getElementById('pwaStatusText');
+
+    // Mode, Batch, Theme, Net, Clipboard Watcher
+    const singleModeBtn = document.getElementById('singleModeBtn');
+    const batchModeBtn = document.getElementById('batchModeBtn');
+    const batchPanel = document.getElementById('batchPanel');
+    const batchTextarea = document.getElementById('batchTextarea');
+    const runBatchBtn = document.getElementById('runBatchBtn');
+    const stopBatchBtn = document.getElementById('stopBatchBtn');
+    const downloadBatchZipBtn = document.getElementById('downloadBatchZipBtn');
+    const clearBatchBtn = document.getElementById('clearBatchBtn');
+    const batchList = document.getElementById('batchList');
+    const autoFetchToggle = document.getElementById('autoFetchToggle');
+    const themeDots = document.querySelectorAll('.theme-dot');
+    const offlineBanner = document.getElementById('offlineBanner');
+    const netPill = document.getElementById('netPill');
+    const netLabel = document.getElementById('netLabel');
+    const clipboardBanner = document.getElementById('clipboardBanner');
+    const clipboardBannerText = document.getElementById('clipboardBannerText');
+    const clipboardFetchBtn = document.getElementById('clipboardFetchBtn');
+    const clipboardDismissBtn = document.getElementById('clipboardDismissBtn');
+
+    // Settings Modal
+    const openSettingsBtn = document.getElementById('openSettingsBtn');
+    const settingsModal = document.getElementById('settingsModal');
+    const closeSettingsModalBtn = document.getElementById('closeSettingsModalBtn');
+    const filenameTemplateSelect = document.getElementById('filenameTemplateSelect');
+    const clipboardWatchToggle = document.getElementById('clipboardWatchToggle');
+    const exportBackupBtn = document.getElementById('exportBackupBtn');
+    const importBackupBtn = document.getElementById('importBackupBtn');
+    const importBackupInput = document.getElementById('importBackupInput');
+
+    // Offline Vault
+    const vaultSection = document.getElementById('vaultSection');
+    const vaultGrid = document.getElementById('vaultGrid');
+    const vaultCountBadge = document.getElementById('vaultCountBadge');
+    const clearVaultBtn = document.getElementById('clearVaultBtn');
+
+    // Stats
+    const statTotalDownloads = document.getElementById('statTotalDownloads');
+    const statPinnedCount = document.getElementById('statPinnedCount');
+    const statBatchReady = document.getElementById('statBatchReady');
+    const statVaultSize = document.getElementById('statVaultSize');
 
     // Result Elements
     const mediaBox = document.getElementById('mediaBox');
@@ -1792,6 +2235,15 @@
     const imagePreview = document.getElementById('imagePreview');
     const ytIframeFallback = document.getElementById('ytIframeFallback');
     const audioSync = document.getElementById('audioSync');
+    const studioBar = document.getElementById('studioBar');
+    const speedBtns = document.querySelectorAll('.speed-btn');
+    const mirrorVideoBtn = document.getElementById('mirrorVideoBtn');
+    const captureFrameBtn = document.getElementById('captureFrameBtn');
+    const pipBtn = document.getElementById('pipBtn');
+    const setLoopABtn = document.getElementById('setLoopABtn');
+    const setLoopBBtn = document.getElementById('setLoopBBtn');
+    const clearLoopBtn = document.getElementById('clearLoopBtn');
+    const loopStatusLabel = document.getElementById('loopStatusLabel');
     const detectedPlatformBadge = document.getElementById('detectedPlatformBadge');
     const durationBadge = document.getElementById('durationBadge');
     const videoDuration = document.getElementById('videoDuration');
@@ -1800,17 +2252,34 @@
     const authorName = document.getElementById('authorName');
     const authorHandle = document.getElementById('authorHandle');
     const videoTitle = document.getElementById('videoTitle');
+    const hashtagsStrip = document.getElementById('hashtagsStrip');
     const downloadActions = document.getElementById('downloadActions');
+    const copyTitleBtn = document.getElementById('copyTitleBtn');
     const copyDirectBtn = document.getElementById('copyDirectBtn');
+    const qrTransferBtn = document.getElementById('qrTransferBtn');
     const shareBtn = document.getElementById('shareBtn');
+    const qrModal = document.getElementById('qrModal');
+    const qrContainer = document.getElementById('qrContainer');
+    const closeQrModalBtn = document.getElementById('closeQrModalBtn');
 
     let hasLoadedMedia = false;
     let needsAudioSync = false;
     let activeYouTubeId = '';
     let activeShareData = { title: 'AllSnap Video', url: '', directUrl: '' };
+    let activeResultMeta = { platform: 'Video', author: 'Creator', title: 'AllSnap_Video' };
+    let activeBlobUrls = [];
+    let currentHistoryFilter = 'all';
+    let batchResultsCache = [];
+    let abortBatchFlag = false;
+    let lastCheckedClip = '';
+    let detectedClipUrl = '';
+
+    // A-B Loop State
+    let loopStart = null;
+    let loopEnd = null;
 
     // ==========================================
-    // TOASTS, FAQ & SCROLL TO TOP
+    // TOASTS, THEMES, SETTINGS & SHORTCUTS
     // ==========================================
     function showToast(msg, icon = 'fa-solid fa-check') {
       const toast = document.createElement('div');
@@ -1825,21 +2294,441 @@
       }, 2800);
     }
 
-    document.querySelectorAll('.faq-q').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        btn.parentElement.classList.toggle('open');
+    const THEME_KEY = 'allsnap_theme_v3';
+    function applyTheme(t) {
+      document.body.dataset.theme = t;
+      themeDots.forEach((d) => d.classList.toggle('active', d.dataset.t === t));
+      try { localStorage.setItem(THEME_KEY, t); } catch {}
+    }
+    try {
+      const savedTheme = localStorage.getItem(THEME_KEY);
+      if (savedTheme) applyTheme(savedTheme);
+    } catch {}
+    themeDots.forEach((dot) => {
+      dot.addEventListener('click', () => {
+        applyTheme(dot.dataset.t);
+        showToast(`Theme switched to ${dot.dataset.t.toUpperCase()}`, 'fa-solid fa-palette');
       });
     });
 
+    // Settings Preferences
+    const FILENAME_KEY = 'allsnap_filename_tpl_v4';
+    const CLIPWATCH_KEY = 'allsnap_clipwatch_v4';
+    try {
+      const savedTpl = localStorage.getItem(FILENAME_KEY);
+      if (savedTpl) filenameTemplateSelect.value = savedTpl;
+      const savedWatch = localStorage.getItem(CLIPWATCH_KEY);
+      if (savedWatch !== null) clipboardWatchToggle.checked = savedWatch === '1';
+    } catch {}
+
+    filenameTemplateSelect.addEventListener('change', () => {
+      try { localStorage.setItem(FILENAME_KEY, filenameTemplateSelect.value); } catch {}
+      showToast('Filename pattern saved!', 'fa-solid fa-file-signature');
+    });
+
+    clipboardWatchToggle.addEventListener('change', () => {
+      try { localStorage.setItem(CLIPWATCH_KEY, clipboardWatchToggle.checked ? '1' : '0'); } catch {}
+      if (!clipboardWatchToggle.checked) clipboardBanner.classList.remove('visible');
+      showToast(clipboardWatchToggle.checked ? 'Clipboard Watcher On' : 'Clipboard Watcher Off', 'fa-solid fa-clipboard-check');
+    });
+
+    openSettingsBtn.addEventListener('click', () => settingsModal.classList.add('open'));
+    closeSettingsModalBtn.addEventListener('click', () => settingsModal.classList.remove('open'));
+    settingsModal.addEventListener('click', (e) => {
+      if (e.target === settingsModal) settingsModal.classList.remove('open');
+    });
+
+    function buildFormattedFilename(fallbackName) {
+      const tpl = filenameTemplateSelect.value || 'default';
+      const extMatch = (fallbackName || '').match(/\.([a-z0-9]{2,5})$/i);
+      const ext = extMatch ? extMatch[1] : 'mp4';
+      const cleanStr = (s) => (s || '').replace(/[^\w\s-]/g, '').trim().replace(/\s+/g, '_').slice(0, 42);
+
+      if (tpl === 'creator') {
+        const plat = cleanStr(activeResultMeta.platform) || 'Media';
+        const auth = cleanStr(activeResultMeta.author) || 'Creator';
+        return `AllSnap_${plat}_${auth}_${Date.now().toString().slice(-5)}.${ext}`;
+      }
+      if (tpl === 'caption') {
+        const cap = cleanStr(activeResultMeta.title) || 'AllSnap_Video';
+        return `${cap}_AllSnap.${ext}`;
+      }
+      return fallbackName;
+    }
+
+    // Export / Import Backup JSON
+    exportBackupBtn.addEventListener('click', () => {
+      try {
+        const payload = {
+          app: 'AllSnap Pro',
+          version: '4.0',
+          exportedAt: new Date().toISOString(),
+          history: getHistory()
+        };
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `AllSnap_Backup_${Date.now()}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast('Favorites & History exported!', 'fa-solid fa-file-export');
+      } catch {
+        showToast('Export failed.', 'fa-solid fa-triangle-exclamation');
+      }
+    });
+
+    importBackupBtn.addEventListener('click', () => importBackupInput.click());
+    importBackupInput.addEventListener('change', async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      try {
+        const text = await file.text();
+        const parsed = JSON.parse(text);
+        const items = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.history) ? parsed.history : []);
+        if (items.length === 0) throw new Error('Empty backup');
+        const current = getHistory();
+        const merged = [...items, ...current].filter((v, idx, arr) => v?.sourceUrl && arr.findIndex((x) => x.sourceUrl === v.sourceUrl) === idx);
+        localStorage.setItem(HISTORY_KEY, JSON.stringify(merged.slice(0, 20)));
+        renderHistory();
+        showToast(`Imported ${items.length} history items!`, 'fa-solid fa-circle-check');
+      } catch {
+        showToast('Invalid JSON backup file.', 'fa-solid fa-triangle-exclamation');
+      }
+      importBackupInput.value = '';
+    });
+
+    // Online / Offline Status
+    function updateNetworkState() {
+      const online = navigator.onLine;
+      offlineBanner.classList.toggle('visible', !online);
+      netLabel.textContent = online ? 'Online' : 'Offline';
+      netPill.style.color = online ? 'var(--success)' : '#ff6b81';
+    }
+    window.addEventListener('online', updateNetworkState);
+    window.addEventListener('offline', updateNetworkState);
+    updateNetworkState();
+
+    // Auto-Fetch preference
+    const AUTOFETCH_KEY = 'allsnap_autofetch_v3';
+    try { autoFetchToggle.checked = localStorage.getItem(AUTOFETCH_KEY) === '1'; } catch {}
+    autoFetchToggle.addEventListener('change', () => {
+      try { localStorage.setItem(AUTOFETCH_KEY, autoFetchToggle.checked ? '1' : '0'); } catch {}
+      showToast(autoFetchToggle.checked ? 'Auto-Fetch on Paste Enabled!' : 'Auto-Fetch Disabled', 'fa-solid fa-bolt');
+    });
+
+    // Smart Clipboard Watcher
+    async function checkClipboardForVideoLink() {
+      if (!clipboardWatchToggle.checked || !homePage.classList.contains('active')) return;
+      if (!navigator.clipboard || !navigator.clipboard.readText) return;
+      try {
+        const clip = (await navigator.clipboard.readText() || '').trim();
+        if (!clip || clip === lastCheckedClip || clip === videoUrlInput.value.trim()) return;
+        const match = clip.match(/https?:\/\/[^\s]+/i);
+        const candidate = match ? match[0] : clip;
+        const plat = detectPlatform(candidate);
+        if (plat) {
+          lastCheckedClip = clip;
+          detectedClipUrl = candidate;
+          clipboardBannerText.textContent = `${plat.toUpperCase()} link detected: ${candidate}`;
+          clipboardBanner.classList.add('visible');
+        }
+      } catch {
+        // Silent fail when browser denies unprompted clipboard read
+      }
+    }
+
+    window.addEventListener('focus', checkClipboardForVideoLink);
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') checkClipboardForVideoLink();
+    });
+
+    clipboardFetchBtn.addEventListener('click', () => {
+      if (!detectedClipUrl) return;
+      clipboardBanner.classList.remove('visible');
+      if (batchPanel.classList.contains('active')) switchMode('single');
+      videoUrlInput.value = detectedClipUrl;
+      updateInputState();
+      downloadForm.dispatchEvent(new Event('submit'));
+    });
+
+    clipboardDismissBtn.addEventListener('click', () => clipboardBanner.classList.remove('visible'));
+
+    // FAQ & Scroll Top
+    document.querySelectorAll('.faq-q').forEach((btn) => {
+      btn.addEventListener('click', () => btn.parentElement.classList.toggle('open'));
+    });
     window.addEventListener('scroll', () => {
       scrollTopBtn.classList.toggle('visible', window.scrollY > 360);
     });
     scrollTopBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
 
+    // Keyboard Shortcuts
+    document.addEventListener('keydown', (e) => {
+      const tag = document.activeElement?.tagName;
+      if (e.key === '/' && tag !== 'INPUT' && tag !== 'TEXTAREA' && homePage.classList.contains('active')) {
+        e.preventDefault();
+        videoUrlInput.focus();
+      } else if (e.key === 'Escape') {
+        suggestionsBox.classList.remove('open');
+        qrModal.classList.remove('open');
+        settingsModal.classList.remove('open');
+        clipboardBanner.classList.remove('visible');
+      }
+    });
+
     // ==========================================
-    // PWA DIRECT DOWNLOAD & AUTO-UPDATE ENGINE
+    // STATS COUNTER
+    // ==========================================
+    const STATS_KEY = 'allsnap_stats_v3';
+    function getTotalCount() {
+      try { return Number(localStorage.getItem(STATS_KEY) || 0); } catch { return 0; }
+    }
+    function incrementTotalCount() {
+      try {
+        const next = getTotalCount() + 1;
+        localStorage.setItem(STATS_KEY, String(next));
+        refreshStats();
+      } catch {}
+    }
+    function refreshStats() {
+      const list = getHistory();
+      statTotalDownloads.textContent = getTotalCount();
+      statPinnedCount.textContent = list.filter((x) => x.pinned).length;
+      statBatchReady.textContent = batchResultsCache.filter((x) => x.status === 'ready').length;
+    }
+
+    // ==========================================
+    // OFFLINE MEDIA VAULT (INDEXEDDB)
+    // ==========================================
+    const VAULT_DB_NAME = 'AllSnapVaultDB';
+    const VAULT_STORE = 'media';
+
+    function openVaultDB() {
+      return new Promise((resolve, reject) => {
+        if (!('indexedDB' in window)) return reject(new Error('IndexedDB not supported'));
+        const req = indexedDB.open(VAULT_DB_NAME, 1);
+        req.onupgradeneeded = (e) => {
+          const db = e.target.result;
+          if (!db.objectStoreNames.contains(VAULT_STORE)) {
+            db.createObjectStore(VAULT_STORE, { keyPath: 'id' });
+          }
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function vaultPutItem(item) {
+      const db = await openVaultDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(VAULT_STORE, 'readwrite');
+        tx.objectStore(VAULT_STORE).put(item);
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error);
+      });
+    }
+
+    async function vaultGetAll() {
+      try {
+        const db = await openVaultDB();
+        return new Promise((resolve) => {
+          const tx = db.transaction(VAULT_STORE, 'readonly');
+          const req = tx.objectStore(VAULT_STORE).getAll();
+          req.onsuccess = () => resolve((req.result || []).sort((a, b) => b.savedAt - a.savedAt));
+          req.onerror = () => resolve([]);
+        });
+      } catch {
+        return [];
+      }
+    }
+
+    async function vaultDeleteItem(id) {
+      const db = await openVaultDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(VAULT_STORE, 'readwrite');
+        tx.objectStore(VAULT_STORE).delete(id);
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error);
+      });
+    }
+
+    async function vaultClearAll() {
+      const db = await openVaultDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(VAULT_STORE, 'readwrite');
+        tx.objectStore(VAULT_STORE).clear();
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error);
+      });
+    }
+
+    async function renderVault() {
+      const items = await vaultGetAll();
+      const totalBytes = items.reduce((acc, it) => acc + (it.sizeBytes || it.blob?.size || 0), 0);
+      const totalMB = (totalBytes / (1024 * 1024)).toFixed(1);
+      statVaultSize.textContent = `${totalMB} MB`;
+      vaultCountBadge.textContent = `${items.length} Saved • ${totalMB} MB`;
+
+      if (items.length === 0) {
+        vaultSection.classList.remove('visible');
+        vaultGrid.innerHTML = '';
+        return;
+      }
+
+      vaultSection.classList.add('visible');
+      vaultGrid.innerHTML = '';
+
+      items.forEach((item) => {
+        const sizeMB = ((item.sizeBytes || item.blob?.size || 0) / (1024 * 1024)).toFixed(1);
+        const card = document.createElement('div');
+        card.className = 'vault-item';
+        card.innerHTML = `
+          <div class="vault-item-top">
+            <div class="history-thumb" style="color:var(--success);">
+              <i class="${item.platformIcon || 'fa-solid fa-film'}"></i>
+            </div>
+            <div class="history-meta">
+              <div class="history-plat" style="color:var(--success);">${item.platformLabel} • ${sizeMB} MB</div>
+              <div class="history-title">${item.title}</div>
+              <div class="history-author">${item.author}</div>
+            </div>
+          </div>
+          <div class="vault-item-actions">
+            <button type="button" class="mini-btn primary play-vault-btn"><i class="fa-solid fa-play"></i> Play Offline</button>
+            <button type="button" class="mini-btn export-vault-btn"><i class="fa-solid fa-download"></i> Save File</button>
+            <button type="button" class="mini-btn del-vault-btn" style="color:#ff6b81;"><i class="fa-solid fa-trash"></i></button>
+          </div>
+        `;
+
+        card.querySelector('.play-vault-btn').addEventListener('click', () => {
+          const localUrl = URL.createObjectURL(item.blob);
+          activeBlobUrls.push(localUrl);
+          const isImg = (item.mimeType || '').startsWith('image/');
+          const isAudio = (item.mimeType || '').startsWith('audio/');
+          renderResultData(item.sourceUrl || '#vault', {
+            platformKey: item.platformKey || 'vault',
+            platformLabel: `${item.platformLabel} (Offline)`,
+            platformIcon: item.platformIcon || 'fa-solid fa-vault',
+            author: item.author || 'Offline Vault',
+            handle: 'Saved Offline in App',
+            avatar: '',
+            title: item.title,
+            duration: '',
+            poster: '',
+            previewVideoUrl: !isImg ? localUrl : '',
+            previewImageUrl: isImg ? localUrl : '',
+            audioSyncUrl: '',
+            isVertical: item.isVertical,
+            isFromVault: true,
+            buttons: [
+              {
+                label: `Save ${isAudio ? 'Audio' : isImg ? 'Image' : 'HD Video'} to Device`,
+                url: localUrl,
+                filename: item.filename || `AllSnap_Offline_${Date.now()}.mp4`,
+                style: 'dl-primary',
+                icon: 'fa-solid fa-download'
+              }
+            ]
+          });
+        });
+
+        card.querySelector('.export-vault-btn').addEventListener('click', () => {
+          const localUrl = URL.createObjectURL(item.blob);
+          const a = document.createElement('a');
+          a.href = localUrl;
+          a.download = item.filename || `AllSnap_Offline_${Date.now()}.mp4`;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(() => URL.revokeObjectURL(localUrl), 3000);
+          showToast('Saved from Offline Vault to device!', 'fa-solid fa-circle-check');
+        });
+
+        card.querySelector('.del-vault-btn').addEventListener('click', async () => {
+          await vaultDeleteItem(item.id);
+          renderVault();
+          showToast('Removed from Offline Vault.', 'fa-solid fa-trash');
+        });
+
+        vaultGrid.appendChild(card);
+      });
+    }
+
+    clearVaultBtn.addEventListener('click', async () => {
+      await vaultClearAll();
+      renderVault();
+      showToast('Offline Media Vault emptied!', 'fa-solid fa-trash-can');
+    });
+
+    async function saveMediaToVault(url, meta, btn) {
+      if (!url) return;
+      const bar = btn.querySelector('.dl-progress-bar');
+      const content = btn.querySelector('.dl-btn-content');
+      const originalHTML = content.innerHTML;
+      btn.disabled = true;
+      bar.style.width = '0%';
+      content.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Saving to Vault...';
+
+      try {
+        const res = await fetch(url);
+        if (!res.ok) throw new Error('Fetch blocked by CDN');
+        const contentLength = Number(res.headers.get('content-length')) || 0;
+        let blob;
+        if (res.body && res.body.getReader) {
+          const reader = res.body.getReader();
+          const chunks = [];
+          let received = 0;
+          while (true) {
+            const { done, value } = await reader.read();
+            if (done) break;
+            chunks.push(value);
+            received += value.length;
+            if (contentLength > 0) {
+              const pct = Math.min(100, Math.round((received / contentLength) * 100));
+              bar.style.width = pct + '%';
+              content.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Caching Offline ${pct}%`;
+            }
+          }
+          blob = new Blob(chunks, { type: res.headers.get('content-type') || 'video/mp4' });
+        } else {
+          blob = await res.blob();
+        }
+
+        await vaultPutItem({
+          id: `${meta.sourceUrl || url}_${Date.now()}`,
+          sourceUrl: meta.sourceUrl || '',
+          platformKey: meta.platformKey,
+          platformLabel: meta.platformLabel,
+          platformIcon: meta.platformIcon,
+          author: meta.author,
+          title: meta.title,
+          isVertical: meta.isVertical,
+          filename: buildFormattedFilename(meta.filename || `AllSnap_Offline_${Date.now()}.mp4`),
+          mimeType: blob.type || 'video/mp4',
+          sizeBytes: blob.size,
+          blob,
+          savedAt: Date.now()
+        });
+
+        await renderVault();
+        showToast('Saved! Watchable offline in App Vault.', 'fa-solid fa-vault');
+      } catch {
+        showToast('This video CDN blocks offline browser caching. Use direct Download.', 'fa-solid fa-triangle-exclamation');
+      } finally {
+        btn.disabled = false;
+        bar.style.width = '0%';
+        content.innerHTML = originalHTML;
+      }
+    }
+
+    renderVault();
+
+    // ==========================================
+    // PWA DIRECT DOWNLOAD & AUTO-UPDATE (NO "AUTO-SYNC ON" TEXT WHEN INSTALLED)
     // ==========================================
     let deferredInstallPrompt = null;
+    let swRegistration = null;
 
     function createPwaIconDataUrl(size) {
       const canvas = document.createElement('canvas');
@@ -1859,10 +2748,10 @@
       const r = size * 0.22;
       ctx.fillStyle = grad;
       ctx.beginPath();
-      ctx.roundRect(pad, pad, size - pad * 2, size - pad * 2, r);
+      if (ctx.roundRect) ctx.roundRect(pad, pad, size - pad * 2, size - pad * 2, r);
+      else ctx.rect(pad, pad, size - pad * 2, size - pad * 2);
       ctx.fill();
 
-      // Draw crisp down-arrow symbol
       ctx.strokeStyle = '#ffffff';
       ctx.lineWidth = size * 0.09;
       ctx.lineCap = 'round';
@@ -1886,15 +2775,20 @@
         const icon512 = createPwaIconDataUrl(512);
         const startHref = location.protocol.startsWith('http') ? location.pathname || './' : './';
         const manifest = {
-          name: 'AllSnap Pro — 5-in-1 Video Downloader',
+          name: 'AllSnap Pro — 5-in-1 Max Video Downloader',
           short_name: 'AllSnap Pro',
-          description: 'Free 5-in-1 HD Video Downloader without watermark with auto-updating PWA support.',
+          description: 'Free 5-in-1 HD Video Downloader without watermark with Batch ZIP & Offline Vault.',
           start_url: startHref,
           scope: './',
           display: 'standalone',
           background_color: '#05060b',
           theme_color: '#05060b',
           orientation: 'portrait-primary',
+          share_target: {
+            action: startHref,
+            method: 'GET',
+            params: { title: 'title', text: 'text', url: 'url' }
+          },
           icons: [
             { src: icon192, sizes: '192x192', type: 'image/png', purpose: 'any maskable' },
             { src: icon512, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }
@@ -1905,28 +2799,31 @@
       } catch {}
     }
 
+    function markUiAsInstalled(statusMsg) {
+      pwaInstallBtn.disabled = true;
+      pwaInstallBtn.innerHTML = '<i class="fa-solid fa-circle-check"></i> <span>App Installed</span>';
+      pwaStatusText.textContent = statusMsg;
+      const syncBadge = document.querySelector('.pwa-sync-badge');
+      if (syncBadge) syncBadge.style.display = 'none';
+    }
+
     async function registerAutoUpdatingSW() {
       const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
       if (isStandalone) {
-        pwaInstallBtn.disabled = true;
-        pwaInstallBtn.innerHTML = '<i class="fa-solid fa-circle-check"></i> <span>App Installed (Auto-Sync On)</span>';
-        pwaStatusText.textContent = 'Running in App Mode • Auto-updates enabled';
+        markUiAsInstalled('Running in App Mode');
       }
 
       if (!('serviceWorker' in navigator) || !location.protocol.startsWith('http')) {
-        if (!isStandalone) {
-          pwaStatusText.textContent = 'Host on HTTPS / localhost with sw.js for 1-click PWA install';
-        }
+        if (!isStandalone) pwaStatusText.textContent = 'Host on HTTPS / localhost with sw.js for 1-click PWA install';
         return;
       }
 
       try {
-        const reg = await navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' });
-        reg.update().catch(() => {});
+        swRegistration = await navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' });
+        swRegistration.update().catch(() => {});
 
-        // Automatically sync when website changes
-        reg.addEventListener('updatefound', () => {
-          const newWorker = reg.installing;
+        swRegistration.addEventListener('updatefound', () => {
+          const newWorker = swRegistration.installing;
           if (!newWorker) return;
           newWorker.addEventListener('statechange', () => {
             if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
@@ -1939,33 +2836,43 @@
         navigator.serviceWorker.addEventListener('controllerchange', () => {
           if (refreshing) return;
           refreshing = true;
-          showToast('Website updated — App synced automatically!', 'fa-solid fa-rotate');
+          showToast('New update applied!', 'fa-solid fa-rotate');
           setTimeout(() => window.location.reload(), 900);
         });
 
         if (!isStandalone && !deferredInstallPrompt) {
-          pwaStatusText.textContent = 'PWA Ready • Auto-sync active';
+          pwaStatusText.textContent = 'PWA v4.0 Ready to install';
         }
       } catch {
-        if (!isStandalone) {
-          pwaStatusText.textContent = 'Place sw.js next to index.html on your server for auto-sync';
-        }
+        if (!isStandalone) pwaStatusText.textContent = 'Place sw.js next to index.html on your server for PWA install';
       }
     }
+
+    pwaCheckUpdateBtn.addEventListener('click', async () => {
+      if (!swRegistration) {
+        showToast('Reloading latest version from server...', 'fa-solid fa-arrows-rotate');
+        if (location.protocol.startsWith('http')) setTimeout(() => location.reload(), 500);
+        return;
+      }
+      try {
+        await swRegistration.update();
+        showToast('Checked for updates — App is up to date!', 'fa-solid fa-circle-check');
+      } catch {
+        showToast('Could not check updates right now.', 'fa-solid fa-triangle-exclamation');
+      }
+    });
 
     window.addEventListener('beforeinstallprompt', (e) => {
       e.preventDefault();
       deferredInstallPrompt = e;
       pwaInstallBtn.disabled = false;
       pwaInstallBtn.innerHTML = '<i class="fa-solid fa-download"></i> <span>Direct Download App</span>';
-      pwaStatusText.textContent = 'Ready to install • Auto-updates enabled';
+      pwaStatusText.textContent = 'Ready to install on this device';
     });
 
     window.addEventListener('appinstalled', () => {
       deferredInstallPrompt = null;
-      pwaInstallBtn.disabled = true;
-      pwaInstallBtn.innerHTML = '<i class="fa-solid fa-circle-check"></i> <span>App Installed!</span>';
-      pwaStatusText.textContent = 'Installed • Automatically updates with website';
+      markUiAsInstalled('Installed on this device');
       showToast('AllSnap Pro App installed!', 'fa-solid fa-circle-check');
     });
 
@@ -1973,21 +2880,14 @@
       if (deferredInstallPrompt) {
         deferredInstallPrompt.prompt();
         const { outcome } = await deferredInstallPrompt.userChoice;
-        if (outcome === 'accepted') {
-          showToast('Installing AllSnap Pro App...', 'fa-solid fa-download');
-        }
+        if (outcome === 'accepted') showToast('Installing AllSnap Pro App...', 'fa-solid fa-download');
         deferredInstallPrompt = null;
         return;
       }
-
       const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
-      if (isIOS) {
-        showToast('iOS: Tap Share icon (↑) then "Add to Home Screen"', 'fa-solid fa-mobile-screen-button');
-      } else if (!location.protocol.startsWith('http')) {
-        showToast('Open via HTTPS/localhost with sw.js to install PWA App', 'fa-solid fa-circle-info');
-      } else {
-        showToast('Open browser menu (⋮) → "Install app" / "Add to Home screen"', 'fa-solid fa-circle-info');
-      }
+      if (isIOS) showToast('iOS: Tap Share icon (↑) then "Add to Home Screen"', 'fa-solid fa-mobile-screen-button');
+      else if (!location.protocol.startsWith('http')) showToast('Open via HTTPS/localhost with sw.js to install PWA App', 'fa-solid fa-circle-info');
+      else showToast('Open browser menu (⋮) → "Install app" / "Add to Home screen"', 'fa-solid fa-circle-info');
     });
 
     initDynamicPwaManifest();
@@ -2070,17 +2970,14 @@
       renderSuggestions();
       suggestionsBox.classList.add('open');
     });
-
     closeSugBtn.addEventListener('click', () => suggestionsBox.classList.remove('open'));
-
     document.addEventListener('click', (e) => {
-      if (!e.target.closest('.search-zone')) {
-        suggestionsBox.classList.remove('open');
-      }
+      if (!e.target.closest('.search-zone')) suggestionsBox.classList.remove('open');
     });
 
     quickSugChips.forEach((chip) => {
       chip.addEventListener('click', () => {
+        if (batchPanel.classList.contains('active')) switchMode('single');
         videoUrlInput.value = chip.dataset.example;
         updateInputState();
         videoUrlInput.focus();
@@ -2089,7 +2986,23 @@
     });
 
     // ==========================================
-    // RECENT DOWNLOADS HISTORY (48-HOUR AUTO-RESET)
+    // SINGLE VS BATCH MODE SWITCHING
+    // ==========================================
+    function switchMode(mode) {
+      const isBatch = mode === 'batch';
+      singleModeBtn.classList.toggle('active', !isBatch);
+      batchModeBtn.classList.toggle('active', isBatch);
+      downloadForm.style.display = isBatch ? 'none' : 'flex';
+      batchPanel.classList.toggle('active', isBatch);
+      suggestionsBox.classList.remove('open');
+      errorMsg.innerHTML = '';
+    }
+
+    singleModeBtn.addEventListener('click', () => switchMode('single'));
+    batchModeBtn.addEventListener('click', () => switchMode('batch'));
+
+    // ==========================================
+    // RECENT DOWNLOADS HISTORY (48H AUTO-RESET + PIN)
     // ==========================================
     const HISTORY_KEY = 'allsnap_pro_history_48h_v1';
     const FORTY_EIGHT_HOURS_MS = 48 * 60 * 60 * 1000;
@@ -2098,10 +3011,8 @@
       try {
         const raw = JSON.parse(localStorage.getItem(HISTORY_KEY) || '[]');
         const now = Date.now();
-        const valid = raw.filter((item) => item && item.savedAt && (now - item.savedAt) < FORTY_EIGHT_HOURS_MS);
-        if (valid.length !== raw.length) {
-          localStorage.setItem(HISTORY_KEY, JSON.stringify(valid));
-        }
+        const valid = raw.filter((item) => item && (item.pinned || (item.savedAt && (now - item.savedAt) < FORTY_EIGHT_HOURS_MS)));
+        if (valid.length !== raw.length) localStorage.setItem(HISTORY_KEY, JSON.stringify(valid));
         return valid;
       } catch {
         return [];
@@ -2110,16 +3021,30 @@
 
     function saveHistoryItem(item) {
       try {
-        const list = getHistory().filter((x) => x.sourceUrl !== item.sourceUrl);
-        list.unshift({ ...item, savedAt: Date.now() });
-        localStorage.setItem(HISTORY_KEY, JSON.stringify(list.slice(0, 6)));
+        const existing = getHistory();
+        const prev = existing.find((x) => x.sourceUrl === item.sourceUrl);
+        const list = existing.filter((x) => x.sourceUrl !== item.sourceUrl);
+        list.unshift({ ...item, pinned: Boolean(prev?.pinned), savedAt: Date.now() });
+        localStorage.setItem(HISTORY_KEY, JSON.stringify(list.slice(0, 15)));
+        renderHistory();
+      } catch {}
+    }
+
+    function togglePinHistory(sourceUrl) {
+      try {
+        const list = getHistory().map((x) => x.sourceUrl === sourceUrl ? { ...x, pinned: !x.pinned } : x);
+        localStorage.setItem(HISTORY_KEY, JSON.stringify(list));
         renderHistory();
       } catch {}
     }
 
     function updateResetCountdown(list) {
-      if (!list || list.length === 0) return;
-      const oldestSaved = Math.min(...list.map((i) => i.savedAt));
+      const unpinned = (list || []).filter((i) => !i.pinned);
+      if (unpinned.length === 0) {
+        ttlText.textContent = 'Pinned only';
+        return;
+      }
+      const oldestSaved = Math.min(...unpinned.map((i) => i.savedAt));
       const remainingMs = Math.max(0, (oldestSaved + FORTY_EIGHT_HOURS_MS) - Date.now());
       const hrs = Math.floor(remainingMs / (1000 * 60 * 60));
       const mins = Math.floor((remainingMs % (1000 * 60 * 60)) / (1000 * 60));
@@ -2128,6 +3053,7 @@
 
     function renderHistory() {
       const list = getHistory();
+      refreshStats();
       if (list.length === 0) {
         historySection.classList.remove('visible');
         historyGrid.innerHTML = '';
@@ -2135,12 +3061,27 @@
       }
       historySection.classList.add('visible');
       updateResetCountdown(list);
-      historyGrid.innerHTML = '';
 
-      list.forEach((item) => {
-        const card = document.createElement('button');
-        card.type = 'button';
-        card.className = 'history-item';
+      const q = (historySearchInput.value || '').trim().toLowerCase();
+      const filtered = list.filter((item) => {
+        const platMatch =
+          currentHistoryFilter === 'all' ||
+          (currentHistoryFilter === 'pinned' && item.pinned) ||
+          (item.platformKey === currentHistoryFilter) ||
+          (item.platformLabel || '').toLowerCase().includes(currentHistoryFilter);
+        const searchMatch = !q || (item.title || '').toLowerCase().includes(q) || (item.author || '').toLowerCase().includes(q);
+        return platMatch && searchMatch;
+      });
+
+      historyGrid.innerHTML = '';
+      if (filtered.length === 0) {
+        historyGrid.innerHTML = '<div style="color:var(--muted); font-size:0.86rem; grid-column:1/-1; text-align:center; padding:12px;">No matching history items found.</div>';
+        return;
+      }
+
+      filtered.forEach((item) => {
+        const card = document.createElement('div');
+        card.className = `history-item ${item.pinned ? 'pinned' : ''}`;
         card.innerHTML = `
           <div class="history-thumb">
             ${item.poster ? `<img src="${item.poster}" alt="thumb" onerror="this.remove()" />` : `<i class="${item.platformIcon}"></i>`}
@@ -2150,8 +3091,18 @@
             <div class="history-title">${item.title}</div>
             <div class="history-author">${item.author}</div>
           </div>
+          <button type="button" class="pin-btn ${item.pinned ? 'active' : ''}" title="${item.pinned ? 'Unpin' : 'Pin Favorite (Never Expires)'}">
+            <i class="fa-solid fa-thumbtack"></i>
+          </button>
         `;
-        card.addEventListener('click', () => {
+        card.addEventListener('click', (e) => {
+          if (e.target.closest('.pin-btn')) {
+            e.stopPropagation();
+            togglePinHistory(item.sourceUrl);
+            showToast(item.pinned ? 'Removed from Pinned' : 'Pinned! Protected from 48h auto-reset', 'fa-solid fa-thumbtack');
+            return;
+          }
+          if (batchPanel.classList.contains('active')) switchMode('single');
           videoUrlInput.value = item.sourceUrl;
           updateInputState();
           downloadForm.dispatchEvent(new Event('submit'));
@@ -2160,10 +3111,24 @@
       });
     }
 
+    historyFilterBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        historyFilterBtns.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentHistoryFilter = btn.dataset.filter;
+        renderHistory();
+      });
+    });
+
+    historySearchInput.addEventListener('input', renderHistory);
+
     clearHistoryBtn.addEventListener('click', () => {
-      try { localStorage.removeItem(HISTORY_KEY); } catch {}
+      try {
+        const pinnedOnly = getHistory().filter((x) => x.pinned);
+        localStorage.setItem(HISTORY_KEY, JSON.stringify(pinnedOnly));
+      } catch {}
       renderHistory();
-      showToast('Recent history cleared!', 'fa-solid fa-trash-can');
+      showToast('Unpinned recent history cleared!', 'fa-solid fa-trash-can');
     });
 
     renderHistory();
@@ -2183,9 +3148,7 @@
     }
 
     function highlightPlatformPill(platform) {
-      platformPills.forEach((pill) => {
-        pill.classList.toggle('active', pill.dataset.platform === platform);
-      });
+      platformPills.forEach((pill) => pill.classList.toggle('active', pill.dataset.platform === platform));
     }
 
     function updateInputState() {
@@ -2231,14 +3194,28 @@
         updateInputState();
         suggestionsBox.classList.remove('open');
         showToast('Link pasted from clipboard!', 'fa-solid fa-paste');
+        if (autoFetchToggle.checked && detectPlatform(text)) {
+          downloadForm.dispatchEvent(new Event('submit'));
+        }
       } catch {
         errorMsg.innerHTML = '<i class="fa-solid fa-triangle-exclamation"></i> Clipboard permission denied. Please paste manually (Ctrl+V).';
       }
     });
 
     // ==========================================
-    // PAGE NAVIGATION
+    // PAGE NAVIGATION & STUDIO CONTROLS (SPEED, MIRROR, A-B LOOP, FRAME, PIP)
     // ==========================================
+    function resetStudioEffects() {
+      loopStart = null;
+      loopEnd = null;
+      setLoopABtn.classList.remove('active-state');
+      setLoopBBtn.classList.remove('active-state');
+      clearLoopBtn.style.display = 'none';
+      loopStatusLabel.textContent = 'Off';
+      videoPreview.classList.remove('mirrored');
+      mirrorVideoBtn.classList.remove('active-state');
+    }
+
     function openPage(pageName) {
       if (pageName === 'result') {
         homePage.classList.remove('active');
@@ -2251,6 +3228,9 @@
         audioSync.src = '';
         ytIframeFallback.src = '';
         imagePreview.src = '';
+        activeBlobUrls.forEach((u) => { try { URL.revokeObjectURL(u); } catch {} });
+        activeBlobUrls = [];
+        resetStudioEffects();
         resultPage.classList.remove('active');
         homePage.classList.add('active');
         if (location.hash === '#video') history.pushState({ page: 'home' }, '', '#home');
@@ -2267,9 +3247,7 @@
       if (resultPage.classList.contains('active')) {
         e.preventDefault();
         openPage('home');
-        setTimeout(() => {
-          document.getElementById('about-website').scrollIntoView({ behavior: 'smooth' });
-        }, 120);
+        setTimeout(() => document.getElementById('about-website').scrollIntoView({ behavior: 'smooth' }), 120);
       }
     });
 
@@ -2286,12 +3264,122 @@
       }
     });
 
+    // Studio: Playback Speed
+    speedBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const rate = parseFloat(btn.dataset.rate) || 1;
+        speedBtns.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        videoPreview.playbackRate = rate;
+        if (needsAudioSync) audioSync.playbackRate = rate;
+        showToast(`Playback speed: ${rate}x`, 'fa-solid fa-gauge-high');
+      });
+    });
+
+    // Studio: Mirror Flip
+    mirrorVideoBtn.addEventListener('click', () => {
+      const mirrored = videoPreview.classList.toggle('mirrored');
+      mirrorVideoBtn.classList.toggle('active-state', mirrored);
+      showToast(mirrored ? 'Video Mirrored!' : 'Mirror Off', 'fa-solid fa-left-right');
+    });
+
+    // Studio: A-B Loop Controls
+    function updateLoopStatusText() {
+      if (loopStart !== null && loopEnd !== null) {
+        loopStatusLabel.textContent = `${formatDuration(loopStart)} → ${formatDuration(loopEnd)}`;
+        clearLoopBtn.style.display = 'inline-flex';
+      } else if (loopStart !== null) {
+        loopStatusLabel.textContent = `A: ${formatDuration(loopStart)} (Set B)`;
+        clearLoopBtn.style.display = 'inline-flex';
+      } else {
+        loopStatusLabel.textContent = 'Off';
+        clearLoopBtn.style.display = 'none';
+      }
+    }
+
+    setLoopABtn.addEventListener('click', () => {
+      loopStart = videoPreview.currentTime || 0;
+      if (loopEnd !== null && loopEnd <= loopStart) loopEnd = null;
+      setLoopABtn.classList.add('active-state');
+      updateLoopStatusText();
+      showToast(`Loop Point A set at ${formatDuration(loopStart)}`, 'fa-solid fa-repeat');
+    });
+
+    setLoopBBtn.addEventListener('click', () => {
+      const t = videoPreview.currentTime || 0;
+      if (loopStart === null) loopStart = 0;
+      if (t <= loopStart + 0.3) {
+        showToast('Point B must be after Point A!', 'fa-solid fa-circle-exclamation');
+        return;
+      }
+      loopEnd = t;
+      setLoopBBtn.classList.add('active-state');
+      updateLoopStatusText();
+      videoPreview.currentTime = loopStart;
+      videoPreview.play().catch(() => {});
+      showToast(`A-B Loop Active (${formatDuration(loopStart)} - ${formatDuration(loopEnd)})`, 'fa-solid fa-repeat');
+    });
+
+    clearLoopBtn.addEventListener('click', () => {
+      loopStart = null;
+      loopEnd = null;
+      setLoopABtn.classList.remove('active-state');
+      setLoopBBtn.classList.remove('active-state');
+      updateLoopStatusText();
+      showToast('A-B Loop cleared', 'fa-solid fa-repeat');
+    });
+
+    videoPreview.addEventListener('timeupdate', () => {
+      if (loopStart !== null && loopEnd !== null && videoPreview.currentTime >= loopEnd) {
+        videoPreview.currentTime = loopStart;
+        if (needsAudioSync && audioSync.src) audioSync.currentTime = loopStart;
+      }
+    });
+
+    // Studio: Capture Frame PNG
+    captureFrameBtn.addEventListener('click', () => {
+      if (!videoPreview.videoWidth) {
+        showToast('Play or load the video preview first to capture a frame!', 'fa-solid fa-camera');
+        return;
+      }
+      try {
+        const canvas = document.createElement('canvas');
+        canvas.width = videoPreview.videoWidth;
+        canvas.height = videoPreview.videoHeight;
+        canvas.getContext('2d').drawImage(videoPreview, 0, 0, canvas.width, canvas.height);
+        const dataUrl = canvas.toDataURL('image/png');
+        const a = document.createElement('a');
+        a.href = dataUrl;
+        a.download = `AllSnap_Frame_${Date.now()}.png`;
+        a.click();
+        showToast('HD Video Frame saved as PNG!', 'fa-solid fa-camera');
+      } catch {
+        showToast('Video CDN blocked canvas screenshot; use Thumbnail button below.', 'fa-solid fa-triangle-exclamation');
+      }
+    });
+
+    // Studio: Picture-in-Picture
+    pipBtn.addEventListener('click', async () => {
+      try {
+        if (document.pictureInPictureElement) {
+          await document.exitPictureInPicture();
+        } else if (videoPreview.requestPictureInPicture && videoPreview.style.display !== 'none') {
+          await videoPreview.requestPictureInPicture();
+        } else {
+          showToast('Picture-in-Picture is only available for active MP4 previews.', 'fa-solid fa-circle-info');
+        }
+      } catch {
+        showToast('Could not start Picture-in-Picture.', 'fa-solid fa-triangle-exclamation');
+      }
+    });
+
     // Sync hidden audio for separated Facebook DASH streams
     videoPreview.addEventListener('play', () => {
       if (needsAudioSync && audioSync.src) {
         audioSync.currentTime = videoPreview.currentTime;
         audioSync.muted = videoPreview.muted;
         audioSync.volume = videoPreview.volume;
+        audioSync.playbackRate = videoPreview.playbackRate;
         audioSync.play().catch(() => {});
       }
     });
@@ -2308,17 +3396,30 @@
     videoPreview.addEventListener('error', () => {
       if (activeYouTubeId && resultPage.classList.contains('active')) {
         videoPreview.style.display = 'none';
+        studioBar.style.display = 'none';
         ytIframeFallback.style.display = 'block';
         ytIframeFallback.src = `https://www.youtube.com/embed/${activeYouTubeId}`;
       }
     });
 
     function formatDuration(sec) {
-      if (!sec || isNaN(sec)) return '';
+      if ((sec !== 0 && !sec) || isNaN(sec)) return '';
       const m = Math.floor(sec / 60);
       const s = Math.floor(sec % 60);
       return `${m}:${s < 10 ? '0' : ''}${s}`;
     }
+
+    // Quick Tools
+    copyTitleBtn.addEventListener('click', async () => {
+      const txt = videoTitle.textContent.trim();
+      if (!txt) return;
+      try {
+        await navigator.clipboard.writeText(txt);
+        showToast('Caption / Title copied!', 'fa-solid fa-quote-left');
+      } catch {
+        showToast('Could not copy caption.', 'fa-solid fa-triangle-exclamation');
+      }
+    });
 
     copyDirectBtn.addEventListener('click', async () => {
       const target = activeShareData.directUrl || activeShareData.url;
@@ -2329,6 +3430,38 @@
       } catch {
         showToast('Could not copy automatically.', 'fa-solid fa-triangle-exclamation');
       }
+    });
+
+    qrTransferBtn.addEventListener('click', () => {
+      const target = activeShareData.directUrl || activeShareData.url;
+      if (!target || target.startsWith('blob:')) {
+        showToast('QR Transfer works for online video links.', 'fa-solid fa-circle-info');
+        return;
+      }
+      qrContainer.innerHTML = '';
+      if (typeof QRCode !== 'undefined') {
+        new QRCode(qrContainer, {
+          text: target,
+          width: 190,
+          height: 190,
+          colorDark: '#05060b',
+          colorLight: '#ffffff',
+          correctLevel: QRCode.CorrectLevel.M
+        });
+      } else {
+        const img = document.createElement('img');
+        img.src = `https://api.qrserver.com/v1/create-qr-code/?size=190x190&data=${encodeURIComponent(target)}`;
+        img.alt = 'QR Code';
+        img.style.width = '190px';
+        img.style.height = '190px';
+        qrContainer.appendChild(img);
+      }
+      qrModal.classList.add('open');
+    });
+
+    closeQrModalBtn.addEventListener('click', () => qrModal.classList.remove('open'));
+    qrModal.addEventListener('click', (e) => {
+      if (e.target === qrModal) qrModal.classList.remove('open');
     });
 
     shareBtn.addEventListener('click', async () => {
@@ -2371,7 +3504,6 @@
         { url: `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(targetUrl)}`, jsonWrap: false },
         { url: `https://thingproxy.freeboard.io/fetch/${targetUrl}`, jsonWrap: false }
       ];
-
       for (const p of proxies) {
         try {
           const ctrl = new AbortController();
@@ -2398,12 +3530,7 @@
       const videoUrl = d.video?.url && d.video.url.startsWith('http') ? d.video.url : '';
       const imageUrl = d.image?.url && d.image.url.startsWith('http') ? d.image.url : '';
       if (!videoUrl && !imageUrl) return null;
-      return {
-        videoUrl,
-        imageUrl,
-        title: d.description || d.title || '',
-        author: d.author || ''
-      };
+      return { videoUrl, imageUrl, title: d.description || d.title || '', author: d.author || '' };
     }
 
     async function fetchSaveNowJob(targetUrl, format = '720') {
@@ -2411,17 +3538,12 @@
         const startUrl = `https://p.savenow.to/ajax/download.php?copyright=0&allow_extended_duration=1&button=1&start=1&end=1&format=${encodeURIComponent(format)}&url=${encodeURIComponent(targetUrl)}`;
         const job = await fetchJsonSafe(startUrl, {}, 9000);
         if (!job?.id) return null;
-
         const progressEndpoint = job.progress_url || `https://p.oceansaver.in/ajax/progress.php?id=${encodeURIComponent(job.id)}`;
         for (let attempt = 0; attempt < 9; attempt++) {
           await new Promise((r) => setTimeout(r, 1200));
           const pData = await fetchJsonSafe(progressEndpoint, {}, 8000);
           if (pData?.download_url && (pData.progress >= 1000 || pData.success === 1 || pData.success === true)) {
-            return {
-              url: pData.download_url,
-              title: job.info?.title || '',
-              thumb: job.info?.image || ''
-            };
+            return { url: pData.download_url, title: job.info?.title || '', thumb: job.info?.image || '' };
           }
           if (pData?.success === 0 && pData?.progress >= 1000) break;
         }
@@ -2435,14 +3557,9 @@
       let title = '';
       let author = '';
       let thumb = '';
-
       function walk(node) {
-        if (!node) return;
-        if (typeof node === 'string') return;
-        if (Array.isArray(node)) {
-          node.forEach(walk);
-          return;
-        }
+        if (!node || typeof node === 'string') return;
+        if (Array.isArray(node)) { node.forEach(walk); return; }
         if (typeof node === 'object') {
           if (!title && typeof node.title === 'string' && node.title.length > 2) title = node.title;
           if (!title && typeof node.caption === 'string' && node.caption.length > 2) title = node.caption;
@@ -2450,36 +3567,22 @@
           if (!author && typeof node.username === 'string') author = node.username;
           if (!thumb && typeof node.thumbnail === 'string' && node.thumbnail.startsWith('http')) thumb = node.thumbnail;
           if (!thumb && typeof node.thumb === 'string' && node.thumb.startsWith('http')) thumb = node.thumb;
-
           for (const [k, v] of Object.entries(node)) {
             if (typeof v === 'string' && v.startsWith('http')) {
               const kl = k.toLowerCase();
               const isThumbKey = kl.includes('thumb') || kl.includes('cover') || kl.includes('avatar') || kl.includes('poster');
-              if (isThumbKey) {
-                if (!thumb) thumb = v;
-              } else if (kl.includes('url') || kl.includes('video') || kl.includes('hd') || kl.includes('sd') || kl.includes('dl') || kl.includes('link') || kl.includes('play') || kl.includes('media')) {
+              if (isThumbKey) { if (!thumb) thumb = v; }
+              else if (kl.includes('url') || kl.includes('video') || kl.includes('hd') || kl.includes('sd') || kl.includes('dl') || kl.includes('link') || kl.includes('play') || kl.includes('media')) {
                 const hint = (node.type || node.extension || node.ext || '').toLowerCase();
-                if (hint.includes('image') || (/\.(jpg|jpeg|png|webp)(\?|$)/i.test(v) && !v.includes('.mp4'))) {
-                  images.push(v);
-                } else if (!/\.(html|js|css)(\?|$)/i.test(v)) {
-                  videos.push(v);
-                }
+                if (hint.includes('image') || (/\.(jpg|jpeg|png|webp)(\?|$)/i.test(v) && !v.includes('.mp4'))) images.push(v);
+                else if (!/\.(html|js|css)(\?|$)/i.test(v)) videos.push(v);
               }
-            } else if (typeof v === 'object') {
-              walk(v);
-            }
+            } else if (typeof v === 'object') walk(v);
           }
         }
       }
-
       walk(json);
-      return {
-        videos: [...new Set(videos)],
-        images: [...new Set(images)],
-        title,
-        author,
-        thumb
-      };
+      return { videos: [...new Set(videos)], images: [...new Set(images)], title, author, thumb };
     }
 
     // ==========================================
@@ -2504,6 +3607,7 @@
       if (coverUrl) buttons.push({ label: 'Download Cover Thumbnail (JPG)', url: coverUrl, filename: `AllSnap_TikTok_Cover_${Date.now()}.jpg`, style: 'dl-audio', icon: 'fa-solid fa-image' });
 
       return {
+        platformKey: 'tiktok',
         platformLabel: 'TikTok',
         platformIcon: 'fa-brands fa-tiktok',
         author: d.author?.nickname || 'TikTok Creator',
@@ -2580,6 +3684,7 @@
       if (info.thumbnail) buttons.push({ label: 'Download Thumbnail (JPG)', url: info.thumbnail, filename: `AllSnap_FB_Thumb_${Date.now()}.jpg`, style: 'dl-audio', icon: 'fa-solid fa-image' });
 
       return {
+        platformKey: 'facebook',
         platformLabel: 'Facebook',
         platformIcon: 'fa-brands fa-facebook-f',
         author: info.uploader || 'Facebook Creator',
@@ -2608,18 +3713,10 @@
         const buttons = [{ label: 'Download HD MP4 (No Watermark)', url: snRes.url, filename: `AllSnap_IG_Reel_${Date.now()}.mp4`, style: 'dl-primary', icon: 'fa-solid fa-circle-down' }];
         if (snRes.thumb) buttons.push({ label: 'Download Cover Thumbnail (JPG)', url: snRes.thumb, filename: `AllSnap_IG_Cover_${Date.now()}.jpg`, style: 'dl-audio', icon: 'fa-solid fa-image' });
         return {
-          platformLabel: 'Instagram',
-          platformIcon: 'fa-brands fa-instagram',
-          author: 'Instagram Creator',
-          handle: url.includes('/reel') ? 'Instagram Reel' : 'Instagram Video',
-          avatar: '',
-          title: snRes.title || 'Instagram Video Ready (No Watermark)',
-          duration: '',
-          poster: snRes.thumb || '',
-          previewVideoUrl: snRes.url,
-          audioSyncUrl: '',
-          isVertical: true,
-          buttons
+          platformKey: 'instagram', platformLabel: 'Instagram', platformIcon: 'fa-brands fa-instagram',
+          author: 'Instagram Creator', handle: url.includes('/reel') ? 'Instagram Reel' : 'Instagram Video',
+          avatar: '', title: snRes.title || 'Instagram Video Ready (No Watermark)', duration: '',
+          poster: snRes.thumb || '', previewVideoUrl: snRes.url, audioSyncUrl: '', isVertical: true, buttons
         };
       }
 
@@ -2641,20 +3738,16 @@
           parsed.videos.slice(0, 3).forEach((v, idx) => {
             buttons.push({
               label: `Download HD MP4${parsed.videos.length > 1 ? ` #${idx + 1}` : ''} (No Watermark)`,
-              url: v,
-              filename: `AllSnap_IG_Reel_${Date.now()}_${idx + 1}.mp4`,
-              style: idx === 0 ? 'dl-primary' : 'dl-secondary',
-              icon: 'fa-solid fa-circle-down'
+              url: v, filename: `AllSnap_IG_Reel_${Date.now()}_${idx + 1}.mp4`,
+              style: idx === 0 ? 'dl-primary' : 'dl-secondary', icon: 'fa-solid fa-circle-down'
             });
           });
           if (!isVideo) {
             parsed.images.slice(0, 4).forEach((img, idx) => {
               buttons.push({
                 label: `Download Photo${parsed.images.length > 1 ? ` #${idx + 1}` : ''} (HD)`,
-                url: img,
-                filename: `AllSnap_IG_Photo_${Date.now()}_${idx + 1}.jpg`,
-                style: idx === 0 ? 'dl-primary' : 'dl-secondary',
-                icon: 'fa-solid fa-image'
+                url: img, filename: `AllSnap_IG_Photo_${Date.now()}_${idx + 1}.jpg`,
+                style: idx === 0 ? 'dl-primary' : 'dl-secondary', icon: 'fa-solid fa-image'
               });
             });
           } else if (parsed.thumb) {
@@ -2662,19 +3755,12 @@
           }
 
           return {
-            platformLabel: 'Instagram',
-            platformIcon: 'fa-brands fa-instagram',
+            platformKey: 'instagram', platformLabel: 'Instagram', platformIcon: 'fa-brands fa-instagram',
             author: parsed.author ? (parsed.author.startsWith('@') ? parsed.author : '@' + parsed.author) : 'Instagram Creator',
             handle: url.includes('/reel') ? 'Instagram Reel' : 'Instagram Post',
-            avatar: '',
-            title: parsed.title || 'Instagram Media Ready (No Watermark)',
-            duration: '',
-            poster: parsed.thumb || parsed.images[0] || '',
-            previewVideoUrl: parsed.videos[0] || '',
-            previewImageUrl: !isVideo ? parsed.images[0] : '',
-            audioSyncUrl: '',
-            isVertical: true,
-            buttons
+            avatar: '', title: parsed.title || 'Instagram Media Ready (No Watermark)', duration: '',
+            poster: parsed.thumb || parsed.images[0] || '', previewVideoUrl: parsed.videos[0] || '',
+            previewImageUrl: !isVideo ? parsed.images[0] : '', audioSyncUrl: '', isVertical: true, buttons
           };
         }
       }
@@ -2686,18 +3772,10 @@
           const buttons = [{ label: 'Download HD MP4 (No Watermark)', url: ml.videoUrl, filename: `AllSnap_IG_Reel_${Date.now()}.mp4`, style: 'dl-primary', icon: 'fa-solid fa-circle-down' }];
           if (ml.imageUrl) buttons.push({ label: 'Download Cover Thumbnail (JPG)', url: ml.imageUrl, filename: `AllSnap_IG_Cover_${Date.now()}.jpg`, style: 'dl-audio', icon: 'fa-solid fa-image' });
           return {
-            platformLabel: 'Instagram',
-            platformIcon: 'fa-brands fa-instagram',
-            author: ml.author || 'Instagram Creator',
-            handle: 'Instagram Reel / Video',
-            avatar: '',
-            title: ml.title || 'Instagram Video Ready (No Watermark)',
-            duration: '',
-            poster: ml.imageUrl || '',
-            previewVideoUrl: ml.videoUrl,
-            audioSyncUrl: '',
-            isVertical: true,
-            buttons
+            platformKey: 'instagram', platformLabel: 'Instagram', platformIcon: 'fa-brands fa-instagram',
+            author: ml.author || 'Instagram Creator', handle: 'Instagram Reel / Video',
+            avatar: '', title: ml.title || 'Instagram Video Ready (No Watermark)', duration: '',
+            poster: ml.imageUrl || '', previewVideoUrl: ml.videoUrl, audioSyncUrl: '', isVertical: true, buttons
           };
         }
       }
@@ -2721,34 +3799,18 @@
             const buttons = [{ label: 'Download HD MP4 (No Watermark)', url: videoUrl, filename: `AllSnap_IG_Reel_${Date.now()}.mp4`, style: 'dl-primary', icon: 'fa-solid fa-circle-down' }];
             if (imgSrc) buttons.push({ label: 'Download Cover Thumbnail (JPG)', url: cleanEscapedUrl(imgSrc), filename: `AllSnap_IG_Cover_${Date.now()}.jpg`, style: 'dl-audio', icon: 'fa-solid fa-image' });
             return {
-              platformLabel: 'Instagram',
-              platformIcon: 'fa-brands fa-instagram',
+              platformKey: 'instagram', platformLabel: 'Instagram', platformIcon: 'fa-brands fa-instagram',
               author: username ? (username.startsWith('@') ? username : '@' + username) : 'Instagram Creator',
-              handle: 'Instagram Reel / Video',
-              avatar: '',
-              title: caption || 'Instagram Video Ready (No Watermark)',
-              duration: '',
-              poster: cleanEscapedUrl(imgSrc),
-              previewVideoUrl: videoUrl,
-              audioSyncUrl: '',
-              isVertical: true,
-              buttons
+              handle: 'Instagram Reel / Video', avatar: '', title: caption || 'Instagram Video Ready (No Watermark)',
+              duration: '', poster: cleanEscapedUrl(imgSrc), previewVideoUrl: videoUrl, audioSyncUrl: '', isVertical: true, buttons
             };
           } else if (imgSrc && !imgSrc.includes('profile_pic')) {
             const cleanImg = cleanEscapedUrl(imgSrc);
             return {
-              platformLabel: 'Instagram',
-              platformIcon: 'fa-brands fa-instagram',
+              platformKey: 'instagram', platformLabel: 'Instagram', platformIcon: 'fa-brands fa-instagram',
               author: username ? (username.startsWith('@') ? username : '@' + username) : 'Instagram Creator',
-              handle: 'Instagram Photo',
-              avatar: '',
-              title: caption || 'Instagram Photo Ready',
-              duration: '',
-              poster: cleanImg,
-              previewVideoUrl: '',
-              previewImageUrl: cleanImg,
-              audioSyncUrl: '',
-              isVertical: true,
+              handle: 'Instagram Photo', avatar: '', title: caption || 'Instagram Photo Ready',
+              duration: '', poster: cleanImg, previewVideoUrl: '', previewImageUrl: cleanImg, audioSyncUrl: '', isVertical: true,
               buttons: [{ label: 'Download Photo (HD)', url: cleanImg, filename: `AllSnap_IG_Photo_${Date.now()}.jpg`, style: 'dl-primary', icon: 'fa-solid fa-image' }]
             };
           }
@@ -2763,28 +3825,15 @@
     // ==========================================
     function findSnapMedia(obj, out = { videos: [], images: [], title: '', author: '' }) {
       if (!obj || typeof obj !== 'object') return out;
-      if (Array.isArray(obj)) {
-        obj.forEach((x) => findSnapMedia(x, out));
-        return out;
-      }
+      if (Array.isArray(obj)) { obj.forEach((x) => findSnapMedia(x, out)); return out; }
       for (const [k, v] of Object.entries(obj)) {
         if (typeof v === 'string') {
-          if (
-            (k === 'mediaUrl' || k === 'videoUrl' || k === 'contentUrl' || k === 'url' || k === 'mediaPreviewUrl') &&
-            (v.includes('sc-cdn.net') || v.includes('.mp4'))
-          ) {
-            if (/\.(jpg|jpeg|png|webp)/i.test(v)) out.images.push(v);
-            else out.videos.push(v);
+          if ((k === 'mediaUrl' || k === 'videoUrl' || k === 'contentUrl' || k === 'url' || k === 'mediaPreviewUrl') && (v.includes('sc-cdn.net') || v.includes('.mp4'))) {
+            if (/\.(jpg|jpeg|png|webp)/i.test(v)) out.images.push(v); else out.videos.push(v);
           }
-          if (!out.title && (k === 'description' || k === 'title' || k === 'name') && v.length > 3 && v.length < 240 && !v.toLowerCase().includes('snapchat')) {
-            out.title = v;
-          }
-          if (!out.author && (k === 'username' || k === 'creatorName' || k === 'displayName') && v.length > 1) {
-            out.author = v;
-          }
-        } else if (typeof v === 'object') {
-          findSnapMedia(v, out);
-        }
+          if (!out.title && (k === 'description' || k === 'title' || k === 'name') && v.length > 3 && v.length < 240 && !v.toLowerCase().includes('snapchat')) out.title = v;
+          if (!out.author && (k === 'username' || k === 'creatorName' || k === 'displayName') && v.length > 1) out.author = v;
+        } else if (typeof v === 'object') findSnapMedia(v, out);
       }
       return out;
     }
@@ -2795,18 +3844,10 @@
         const buttons = [{ label: 'Download HD MP4 (No Watermark)', url: ml.videoUrl, filename: `AllSnap_Snap_${Date.now()}.mp4`, style: 'dl-primary', icon: 'fa-solid fa-circle-down' }];
         if (ml.imageUrl) buttons.push({ label: 'Download Cover Thumbnail (JPG)', url: ml.imageUrl, filename: `AllSnap_Snap_Thumb_${Date.now()}.jpg`, style: 'dl-audio', icon: 'fa-solid fa-image' });
         return {
-          platformLabel: 'Snapchat',
-          platformIcon: 'fa-brands fa-snapchat',
-          author: ml.author || 'Snapchat Spotlight',
-          handle: 'Snapchat',
-          avatar: '',
-          title: ml.title || 'Snapchat Video Ready (No Watermark)',
-          duration: '',
-          poster: ml.imageUrl || '',
-          previewVideoUrl: ml.videoUrl,
-          audioSyncUrl: '',
-          isVertical: true,
-          buttons
+          platformKey: 'snapchat', platformLabel: 'Snapchat', platformIcon: 'fa-brands fa-snapchat',
+          author: ml.author || 'Snapchat Spotlight', handle: 'Snapchat', avatar: '',
+          title: ml.title || 'Snapchat Video Ready (No Watermark)', duration: '', poster: ml.imageUrl || '',
+          previewVideoUrl: ml.videoUrl, audioSyncUrl: '', isVertical: true, buttons
         };
       }
 
@@ -2815,40 +3856,24 @@
         const parsed = extractMediaFromJson(universalJson);
         if (parsed.videos.length > 0) {
           return {
-            platformLabel: 'Snapchat',
-            platformIcon: 'fa-brands fa-snapchat',
-            author: parsed.author || 'Snapchat Spotlight',
-            handle: 'Snapchat',
-            avatar: '',
-            title: parsed.title || 'Snapchat Video Ready',
-            duration: '',
-            poster: parsed.thumb || '',
-            previewVideoUrl: parsed.videos[0],
-            audioSyncUrl: '',
-            isVertical: true,
+            platformKey: 'snapchat', platformLabel: 'Snapchat', platformIcon: 'fa-brands fa-snapchat',
+            author: parsed.author || 'Snapchat Spotlight', handle: 'Snapchat', avatar: '',
+            title: parsed.title || 'Snapchat Video Ready', duration: '', poster: parsed.thumb || '',
+            previewVideoUrl: parsed.videos[0], audioSyncUrl: '', isVertical: true,
             buttons: [{ label: 'Download HD MP4 (No Watermark)', url: parsed.videos[0], filename: `AllSnap_Snap_${Date.now()}.mp4`, style: 'dl-primary', icon: 'fa-solid fa-circle-down' }]
           };
         }
       }
 
       const fdownJson = await fetchJsonSafe('https://fdown.isuru.eu.org/download', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ url, quality: 'best' })
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ url, quality: 'best' })
       }, 9000);
       if (fdownJson?.status === 'success' && fdownJson?.download_url) {
         return {
-          platformLabel: 'Snapchat',
-          platformIcon: 'fa-brands fa-snapchat',
-          author: fdownJson.video_info?.uploader || 'Snapchat Spotlight',
-          handle: 'Snapchat',
-          avatar: '',
-          title: fdownJson.video_info?.title || 'Snapchat Video Ready',
-          duration: formatDuration(fdownJson.video_info?.duration),
-          poster: fdownJson.video_info?.thumbnail || '',
-          previewVideoUrl: fdownJson.download_url,
-          audioSyncUrl: '',
-          isVertical: true,
+          platformKey: 'snapchat', platformLabel: 'Snapchat', platformIcon: 'fa-brands fa-snapchat',
+          author: fdownJson.video_info?.uploader || 'Snapchat Spotlight', handle: 'Snapchat', avatar: '',
+          title: fdownJson.video_info?.title || 'Snapchat Video Ready', duration: formatDuration(fdownJson.video_info?.duration),
+          poster: fdownJson.video_info?.thumbnail || '', previewVideoUrl: fdownJson.download_url, audioSyncUrl: '', isVertical: true,
           buttons: [{ label: 'Download HD MP4 (No Watermark)', url: fdownJson.download_url, filename: `AllSnap_Snap_${Date.now()}.mp4`, style: 'dl-primary', icon: 'fa-solid fa-circle-down' }]
         };
       }
@@ -2860,61 +3885,38 @@
         const images = [];
         let title = doc.querySelector('meta[property="og:description"]')?.content || doc.querySelector('meta[property="og:title"]')?.content || '';
         let author = '';
-
-        const ogVideo =
-          doc.querySelector('meta[property="og:video"]')?.content ||
-          doc.querySelector('meta[property="og:video:secure_url"]')?.content ||
-          doc.querySelector('meta[name="twitter:player:stream"]')?.content ||
-          doc.querySelector('video source')?.getAttribute('src') ||
-          doc.querySelector('video')?.getAttribute('src');
+        const ogVideo = doc.querySelector('meta[property="og:video"]')?.content || doc.querySelector('meta[property="og:video:secure_url"]')?.content || doc.querySelector('meta[name="twitter:player:stream"]')?.content || doc.querySelector('video source')?.getAttribute('src') || doc.querySelector('video')?.getAttribute('src');
         if (ogVideo) videos.push(ogVideo);
-
         const ogImg = doc.querySelector('meta[property="og:image"]')?.content;
         if (ogImg) images.push(ogImg);
 
         doc.querySelectorAll('script[type="application/ld+json"], #__NEXT_DATA__').forEach((sc) => {
           try {
             const found = findSnapMedia(JSON.parse(sc.textContent));
-            videos.push(...found.videos);
-            images.push(...found.images);
-            if (!title) title = found.title;
-            if (!author) author = found.author;
+            videos.push(...found.videos); images.push(...found.images);
+            if (!title) title = found.title; if (!author) author = found.author;
           } catch {}
         });
 
         const cdnMatches = html.match(/https:\/\/[a-zA-Z0-9.-]*sc-cdn\.net\/[^"'\s<>\\]+/g) || [];
         cdnMatches.forEach((raw) => {
           const c = cleanEscapedUrl(raw);
-          if ((c.includes('/d/') || c.includes('.mp4')) && !/\.(jpg|jpeg|png|webp|css|js)/i.test(c)) {
-            videos.push(c);
-          }
+          if ((c.includes('/d/') || c.includes('.mp4')) && !/\.(jpg|jpeg|png|webp|css|js)/i.test(c)) videos.push(c);
         });
 
         const uniqueVids = [...new Set(videos)].filter((v) => v.startsWith('http'));
         if (uniqueVids.length > 0) {
           const buttons = uniqueVids.slice(0, 2).map((v, i) => ({
             label: i === 0 ? 'Download HD MP4 (No Watermark)' : 'Download Mirror MP4',
-            url: v,
-            filename: `AllSnap_Snap_${Date.now()}_${i + 1}.mp4`,
-            style: i === 0 ? 'dl-primary' : 'dl-secondary',
-            icon: 'fa-solid fa-circle-down'
+            url: v, filename: `AllSnap_Snap_${Date.now()}_${i + 1}.mp4`,
+            style: i === 0 ? 'dl-primary' : 'dl-secondary', icon: 'fa-solid fa-circle-down'
           }));
-          if (images[0]) {
-            buttons.push({ label: 'Download Cover Thumbnail (JPG)', url: images[0], filename: `AllSnap_Snap_Thumb_${Date.now()}.jpg`, style: 'dl-audio', icon: 'fa-solid fa-image' });
-          }
+          if (images[0]) buttons.push({ label: 'Download Cover Thumbnail (JPG)', url: images[0], filename: `AllSnap_Snap_Thumb_${Date.now()}.jpg`, style: 'dl-audio', icon: 'fa-solid fa-image' });
           return {
-            platformLabel: 'Snapchat',
-            platformIcon: 'fa-brands fa-snapchat',
-            author: author || 'Snapchat Spotlight',
-            handle: 'Snapchat',
-            avatar: '',
-            title: title || 'Snapchat Video',
-            duration: '',
-            poster: images[0] || '',
-            previewVideoUrl: uniqueVids[0],
-            audioSyncUrl: '',
-            isVertical: true,
-            buttons
+            platformKey: 'snapchat', platformLabel: 'Snapchat', platformIcon: 'fa-brands fa-snapchat',
+            author: author || 'Snapchat Spotlight', handle: 'Snapchat', avatar: '',
+            title: title || 'Snapchat Video', duration: '', poster: images[0] || '',
+            previewVideoUrl: uniqueVids[0], audioSyncUrl: '', isVertical: true, buttons
           };
         }
       }
@@ -2933,9 +3935,7 @@
         if (u.pathname.includes('/embed/')) return u.pathname.split('/embed/')[1].split('/')[0];
         if (u.pathname.includes('/live/')) return u.pathname.split('/live/')[1].split('/')[0];
         return u.searchParams.get('v') || '';
-      } catch {
-        return '';
-      }
+      } catch { return ''; }
     }
 
     function pickYtUrl(json) {
@@ -2944,9 +3944,7 @@
         json?.data?.url, json?.data?.dl, json?.data?.downloadUrl, json?.data?.download_url, json?.data?.link,
         json?.result?.url, json?.result?.download, json?.result?.download_url, json?.result?.link
       ];
-      for (const c of cands) {
-        if (typeof c === 'string' && c.startsWith('http')) return c;
-      }
+      for (const c of cands) { if (typeof c === 'string' && c.startsWith('http')) return c; }
       const list = json?.medias || json?.data?.medias || json?.formats || json?.data?.formats;
       if (Array.isArray(list)) {
         const found = list.find((it) => typeof it?.url === 'string' && it.url.startsWith('http'));
@@ -2968,12 +3966,10 @@
     async function fetchYouTube(url) {
       const videoId = extractYouTubeId(url);
       if (!videoId) throw new Error('Invalid YouTube URL.');
-
       const canonicalUrl = `https://www.youtube.com/watch?v=${videoId}`;
       const isShorts = url.includes('/shorts/');
 
       const metaPromise = fetchJsonSafe(`https://www.youtube.com/oembed?url=${encodeURIComponent(canonicalUrl)}&format=json`, {}, 6000);
-
       const mp4Endpoints = [
         `https://bandaheali-apis.vercel.app/api/downloader/ytmp4?url=${encodeURIComponent(canonicalUrl)}`,
         `https://api.siputzx.my.id/api/d/ytmp4?url=${encodeURIComponent(canonicalUrl)}`,
@@ -2987,11 +3983,7 @@
         `https://api.vreden.my.id/api/v1/download/youtube/audio?url=${encodeURIComponent(canonicalUrl)}`
       ];
 
-      let [meta, mp4Url, mp3Url] = await Promise.all([
-        metaPromise,
-        fetchFromYtEndpoints(mp4Endpoints),
-        fetchFromYtEndpoints(mp3Endpoints)
-      ]);
+      let [meta, mp4Url, mp3Url] = await Promise.all([metaPromise, fetchFromYtEndpoints(mp4Endpoints), fetchFromYtEndpoints(mp3Endpoints)]);
 
       if (!mp4Url || !mp3Url) {
         const [snMp4, snMp3] = await Promise.all([
@@ -3002,9 +3994,7 @@
         if (snMp3?.url) mp3Url = snMp3.url;
       }
 
-      if (!mp4Url && !mp3Url) {
-        throw new Error('Could not fetch download links for this YouTube video right now. Please try again in a moment.');
-      }
+      if (!mp4Url && !mp3Url) throw new Error('Could not fetch download links for this YouTube video right now. Please try again.');
 
       const safeTitle = (meta?.title || 'YouTube Video').trim();
       const fileSlug = safeTitle.replace(/[^\w\s-]/g, '').trim().replace(/\s+/g, '_') || 'AllSnap_YT';
@@ -3016,20 +4006,20 @@
       if (thumbUrl) buttons.push({ label: 'Download Thumbnail (JPG)', url: thumbUrl, filename: `${fileSlug}_thumb.jpg`, style: 'dl-audio', icon: 'fa-solid fa-image' });
 
       return {
-        platformLabel: isShorts ? 'YouTube Shorts' : 'YouTube',
-        platformIcon: 'fa-brands fa-youtube',
-        author: meta?.author_name || 'YouTube Creator',
-        handle: isShorts ? 'YouTube Shorts' : 'YouTube Video',
-        avatar: '',
-        title: safeTitle,
-        duration: '',
-        poster: thumbUrl,
-        previewVideoUrl: mp4Url,
-        youtubeId: videoId,
-        audioSyncUrl: '',
-        isVertical: isShorts,
-        buttons
+        platformKey: 'youtube', platformLabel: isShorts ? 'YouTube Shorts' : 'YouTube', platformIcon: 'fa-brands fa-youtube',
+        author: meta?.author_name || 'YouTube Creator', handle: isShorts ? 'YouTube Shorts' : 'YouTube Video',
+        avatar: '', title: safeTitle, duration: '', poster: thumbUrl,
+        previewVideoUrl: mp4Url, youtubeId: videoId, audioSyncUrl: '', isVertical: isShorts, buttons
       };
+    }
+
+    async function extractByPlatform(platform, rawUrl) {
+      if (platform === 'tiktok') return fetchTikTok(rawUrl);
+      if (platform === 'facebook') return fetchFacebook(rawUrl);
+      if (platform === 'instagram') return fetchInstagram(rawUrl);
+      if (platform === 'snapchat') return fetchSnapchat(rawUrl);
+      if (platform === 'youtube') return fetchYouTube(rawUrl);
+      throw new Error('Unsupported platform');
     }
 
     // ==========================================
@@ -3037,6 +4027,7 @@
     // ==========================================
     async function triggerDownload(url, filename, btn) {
       if (!url) return;
+      const finalName = buildFormattedFilename(filename);
       const bar = btn.querySelector('.dl-progress-bar');
       const content = btn.querySelector('.dl-btn-content');
       const originalHTML = content.innerHTML;
@@ -3048,7 +4039,6 @@
       try {
         const res = await fetch(url);
         if (!res.ok) throw new Error('Network error');
-
         const contentLength = Number(res.headers.get('content-length')) || 0;
         let blob;
 
@@ -3056,13 +4046,11 @@
           const reader = res.body.getReader();
           const chunks = [];
           let received = 0;
-
           while (true) {
             const { done, value } = await reader.read();
             if (done) break;
             chunks.push(value);
             received += value.length;
-
             const mb = (received / (1024 * 1024)).toFixed(1);
             if (contentLength > 0) {
               const pct = Math.min(100, Math.round((received / contentLength) * 100));
@@ -3082,7 +4070,7 @@
         const blobUrl = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = blobUrl;
-        a.download = filename;
+        a.download = finalName;
         document.body.appendChild(a);
         a.click();
         a.remove();
@@ -3102,12 +4090,174 @@
     }
 
     // ==========================================
-    // FORM SUBMISSION & RENDER RESULT PAGE
+    // RENDER RESULT PAGE & HASHTAG EXTRACTOR
     // ==========================================
+    function renderHashtags(text) {
+      const tags = [...new Set((text || '').match(/#[\p{L}\p{N}_]+/gu) || [])];
+      hashtagsStrip.innerHTML = '';
+      if (tags.length === 0) {
+        hashtagsStrip.classList.remove('visible');
+        return;
+      }
+      hashtagsStrip.classList.add('visible');
+      tags.slice(0, 10).forEach((tag) => {
+        const chip = document.createElement('button');
+        chip.type = 'button';
+        chip.className = 'hash-chip';
+        chip.textContent = tag;
+        chip.addEventListener('click', async () => {
+          try { await navigator.clipboard.writeText(tag); showToast(`Copied ${tag}`, 'fa-solid fa-hashtag'); } catch {}
+        });
+        hashtagsStrip.appendChild(chip);
+      });
+      if (tags.length > 1) {
+        const copyAll = document.createElement('button');
+        copyAll.type = 'button';
+        copyAll.className = 'hash-chip';
+        copyAll.style.borderColor = 'var(--accent-1)';
+        copyAll.style.color = 'var(--accent-1)';
+        copyAll.innerHTML = '<i class="fa-solid fa-copy"></i> Copy All #Tags';
+        copyAll.addEventListener('click', async () => {
+          try { await navigator.clipboard.writeText(tags.join(' ')); showToast(`Copied ${tags.length} hashtags!`, 'fa-solid fa-hashtag'); } catch {}
+        });
+        hashtagsStrip.appendChild(copyAll);
+      }
+    }
+
+    function renderResultData(rawUrl, data) {
+      resetStudioEffects();
+      needsAudioSync = Boolean(data.audioSyncUrl);
+      activeYouTubeId = data.youtubeId || '';
+      mediaBox.classList.toggle('vertical', Boolean(data.isVertical));
+
+      videoPreview.style.display = 'none';
+      imagePreview.style.display = 'none';
+      ytIframeFallback.style.display = 'none';
+      ytIframeFallback.src = '';
+      audioSync.src = '';
+
+      videoPreview.muted = false;
+      videoPreview.volume = 1;
+      videoPreview.playbackRate = 1;
+      speedBtns.forEach((b) => b.classList.toggle('active', b.dataset.rate === '1'));
+
+      if (data.previewVideoUrl) {
+        videoPreview.style.display = 'block';
+        studioBar.style.display = 'flex';
+        videoPreview.poster = data.poster || '';
+        videoPreview.src = data.previewVideoUrl;
+        if (data.audioSyncUrl) audioSync.src = data.audioSyncUrl;
+      } else if (data.previewImageUrl) {
+        imagePreview.style.display = 'block';
+        studioBar.style.display = 'none';
+        imagePreview.src = data.previewImageUrl;
+      } else if (data.youtubeId) {
+        ytIframeFallback.style.display = 'block';
+        studioBar.style.display = 'none';
+        ytIframeFallback.src = `https://www.youtube.com/embed/${data.youtubeId}`;
+      }
+
+      detectedPlatformBadge.innerHTML = `<i class="${data.platformIcon}"></i> <span>${data.platformLabel}</span>`;
+      if (data.duration) {
+        videoDuration.textContent = data.duration;
+        durationBadge.style.display = 'inline-flex';
+      } else {
+        durationBadge.style.display = 'none';
+      }
+
+      if (data.avatar) {
+        authorAvatar.src = data.avatar;
+        authorAvatar.style.display = 'block';
+        authorFallbackIcon.style.display = 'none';
+      } else {
+        authorAvatar.style.display = 'none';
+        authorFallbackIcon.style.display = 'grid';
+      }
+
+      authorName.textContent = data.author;
+      authorHandle.textContent = data.handle;
+      videoTitle.textContent = data.title;
+      renderHashtags(data.title);
+
+      activeResultMeta = {
+        platform: data.platformLabel,
+        author: data.author,
+        title: data.title
+      };
+
+      activeShareData = {
+        title: data.title,
+        url: rawUrl,
+        directUrl: data.previewVideoUrl || data.previewImageUrl || data.buttons[0]?.url || ''
+      };
+
+      if (!data.isFromVault && rawUrl && rawUrl.startsWith('http')) {
+        saveHistoryItem({
+          sourceUrl: rawUrl,
+          platformKey: data.platformKey || detectPlatform(rawUrl) || 'other',
+          platformLabel: data.platformLabel,
+          platformIcon: data.platformIcon,
+          title: data.title,
+          author: data.author,
+          poster: data.poster || data.previewImageUrl || ''
+        });
+      }
+
+      downloadActions.innerHTML = '';
+      data.buttons.forEach((b) => {
+        const btn = document.createElement('button');
+        btn.className = `dl-btn ${b.style}`;
+        btn.innerHTML = `
+          <span class="dl-progress-bar"></span>
+          <span class="dl-btn-content"><i class="${b.icon}"></i> ${b.label}</span>
+        `;
+        btn.addEventListener('click', () => triggerDownload(b.url, b.filename, btn));
+        downloadActions.appendChild(btn);
+      });
+
+      // Add "Save to Offline Vault" button for online videos
+      const primaryMedia = data.buttons[0];
+      if (!data.isFromVault && primaryMedia?.url) {
+        const vaultBtn = document.createElement('button');
+        vaultBtn.className = 'dl-btn dl-vault';
+        vaultBtn.innerHTML = `
+          <span class="dl-progress-bar"></span>
+          <span class="dl-btn-content"><i class="fa-solid fa-vault"></i> Save Offline in App Vault</span>
+        `;
+        vaultBtn.addEventListener('click', () => {
+          saveMediaToVault(primaryMedia.url, {
+            sourceUrl: rawUrl,
+            platformKey: data.platformKey,
+            platformLabel: data.platformLabel,
+            platformIcon: data.platformIcon,
+            author: data.author,
+            title: data.title,
+            isVertical: data.isVertical,
+            filename: primaryMedia.filename
+          }, vaultBtn);
+        });
+        downloadActions.appendChild(vaultBtn);
+      }
+
+      hasLoadedMedia = true;
+      openPage('result');
+    }
+
+    // ==========================================
+    // SINGLE FORM SUBMISSION (WITH STEP LOADER)
+    // ==========================================
+    function setLoaderStep(stage) {
+      [step1, step2, step3].forEach((el) => el.classList.remove('active', 'done'));
+      if (stage === 1) step1.classList.add('active');
+      else if (stage === 2) { step1.classList.add('done'); step2.classList.add('active'); }
+      else if (stage === 3) { step1.classList.add('done'); step2.classList.add('done'); step3.classList.add('active'); }
+    }
+
     downloadForm.addEventListener('submit', async (e) => {
       e.preventDefault();
       errorMsg.innerHTML = '';
       suggestionsBox.classList.remove('open');
+      clipboardBanner.classList.remove('visible');
 
       let rawUrl = videoUrlInput.value.trim();
       if (rawUrl && !rawUrl.startsWith('http://') && !rawUrl.startsWith('https://')) {
@@ -3116,121 +4266,243 @@
       }
 
       const platform = detectPlatform(rawUrl);
-
       if (!rawUrl || !platform) {
         errorMsg.innerHTML = '<i class="fa-solid fa-circle-exclamation"></i> Please paste a valid TikTok, Facebook, Instagram, Snapchat, or YouTube link!';
         return;
       }
 
       highlightPlatformPill(platform);
-      const labelMap = {
-        tiktok: 'TikTok',
-        facebook: 'Facebook',
-        instagram: 'Instagram',
-        snapchat: 'Snapchat',
-        youtube: 'YouTube'
-      };
+      const labelMap = { tiktok: 'TikTok', facebook: 'Facebook', instagram: 'Instagram', snapchat: 'Snapchat', youtube: 'YouTube' };
 
       loadingText.textContent = `Fetching ${labelMap[platform]} HD video...`;
       loadingSub.textContent = 'Extracting clean No-Watermark stream & original audio...';
+      setLoaderStep(1);
       loadingScreen.classList.add('active');
       const startTime = Date.now();
+      const stepTimer = setTimeout(() => setLoaderStep(2), 320);
 
       try {
-        let data;
-        if (platform === 'tiktok') data = await fetchTikTok(rawUrl);
-        else if (platform === 'facebook') data = await fetchFacebook(rawUrl);
-        else if (platform === 'instagram') data = await fetchInstagram(rawUrl);
-        else if (platform === 'snapchat') data = await fetchSnapchat(rawUrl);
-        else if (platform === 'youtube') data = await fetchYouTube(rawUrl);
+        const data = await extractByPlatform(platform, rawUrl);
+        clearTimeout(stepTimer);
+        setLoaderStep(3);
 
         const elapsed = Date.now() - startTime;
-        if (elapsed < 900) {
-          await new Promise((r) => setTimeout(r, 900 - elapsed));
-        }
+        if (elapsed < 850) await new Promise((r) => setTimeout(r, 850 - elapsed));
 
-        needsAudioSync = Boolean(data.audioSyncUrl);
-        activeYouTubeId = data.youtubeId || '';
-        mediaBox.classList.toggle('vertical', Boolean(data.isVertical));
-
-        videoPreview.style.display = 'none';
-        imagePreview.style.display = 'none';
-        ytIframeFallback.style.display = 'none';
-        ytIframeFallback.src = '';
-        audioSync.src = '';
-
-        videoPreview.muted = false;
-        videoPreview.volume = 1;
-
-        if (data.previewVideoUrl) {
-          videoPreview.style.display = 'block';
-          videoPreview.poster = data.poster || '';
-          videoPreview.src = data.previewVideoUrl;
-          if (data.audioSyncUrl) audioSync.src = data.audioSyncUrl;
-        } else if (data.previewImageUrl) {
-          imagePreview.style.display = 'block';
-          imagePreview.src = data.previewImageUrl;
-        } else if (data.youtubeId) {
-          ytIframeFallback.style.display = 'block';
-          ytIframeFallback.src = `https://www.youtube.com/embed/${data.youtubeId}`;
-        }
-
-        detectedPlatformBadge.innerHTML = `<i class="${data.platformIcon}"></i> <span>${data.platformLabel}</span>`;
-        if (data.duration) {
-          videoDuration.textContent = data.duration;
-          durationBadge.style.display = 'inline-flex';
-        } else {
-          durationBadge.style.display = 'none';
-        }
-
-        if (data.avatar) {
-          authorAvatar.src = data.avatar;
-          authorAvatar.style.display = 'block';
-          authorFallbackIcon.style.display = 'none';
-        } else {
-          authorAvatar.style.display = 'none';
-          authorFallbackIcon.style.display = 'grid';
-        }
-
-        authorName.textContent = data.author;
-        authorHandle.textContent = data.handle;
-        videoTitle.textContent = data.title;
-
-        activeShareData = {
-          title: data.title,
-          url: rawUrl,
-          directUrl: data.previewVideoUrl || data.previewImageUrl || data.buttons[0]?.url || ''
-        };
-
-        saveHistoryItem({
-          sourceUrl: rawUrl,
-          platformLabel: data.platformLabel,
-          platformIcon: data.platformIcon,
-          title: data.title,
-          author: data.author,
-          poster: data.poster || data.previewImageUrl || ''
-        });
-
-        downloadActions.innerHTML = '';
-        data.buttons.forEach((b) => {
-          const btn = document.createElement('button');
-          btn.className = `dl-btn ${b.style}`;
-          btn.innerHTML = `
-            <span class="dl-progress-bar"></span>
-            <span class="dl-btn-content"><i class="${b.icon}"></i> ${b.label}</span>
-          `;
-          btn.addEventListener('click', () => triggerDownload(b.url, b.filename, btn));
-          downloadActions.appendChild(btn);
-        });
-
-        hasLoadedMedia = true;
+        incrementTotalCount();
         loadingScreen.classList.remove('active');
-        openPage('result');
+        renderResultData(rawUrl, data);
       } catch (err) {
+        clearTimeout(stepTimer);
         loadingScreen.classList.remove('active');
         errorMsg.innerHTML = `<i class="fa-solid fa-circle-exclamation"></i> Error: ${err.message || 'Failed to fetch video. Please ensure the link is public.'}`;
       }
     });
+
+    // ==========================================
+    // BATCH QUEUE PROCESSOR + ZIP BUNDLER
+    // ==========================================
+    function renderBatchList() {
+      batchList.innerHTML = '';
+      let readyCount = 0;
+
+      batchResultsCache.forEach((item, idx) => {
+        if (item.status === 'ready') readyCount++;
+        const row = document.createElement('div');
+        row.className = 'batch-item';
+        const statusCls = item.status === 'ready' ? 'ready' : item.status === 'error' ? 'err' : item.status === 'fetching' ? 'fetching' : '';
+        const iconHtml =
+          item.status === 'ready' ? '<i class="fa-solid fa-circle-check"></i>' :
+          item.status === 'error' ? '<i class="fa-solid fa-circle-exclamation"></i>' :
+          item.status === 'fetching' ? '<i class="fa-solid fa-spinner fa-spin"></i>' :
+          '<i class="fa-regular fa-clock"></i>';
+
+        row.innerHTML = `
+          <div class="batch-item-info">
+            <div class="batch-item-url">${idx + 1}. ${item.data?.title || item.url}</div>
+            <div class="batch-item-status ${statusCls}">${iconHtml} <span>${item.message}</span></div>
+          </div>
+          <div class="batch-item-btns"></div>
+        `;
+
+        const btnsDiv = row.querySelector('.batch-item-btns');
+        if (item.status === 'ready' && item.data) {
+          const primary = item.data.buttons[0];
+          if (primary?.url) {
+            const dlNowBtn = document.createElement('button');
+            dlNowBtn.type = 'button';
+            dlNowBtn.className = 'mini-btn';
+            dlNowBtn.innerHTML = '<i class="fa-solid fa-download"></i> Save';
+            dlNowBtn.addEventListener('click', () => {
+              const a = document.createElement('a');
+              a.href = primary.url;
+              a.target = '_blank';
+              a.download = primary.filename || `AllSnap_${idx + 1}.mp4`;
+              a.click();
+            });
+            btnsDiv.appendChild(dlNowBtn);
+          }
+
+          const openBtn = document.createElement('button');
+          openBtn.type = 'button';
+          openBtn.className = 'mini-btn primary';
+          openBtn.innerHTML = '<i class="fa-solid fa-play"></i> Studio';
+          openBtn.addEventListener('click', () => renderResultData(item.url, item.data));
+          btnsDiv.appendChild(openBtn);
+        }
+        batchList.appendChild(row);
+      });
+
+      downloadBatchZipBtn.style.display = readyCount > 0 ? 'inline-flex' : 'none';
+      refreshStats();
+    }
+
+    clearBatchBtn.addEventListener('click', () => {
+      abortBatchFlag = true;
+      batchTextarea.value = '';
+      batchResultsCache = [];
+      renderBatchList();
+    });
+
+    stopBatchBtn.addEventListener('click', () => {
+      abortBatchFlag = true;
+      stopBatchBtn.style.display = 'none';
+      runBatchBtn.disabled = false;
+      showToast('Batch Queue stopped.', 'fa-solid fa-stop');
+    });
+
+    runBatchBtn.addEventListener('click', async () => {
+      const lines = batchTextarea.value
+        .split(/\r?\n/)
+        .map((l) => l.trim())
+        .filter(Boolean)
+        .slice(0, 8);
+
+      if (lines.length === 0) {
+        showToast('Paste at least 1 link in the Batch box!', 'fa-solid fa-circle-exclamation');
+        return;
+      }
+
+      abortBatchFlag = false;
+      runBatchBtn.disabled = true;
+      stopBatchBtn.style.display = 'inline-flex';
+      batchResultsCache = lines.map((u) => {
+        const fixed = u.startsWith('http') ? u : `https://${u}`;
+        return { url: fixed, status: 'pending', message: 'Waiting in queue...', data: null };
+      });
+      renderBatchList();
+
+      for (let i = 0; i < batchResultsCache.length; i++) {
+        if (abortBatchFlag) break;
+        const item = batchResultsCache[i];
+        const plat = detectPlatform(item.url);
+        if (!plat) {
+          item.status = 'error';
+          item.message = 'Unsupported link';
+          renderBatchList();
+          continue;
+        }
+        item.status = 'fetching';
+        item.message = `Fetching ${plat.toUpperCase()} HD...`;
+        renderBatchList();
+
+        try {
+          const data = await extractByPlatform(plat, item.url);
+          item.status = 'ready';
+          item.message = `${data.platformLabel} Ready`;
+          item.data = data;
+          incrementTotalCount();
+          saveHistoryItem({
+            sourceUrl: item.url,
+            platformKey: data.platformKey || plat,
+            platformLabel: data.platformLabel,
+            platformIcon: data.platformIcon,
+            title: data.title,
+            author: data.author,
+            poster: data.poster || data.previewImageUrl || ''
+          });
+        } catch (err) {
+          item.status = 'error';
+          item.message = err.message || 'Failed to extract';
+        }
+        renderBatchList();
+      }
+
+      runBatchBtn.disabled = false;
+      stopBatchBtn.style.display = 'none';
+      if (!abortBatchFlag) showToast('Batch Queue processing complete!', 'fa-solid fa-layer-group');
+    });
+
+    downloadBatchZipBtn.addEventListener('click', async () => {
+      const readyItems = batchResultsCache.filter((x) => x.status === 'ready' && x.data?.buttons?.[0]?.url);
+      if (readyItems.length === 0) return;
+      if (typeof JSZip === 'undefined') {
+        showToast('ZIP library still loading or offline.', 'fa-solid fa-triangle-exclamation');
+        return;
+      }
+
+      const originalHTML = downloadBatchZipBtn.innerHTML;
+      downloadBatchZipBtn.disabled = true;
+      const zip = new JSZip();
+      let added = 0;
+
+      for (let i = 0; i < readyItems.length; i++) {
+        const item = readyItems[i];
+        const btnInfo = item.data.buttons[0];
+        downloadBatchZipBtn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Packing ${i + 1}/${readyItems.length}...`;
+        try {
+          const res = await fetch(btnInfo.url);
+          if (!res.ok) continue;
+          const blob = await res.blob();
+          const name = btnInfo.filename || `AllSnap_${i + 1}.mp4`;
+          zip.file(name, blob);
+          added++;
+        } catch {
+          // Skip CORS-blocked CDNs gracefully
+        }
+      }
+
+      if (added === 0) {
+        downloadBatchZipBtn.disabled = false;
+        downloadBatchZipBtn.innerHTML = originalHTML;
+        showToast('CDNs blocked direct ZIP fetch — use individual Save buttons!', 'fa-solid fa-triangle-exclamation');
+        return;
+      }
+
+      downloadBatchZipBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Building ZIP...';
+      try {
+        const zipBlob = await zip.generateAsync({ type: 'blob' });
+        const zipUrl = URL.createObjectURL(zipBlob);
+        const a = document.createElement('a');
+        a.href = zipUrl;
+        a.download = `AllSnap_Batch_${Date.now()}.zip`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(zipUrl), 5000);
+        showToast(`Downloaded ${added} files in ZIP!`, 'fa-solid fa-file-zipper');
+      } finally {
+        downloadBatchZipBtn.disabled = false;
+        downloadBatchZipBtn.innerHTML = originalHTML;
+      }
+    });
+
+    // ==========================================
+    // PWA SHARE TARGET & ?url= AUTO-LOADER
+    // ==========================================
+    (function handleIncomingSharedUrl() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const sharedRaw = params.get('url') || params.get('text') || '';
+        const match = sharedRaw.match(/https?:\/\/[^\s]+/i);
+        if (match && detectPlatform(match[0])) {
+          videoUrlInput.value = match[0];
+          updateInputState();
+          history.replaceState({}, '', location.pathname);
+          setTimeout(() => downloadForm.dispatchEvent(new Event('submit')), 250);
+        }
+      } catch {}
+    })();
   </script>
 </body>
 </html>
